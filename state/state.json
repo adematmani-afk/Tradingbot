@@ -1,18 +1,18 @@
 {
- "equity": 94.7824,
- "day": "2026-12-02",
+ "equity": 93.1472,
+ "day": "2026-12-03",
  "day_state": {
   "BTCC-B.TO": {
    "position": null,
-   "entries": 0,
+   "entries": 1,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "BTCX-B.TO": {
    "position": null,
-   "entries": 0,
+   "entries": 1,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "FBTC.TO": {
    "position": null,
@@ -30,35 +30,35 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "MSFT.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "AMZN.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "NVDA.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "AAPL.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "GOOG.NE": {
    "position": null,
-   "entries": 1,
+   "entries": 0,
    "orb_used": false,
    "prev_close_below_vwap": true
   },
@@ -66,7 +66,7 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "AVGO.NE": {
    "position": null,
@@ -76,18 +76,18 @@
   }
  },
  "last_bar": {
-  "BTCC-B.TO": "2026-12-02T15:55:00-05:00",
-  "BTCX-B.TO": "2026-12-02T15:55:00-05:00",
-  "FBTC.TO": "2026-12-02T15:55:00-05:00",
-  "ENB.TO": "2026-12-02T15:55:00-05:00",
-  "TSLA.NE": "2026-12-02T15:55:00-05:00",
-  "AMZN.NE": "2026-12-02T15:55:00-05:00",
-  "NVDA.NE": "2026-12-02T15:55:00-05:00",
-  "META.NE": "2026-12-02T15:55:00-05:00",
-  "AVGO.NE": "2026-12-02T15:55:00-05:00",
-  "GOOG.NE": "2026-12-02T15:55:00-05:00",
-  "AAPL.NE": "2026-12-02T15:26:02-05:00",
-  "MSFT.NE": "2026-12-02T15:54:19-05:00"
+  "BTCC-B.TO": "2026-12-03T15:55:00-05:00",
+  "BTCX-B.TO": "2026-12-03T15:55:00-05:00",
+  "FBTC.TO": "2026-12-03T15:55:00-05:00",
+  "ENB.TO": "2026-12-03T15:55:00-05:00",
+  "TSLA.NE": "2026-12-03T15:55:00-05:00",
+  "MSFT.NE": "2026-12-03T15:50:00-05:00",
+  "AMZN.NE": "2026-12-03T15:55:00-05:00",
+  "NVDA.NE": "2026-12-03T15:55:00-05:00",
+  "GOOG.NE": "2026-12-03T15:55:00-05:00",
+  "META.NE": "2026-12-03T15:55:00-05:00",
+  "AVGO.NE": "2026-12-03T15:55:00-05:00",
+  "AAPL.NE": "2026-12-03T15:55:00-05:00"
  },
  "journal": [
   {
@@ -358,6 +358,26 @@
    "exit": 45.689998626708984,
    "reason": "fin_de_seance",
    "ret_pct": -0.353,
+   "alert_sent": true
+  },
+  {
+   "date": "2026-12-03",
+   "ticker": "BTCC-B.TO",
+   "setup": "Retour vers le VWAP",
+   "entry": 10.420000076293945,
+   "exit": 10.21,
+   "reason": "stop",
+   "ret_pct": -2.215,
+   "alert_sent": true
+  },
+  {
+   "date": "2026-12-03",
+   "ticker": "BTCX-B.TO",
+   "setup": "Retour vers le VWAP",
+   "entry": 10.694999694824219,
+   "exit": 10.770000457763672,
+   "reason": "fin_de_seance",
+   "ret_pct": 0.501,
    "alert_sent": true
   }
  ],
@@ -9052,6 +9072,201 @@
    "alerted": false,
    "reason": "fin_de_seance",
    "ret_pct": -4.09
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "BIIB",
+   "currency": "USD",
+   "change_pct": 13.4,
+   "rel_volume": 10.9,
+   "entry": 294.48,
+   "exit": 308.0,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": 1.39
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "RGTI",
+   "currency": "USD",
+   "change_pct": 14.1,
+   "rel_volume": 8.8,
+   "entry": 11.82,
+   "exit": 12.045,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.3
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "QBTS",
+   "currency": "USD",
+   "change_pct": 14.4,
+   "rel_volume": 8.5,
+   "entry": 10.73,
+   "exit": 10.65,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.95
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "INFQ",
+   "currency": "USD",
+   "change_pct": 13.6,
+   "rel_volume": 7.5,
+   "entry": 10.425,
+   "exit": 10.03,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -6.99
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "PANW",
+   "currency": "USD",
+   "change_pct": 14.9,
+   "rel_volume": 6.7,
+   "entry": 464.7005,
+   "exit": 462.41,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.69
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "FIVE",
+   "currency": "USD",
+   "change_pct": 8.1,
+   "rel_volume": 6.3,
+   "entry": 224.1425,
+   "exit": 213.855,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -7.79
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "NET",
+   "currency": "USD",
+   "change_pct": 13.0,
+   "rel_volume": 5.9,
+   "entry": 372.8,
+   "exit": 372.0908,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.39
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "CRWD",
+   "currency": "USD",
+   "change_pct": 12.9,
+   "rel_volume": 5.4,
+   "entry": 270.08,
+   "exit": 271.64,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.62
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "ZS",
+   "currency": "USD",
+   "change_pct": 13.3,
+   "rel_volume": 5.3,
+   "entry": 300.0901,
+   "exit": 302.6,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.36
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "ADTN",
+   "currency": "USD",
+   "change_pct": 8.1,
+   "rel_volume": 5.1,
+   "entry": 5.555,
+   "exit": 5.845,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 2.02
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:26",
+   "symbol": "IBM",
+   "currency": "USD",
+   "change_pct": 6.5,
+   "rel_volume": 5.0,
+   "entry": 269.03,
+   "exit": 274.94,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.0
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:32",
+   "symbol": "SAIC",
+   "currency": "USD",
+   "change_pct": 14.9,
+   "rel_volume": 4.2,
+   "entry": 172.34,
+   "exit": 168.06,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -5.68
+  },
+  {
+   "date": "2026-12-03",
+   "time": "10:40",
+   "symbol": "EROC",
+   "currency": "USD",
+   "change_pct": 12.8,
+   "rel_volume": 4.1,
+   "entry": 8.3,
+   "exit": 7.885,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -8.2
+  },
+  {
+   "date": "2026-12-03",
+   "time": "11:20",
+   "symbol": "IONQ",
+   "currency": "USD",
+   "change_pct": 14.6,
+   "rel_volume": 6.3,
+   "entry": 33.0,
+   "exit": 34.89,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 2.53
+  },
+  {
+   "date": "2026-12-03",
+   "time": "12:30",
+   "symbol": "VOR",
+   "currency": "USD",
+   "change_pct": 5.3,
+   "rel_volume": 5.6,
+   "entry": 22.19,
+   "exit": 21.58,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -5.95
   }
  ]
 }
