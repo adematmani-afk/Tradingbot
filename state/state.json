@@ -1,5 +1,5 @@
 {
- "equity": 93.1472,
+ "equity": 93.1983,
  "day": "2026-12-04",
  "day_state": {
   "BTCC-B.TO": {
@@ -24,20 +24,10 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "TSLA.NE": {
-   "position": {
-    "setup": "Retour vers le VWAP",
-    "entry": 35.310001373291016,
-    "t": "2026-12-04T10:05:00-05:00",
-    "stop": 34.6,
-    "t1": 36.38,
-    "t2": 36.38,
-    "t1_done": false,
-    "vwap": 36.38,
-    "or_high": 36.459999084472656
-   },
+   "position": null,
    "entries": 1,
    "orb_used": false,
    "prev_close_below_vwap": true
@@ -46,19 +36,19 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "AMZN.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "NVDA.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "AAPL.NE": {
    "position": null,
@@ -86,18 +76,18 @@
   }
  },
  "last_bar": {
-  "BTCC-B.TO": "2026-12-04T15:00:00-05:00",
-  "BTCX-B.TO": "2026-12-04T15:00:00-05:00",
-  "FBTC.TO": "2026-12-04T15:00:00-05:00",
-  "ENB.TO": "2026-12-04T15:00:00-05:00",
-  "TSLA.NE": "2026-12-04T14:56:42-05:00",
-  "AMZN.NE": "2026-12-04T14:58:23-05:00",
-  "NVDA.NE": "2026-12-04T15:00:00-05:00",
-  "GOOG.NE": "2026-12-04T14:56:42-05:00",
-  "META.NE": "2026-12-04T14:56:42-05:00",
-  "MSFT.NE": "2026-12-04T14:56:48-05:00",
-  "AAPL.NE": "2026-12-04T14:57:08-05:00",
-  "AVGO.NE": "2026-12-04T14:56:42-05:00"
+  "BTCC-B.TO": "2026-12-04T15:55:00-05:00",
+  "BTCX-B.TO": "2026-12-04T15:55:00-05:00",
+  "FBTC.TO": "2026-12-04T15:55:00-05:00",
+  "ENB.TO": "2026-12-04T15:55:00-05:00",
+  "TSLA.NE": "2026-12-04T15:50:00-05:00",
+  "AMZN.NE": "2026-12-04T15:50:00-05:00",
+  "NVDA.NE": "2026-12-04T15:55:00-05:00",
+  "GOOG.NE": "2026-12-04T15:55:00-05:00",
+  "META.NE": "2026-12-04T15:55:00-05:00",
+  "MSFT.NE": "2026-12-04T15:55:00-05:00",
+  "AAPL.NE": "2026-12-04T15:13:39-05:00",
+  "AVGO.NE": "2026-12-04T15:50:00-05:00"
  },
  "journal": [
   {
@@ -388,6 +378,16 @@
    "exit": 10.770000457763672,
    "reason": "fin_de_seance",
    "ret_pct": 0.501,
+   "alert_sent": true
+  },
+  {
+   "date": "2026-12-04",
+   "ticker": "TSLA.NE",
+   "setup": "Retour vers le VWAP",
+   "entry": 35.310001373291016,
+   "exit": 35.400001525878906,
+   "reason": "fin_de_seance",
+   "ret_pct": 0.055,
    "alert_sent": true
   }
  ],
@@ -9286,8 +9286,10 @@
    "change_pct": 9.4,
    "rel_volume": 16.4,
    "entry": 7.11,
-   "exit": null,
-   "alerted": true
+   "exit": 8.01,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": 9.46
   },
   {
    "date": "2026-12-04",
@@ -9297,8 +9299,10 @@
    "change_pct": 5.3,
    "rel_volume": 13.3,
    "entry": 669.8,
-   "exit": null,
-   "alerted": true
+   "exit": 674.17,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.55
   },
   {
    "date": "2026-12-04",
@@ -9308,8 +9312,10 @@
    "change_pct": 10.6,
    "rel_volume": 8.0,
    "entry": 10.182,
-   "exit": null,
-   "alerted": true
+   "exit": 10.285,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.19
   },
   {
    "date": "2026-12-04",
@@ -9319,8 +9325,10 @@
    "change_pct": 6.9,
    "rel_volume": 7.0,
    "entry": 175.86,
-   "exit": null,
-   "alerted": false
+   "exit": 178.895,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.47
   },
   {
    "date": "2026-12-04",
@@ -9330,8 +9338,10 @@
    "change_pct": 6.2,
    "rel_volume": 5.5,
    "entry": 107.69,
-   "exit": null,
-   "alerted": false
+   "exit": 109.0,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.98
   },
   {
    "date": "2026-12-04",
@@ -9341,8 +9351,10 @@
    "change_pct": 5.4,
    "rel_volume": 5.2,
    "entry": 9.87,
-   "exit": null,
-   "alerted": false
+   "exit": 10.25,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 0.65
   },
   {
    "date": "2026-12-04",
@@ -9352,8 +9364,10 @@
    "change_pct": 4.6,
    "rel_volume": 5.0,
    "entry": 42.17,
-   "exit": null,
-   "alerted": false
+   "exit": 41.965,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.69
   },
   {
    "date": "2026-12-04",
@@ -9363,8 +9377,10 @@
    "change_pct": 7.7,
    "rel_volume": 4.2,
    "entry": 3.92,
-   "exit": null,
-   "alerted": false
+   "exit": 4.295,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 6.37
   },
   {
    "date": "2026-12-04",
@@ -9374,8 +9390,10 @@
    "change_pct": 5.9,
    "rel_volume": 4.1,
    "entry": 49.44,
-   "exit": null,
-   "alerted": false
+   "exit": 49.11,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.87
   },
   {
    "date": "2026-12-04",
@@ -9385,8 +9403,10 @@
    "change_pct": 8.3,
    "rel_volume": 25.8,
    "entry": 1.4717,
-   "exit": null,
-   "alerted": false
+   "exit": 1.605,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 5.86
   },
   {
    "date": "2026-12-04",
@@ -9396,8 +9416,10 @@
    "change_pct": 5.8,
    "rel_volume": 5.7,
    "entry": 5.555,
-   "exit": null,
-   "alerted": false
+   "exit": 5.535,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.56
   },
   {
    "date": "2026-12-04",
@@ -9407,8 +9429,10 @@
    "change_pct": 4.0,
    "rel_volume": 4.1,
    "entry": 162.23,
-   "exit": null,
-   "alerted": false
+   "exit": 161.15,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.87
   },
   {
    "date": "2026-12-04",
@@ -9418,8 +9442,10 @@
    "change_pct": 9.9,
    "rel_volume": 12.7,
    "entry": 16.24,
-   "exit": null,
-   "alerted": false
+   "exit": 14.945,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -11.17
   },
   {
    "date": "2026-12-04",
@@ -9429,8 +9455,10 @@
    "change_pct": 9.9,
    "rel_volume": 12.7,
    "entry": 76.1728,
-   "exit": null,
-   "alerted": false
+   "exit": 75.84,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.64
   },
   {
    "date": "2026-12-04",
@@ -9440,8 +9468,10 @@
    "change_pct": 9.4,
    "rel_volume": 5.4,
    "entry": 1.98,
-   "exit": null,
-   "alerted": false
+   "exit": 2.1923,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 7.52
   },
   {
    "date": "2026-12-04",
@@ -9451,8 +9481,10 @@
    "change_pct": 6.4,
    "rel_volume": 4.2,
    "entry": 5.611,
-   "exit": null,
-   "alerted": false
+   "exit": 5.555,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -4.2
   },
   {
    "date": "2026-12-04",
@@ -9462,8 +9494,10 @@
    "change_pct": 6.5,
    "rel_volume": 11.3,
    "entry": 18.96,
-   "exit": null,
-   "alerted": false
+   "exit": 19.06,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.67
   },
   {
    "date": "2026-12-04",
@@ -9473,8 +9507,10 @@
    "change_pct": 4.1,
    "rel_volume": 5.5,
    "entry": 295.17,
-   "exit": null,
-   "alerted": false
+   "exit": 295.32,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.15
   },
   {
    "date": "2026-12-04",
@@ -9484,8 +9520,10 @@
    "change_pct": 14.7,
    "rel_volume": 12.6,
    "entry": 30.49,
-   "exit": null,
-   "alerted": false
+   "exit": 31.885,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 1.38
   },
   {
    "date": "2026-12-04",
@@ -9495,8 +9533,10 @@
    "change_pct": 6.6,
    "rel_volume": 4.5,
    "entry": 1.46,
-   "exit": null,
-   "alerted": false
+   "exit": 1.4,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -7.31
   },
   {
    "date": "2026-12-04",
@@ -9506,8 +9546,10 @@
    "change_pct": 14.6,
    "rel_volume": 13.1,
    "entry": 87.92,
-   "exit": null,
-   "alerted": false
+   "exit": 88.4058,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.65
   },
   {
    "date": "2026-12-04",
@@ -9517,8 +9559,10 @@
    "change_pct": 5.1,
    "rel_volume": 6.6,
    "entry": 3.7101,
-   "exit": null,
-   "alerted": false
+   "exit": 3.37,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -12.37
   }
  ]
 }
