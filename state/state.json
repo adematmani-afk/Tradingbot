@@ -1,34 +1,34 @@
 {
  "equity": 93.1983,
- "day": "2026-12-04",
+ "day": "2026-12-11",
  "day_state": {
   "BTCC-B.TO": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "BTCX-B.TO": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "FBTC.TO": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "ENB.TO": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "TSLA.NE": {
    "position": null,
-   "entries": 1,
+   "entries": 0,
    "orb_used": false,
    "prev_close_below_vwap": true
   },
@@ -36,7 +36,7 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "AMZN.NE": {
    "position": null,
@@ -54,19 +54,19 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "GOOG.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "META.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "AVGO.NE": {
    "position": null,
@@ -76,18 +76,18 @@
   }
  },
  "last_bar": {
-  "BTCC-B.TO": "2026-12-04T15:55:00-05:00",
-  "BTCX-B.TO": "2026-12-04T15:55:00-05:00",
-  "FBTC.TO": "2026-12-04T15:55:00-05:00",
-  "ENB.TO": "2026-12-04T15:55:00-05:00",
-  "TSLA.NE": "2026-12-04T15:50:00-05:00",
-  "AMZN.NE": "2026-12-04T15:50:00-05:00",
-  "NVDA.NE": "2026-12-04T15:55:00-05:00",
-  "GOOG.NE": "2026-12-04T15:55:00-05:00",
-  "META.NE": "2026-12-04T15:55:00-05:00",
-  "MSFT.NE": "2026-12-04T15:55:00-05:00",
-  "AAPL.NE": "2026-12-04T15:13:39-05:00",
-  "AVGO.NE": "2026-12-04T15:50:00-05:00"
+  "BTCC-B.TO": "2026-12-11T12:30:00-05:00",
+  "BTCX-B.TO": "2026-12-11T12:14:38-05:00",
+  "FBTC.TO": "2026-12-11T12:30:00-05:00",
+  "ENB.TO": "2026-12-11T12:30:00-05:00",
+  "TSLA.NE": "2026-12-11T12:30:00-05:00",
+  "AMZN.NE": "2026-12-11T12:19:03-05:00",
+  "NVDA.NE": "2026-12-11T12:30:35-05:00",
+  "GOOG.NE": "2026-12-11T12:30:00-05:00",
+  "META.NE": "2026-12-11T12:30:43-05:00",
+  "AVGO.NE": "2026-12-11T12:28:02-05:00",
+  "AAPL.NE": "2026-12-11T11:31:19-05:00",
+  "MSFT.NE": "2026-12-11T12:30:00-05:00"
  },
  "journal": [
   {
@@ -9563,6 +9563,457 @@
    "alerted": false,
    "reason": "fin_de_seance",
    "ret_pct": -12.37
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "LI",
+   "currency": "USD",
+   "change_pct": 8.4,
+   "rel_volume": 16.6,
+   "entry": 11.54,
+   "exit": null,
+   "alerted": true
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "DNTH",
+   "currency": "USD",
+   "change_pct": 4.4,
+   "rel_volume": 15.0,
+   "entry": 98.58,
+   "exit": null,
+   "alerted": true
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "BIDU",
+   "currency": "USD",
+   "change_pct": 5.3,
+   "rel_volume": 11.8,
+   "entry": 64.845,
+   "exit": null,
+   "alerted": true
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "NIO",
+   "currency": "USD",
+   "change_pct": 6.9,
+   "rel_volume": 10.5,
+   "entry": 2.667,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "BILI",
+   "currency": "USD",
+   "change_pct": 4.5,
+   "rel_volume": 9.3,
+   "entry": 12.905,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "LTM",
+   "currency": "USD",
+   "change_pct": 6.2,
+   "rel_volume": 9.3,
+   "entry": 51.85,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "XPEV",
+   "currency": "USD",
+   "change_pct": 4.2,
+   "rel_volume": 8.8,
+   "entry": 8.91,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "CAL",
+   "currency": "USD",
+   "change_pct": 11.2,
+   "rel_volume": 8.3,
+   "entry": 9.42,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "BYND",
+   "currency": "USD",
+   "change_pct": 7.6,
+   "rel_volume": 7.5,
+   "entry": 8.799,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "OXM",
+   "currency": "USD",
+   "change_pct": 5.4,
+   "rel_volume": 7.3,
+   "entry": 24.21,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "VSEC",
+   "currency": "USD",
+   "change_pct": 5.1,
+   "rel_volume": 7.3,
+   "entry": 176.32,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "FNKO",
+   "currency": "USD",
+   "change_pct": 9.7,
+   "rel_volume": 6.7,
+   "entry": 6.56,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "VLRS",
+   "currency": "USD",
+   "change_pct": 10.7,
+   "rel_volume": 5.8,
+   "entry": 8.555,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "UAL",
+   "currency": "USD",
+   "change_pct": 7.5,
+   "rel_volume": 5.5,
+   "entry": 109.765,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "PONY",
+   "currency": "USD",
+   "change_pct": 8.3,
+   "rel_volume": 5.4,
+   "entry": 3.12,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "BIOA",
+   "currency": "USD",
+   "change_pct": 7.7,
+   "rel_volume": 5.3,
+   "entry": 7.2883,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "ALK",
+   "currency": "USD",
+   "change_pct": 9.0,
+   "rel_volume": 5.0,
+   "entry": 38.22,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "AAL",
+   "currency": "USD",
+   "change_pct": 6.2,
+   "rel_volume": 4.6,
+   "entry": 12.55,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "GSIT",
+   "currency": "USD",
+   "change_pct": 9.1,
+   "rel_volume": 4.5,
+   "entry": 3.24,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "CPA",
+   "currency": "USD",
+   "change_pct": 6.1,
+   "rel_volume": 4.5,
+   "entry": 156.34,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "CCL",
+   "currency": "USD",
+   "change_pct": 4.3,
+   "rel_volume": 4.3,
+   "entry": 30.35,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "EBAY",
+   "currency": "USD",
+   "change_pct": 4.2,
+   "rel_volume": 4.2,
+   "entry": 105.63,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "CPS",
+   "currency": "USD",
+   "change_pct": 4.9,
+   "rel_volume": 4.2,
+   "entry": 17.385,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "DUOL",
+   "currency": "USD",
+   "change_pct": 6.3,
+   "rel_volume": 4.2,
+   "entry": 167.46,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:36",
+   "symbol": "ALMS",
+   "currency": "USD",
+   "change_pct": 5.6,
+   "rel_volume": 4.1,
+   "entry": 3.475,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:38",
+   "symbol": "CORT",
+   "currency": "USD",
+   "change_pct": 11.4,
+   "rel_volume": 12.0,
+   "entry": 76.9199,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:38",
+   "symbol": "QFIN",
+   "currency": "USD",
+   "change_pct": 9.8,
+   "rel_volume": 4.6,
+   "entry": 6.0042,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:40",
+   "symbol": "MICC",
+   "currency": "USD",
+   "change_pct": 4.2,
+   "rel_volume": 6.0,
+   "entry": 20.48,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:42",
+   "symbol": "VOD",
+   "currency": "USD",
+   "change_pct": 4.0,
+   "rel_volume": 6.6,
+   "entry": 14.825,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:42",
+   "symbol": "KODK",
+   "currency": "USD",
+   "change_pct": 5.1,
+   "rel_volume": 5.9,
+   "entry": 8.51,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:46",
+   "symbol": "DDL",
+   "currency": "USD",
+   "change_pct": 5.3,
+   "rel_volume": 5.5,
+   "entry": 1.769539,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:46",
+   "symbol": "GOTU",
+   "currency": "USD",
+   "change_pct": 8.3,
+   "rel_volume": 5.4,
+   "entry": 1.69,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:48",
+   "symbol": "CABO",
+   "currency": "USD",
+   "change_pct": 11.3,
+   "rel_volume": 8.9,
+   "entry": 1.6368,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:48",
+   "symbol": "TRLV",
+   "currency": "USD",
+   "change_pct": 7.7,
+   "rel_volume": 4.5,
+   "entry": 9.405,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:50",
+   "symbol": "MU",
+   "currency": "USD",
+   "change_pct": 4.2,
+   "rel_volume": 5.2,
+   "entry": 739.71,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "09:52",
+   "symbol": "AVGO",
+   "currency": "USD",
+   "change_pct": 4.6,
+   "rel_volume": 4.7,
+   "entry": 337.555,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:18",
+   "symbol": "CRTO",
+   "currency": "USD",
+   "change_pct": 4.8,
+   "rel_volume": 4.1,
+   "entry": 23.89,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:22",
+   "symbol": "SPWH",
+   "currency": "USD",
+   "change_pct": 5.1,
+   "rel_volume": 4.6,
+   "entry": 1.44,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:36",
+   "symbol": "BIRK",
+   "currency": "USD",
+   "change_pct": 5.2,
+   "rel_volume": 6.6,
+   "entry": 26.3,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:38",
+   "symbol": "RERE",
+   "currency": "USD",
+   "change_pct": 5.1,
+   "rel_volume": 5.0,
+   "entry": 4.035,
+   "exit": null,
+   "alerted": false
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:48",
+   "symbol": "QSPC",
+   "currency": "USD",
+   "change_pct": 12.3,
+   "rel_volume": 4.2,
+   "entry": 5.055,
+   "exit": null,
+   "alerted": false
   }
  ]
 }
