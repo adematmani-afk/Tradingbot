@@ -1,12 +1,12 @@
 {
- "equity": 93.1983,
+ "equity": 91.8812,
  "day": "2026-12-15",
  "day_state": {
   "BTCC-B.TO": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "BTCX-B.TO": {
    "position": null,
@@ -18,7 +18,7 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   },
   "ENB.TO": {
    "position": null,
@@ -39,17 +39,7 @@
    "prev_close_below_vwap": true
   },
   "AMZN.NE": {
-   "position": {
-    "setup": "Retour vers le VWAP",
-    "entry": 28.850000381469727,
-    "t": "2026-12-15T10:10:00-05:00",
-    "stop": 28.27,
-    "t1": 29.15,
-    "t2": 29.15,
-    "t1_done": false,
-    "vwap": 29.15,
-    "or_high": 29.399999618530273
-   },
+   "position": null,
    "entries": 1,
    "orb_used": false,
    "prev_close_below_vwap": true
@@ -76,28 +66,28 @@
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": false
+   "prev_close_below_vwap": true
   },
   "AVGO.NE": {
    "position": null,
    "entries": 0,
    "orb_used": false,
-   "prev_close_below_vwap": true
+   "prev_close_below_vwap": false
   }
  },
  "last_bar": {
-  "BTCC-B.TO": "2026-12-15T11:00:55-05:00",
-  "BTCX-B.TO": "2026-12-15T11:00:00-05:00",
-  "FBTC.TO": "2026-12-15T11:00:00-05:00",
-  "ENB.TO": "2026-12-15T11:00:00-05:00",
-  "TSLA.NE": "2026-12-15T10:52:28-05:00",
-  "MSFT.NE": "2026-12-15T11:00:49-05:00",
-  "AMZN.NE": "2026-12-15T10:59:34-05:00",
-  "NVDA.NE": "2026-12-15T11:00:00-05:00",
-  "GOOG.NE": "2026-12-15T10:56:41-05:00",
-  "AAPL.NE": "2026-12-15T10:47:07-05:00",
-  "META.NE": "2026-12-15T10:42:33-05:00",
-  "AVGO.NE": "2026-12-15T10:39:04-05:00"
+  "BTCC-B.TO": "2026-12-15T15:55:00-05:00",
+  "BTCX-B.TO": "2026-12-15T15:55:00-05:00",
+  "FBTC.TO": "2026-12-15T15:55:00-05:00",
+  "ENB.TO": "2026-12-15T15:55:00-05:00",
+  "TSLA.NE": "2026-12-15T15:50:00-05:00",
+  "MSFT.NE": "2026-12-15T15:55:00-05:00",
+  "AMZN.NE": "2026-12-15T15:55:00-05:00",
+  "NVDA.NE": "2026-12-15T15:55:00-05:00",
+  "GOOG.NE": "2026-12-15T15:55:00-05:00",
+  "AAPL.NE": "2026-12-15T15:50:00-05:00",
+  "META.NE": "2026-12-15T15:55:00-05:00",
+  "AVGO.NE": "2026-12-15T15:53:30-05:00"
  },
  "journal": [
   {
@@ -398,6 +388,16 @@
    "exit": 35.400001525878906,
    "reason": "fin_de_seance",
    "ret_pct": 0.055,
+   "alert_sent": true
+  },
+  {
+   "date": "2026-12-15",
+   "ticker": "AMZN.NE",
+   "setup": "Retour vers le VWAP",
+   "entry": 28.850000381469727,
+   "exit": 28.5,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.413,
    "alert_sent": true
   }
  ],
@@ -10115,8 +10115,10 @@
    "change_pct": 11.8,
    "rel_volume": 35.0,
    "entry": 4.44,
-   "exit": null,
-   "alerted": true
+   "exit": 3.996,
+   "alerted": true,
+   "reason": "stop",
+   "ret_pct": -13.2
   },
   {
    "date": "2026-12-15",
@@ -10126,8 +10128,10 @@
    "change_pct": 9.9,
    "rel_volume": 27.2,
    "entry": 108.355,
-   "exit": null,
-   "alerted": true
+   "exit": 108.61,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.96
   },
   {
    "date": "2026-12-15",
@@ -10137,8 +10141,10 @@
    "change_pct": 8.8,
    "rel_volume": 13.5,
    "entry": 129.5,
-   "exit": null,
-   "alerted": true
+   "exit": 123.18,
+   "alerted": true,
+   "reason": "fin_de_seance",
+   "ret_pct": -8.08
   },
   {
    "date": "2026-12-15",
@@ -10148,8 +10154,10 @@
    "change_pct": 14.6,
    "rel_volume": 11.6,
    "entry": 22.443,
-   "exit": null,
-   "alerted": false
+   "exit": 22.795,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.63
   },
   {
    "date": "2026-12-15",
@@ -10159,8 +10167,10 @@
    "change_pct": 6.9,
    "rel_volume": 11.2,
    "entry": 32.845,
-   "exit": null,
-   "alerted": false
+   "exit": 31.815,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -6.34
   },
   {
    "date": "2026-12-15",
@@ -10170,8 +10180,10 @@
    "change_pct": 5.9,
    "rel_volume": 11.0,
    "entry": 14.44,
-   "exit": null,
-   "alerted": false
+   "exit": 14.76,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -0.98
   },
   {
    "date": "2026-12-15",
@@ -10181,8 +10193,10 @@
    "change_pct": 7.0,
    "rel_volume": 10.1,
    "entry": 29.85,
-   "exit": null,
-   "alerted": false
+   "exit": 28.65,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -7.22
   },
   {
    "date": "2026-12-15",
@@ -10192,8 +10206,10 @@
    "change_pct": 8.5,
    "rel_volume": 7.4,
    "entry": 77.32,
-   "exit": null,
-   "alerted": false
+   "exit": 77.69,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -2.72
   },
   {
    "date": "2026-12-15",
@@ -10203,8 +10219,10 @@
    "change_pct": 4.9,
    "rel_volume": 6.1,
    "entry": 41.48,
-   "exit": null,
-   "alerted": false
+   "exit": 41.36,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.49
   },
   {
    "date": "2026-12-15",
@@ -10214,8 +10232,10 @@
    "change_pct": 7.6,
    "rel_volume": 5.2,
    "entry": 109.795,
-   "exit": null,
-   "alerted": false
+   "exit": 109.56,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.41
   },
   {
    "date": "2026-12-15",
@@ -10225,8 +10245,10 @@
    "change_pct": 6.7,
    "rel_volume": 4.7,
    "entry": 90.0743,
-   "exit": null,
-   "alerted": false
+   "exit": 85.73,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -8.02
   },
   {
    "date": "2026-12-15",
@@ -10236,8 +10258,10 @@
    "change_pct": 12.2,
    "rel_volume": 4.2,
    "entry": 144.42,
-   "exit": null,
-   "alerted": false
+   "exit": 146.37,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.85
   },
   {
    "date": "2026-12-15",
@@ -10247,8 +10271,10 @@
    "change_pct": 6.6,
    "rel_volume": 5.3,
    "entry": 2.4099,
-   "exit": null,
-   "alerted": false
+   "exit": 2.44,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.95
   },
   {
    "date": "2026-12-15",
@@ -10258,8 +10284,10 @@
    "change_pct": 6.3,
    "rel_volume": 4.4,
    "entry": 4.15,
-   "exit": null,
-   "alerted": false
+   "exit": 4.34,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 1.38
   },
   {
    "date": "2026-12-15",
@@ -10269,8 +10297,10 @@
    "change_pct": 12.7,
    "rel_volume": 4.2,
    "entry": 1.345,
-   "exit": null,
-   "alerted": false
+   "exit": 1.2105,
+   "alerted": false,
+   "reason": "stop",
+   "ret_pct": -13.2
   },
   {
    "date": "2026-12-15",
@@ -10280,8 +10310,10 @@
    "change_pct": 4.8,
    "rel_volume": 4.1,
    "entry": 9.125,
-   "exit": null,
-   "alerted": false
+   "exit": 9.245,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -1.88
   },
   {
    "date": "2026-12-15",
@@ -10291,8 +10323,10 @@
    "change_pct": 4.5,
    "rel_volume": 16.3,
    "entry": 325.56,
-   "exit": null,
-   "alerted": false
+   "exit": 342.79,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 2.09
   },
   {
    "date": "2026-12-15",
@@ -10302,8 +10336,10 @@
    "change_pct": 4.1,
    "rel_volume": 5.7,
    "entry": 377.315,
-   "exit": null,
-   "alerted": false
+   "exit": 366.76,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -6.0
   },
   {
    "date": "2026-12-15",
@@ -10313,8 +10349,10 @@
    "change_pct": 5.3,
    "rel_volume": 4.9,
    "entry": 17.64,
-   "exit": null,
-   "alerted": false
+   "exit": 17.41,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -4.5
   },
   {
    "date": "2026-12-15",
@@ -10324,8 +10362,10 @@
    "change_pct": 4.4,
    "rel_volume": 8.9,
    "entry": 11.75,
-   "exit": null,
-   "alerted": false
+   "exit": 12.275,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 1.27
   },
   {
    "date": "2026-12-15",
@@ -10335,8 +10375,10 @@
    "change_pct": 4.2,
    "rel_volume": 4.6,
    "entry": 12.025,
-   "exit": null,
-   "alerted": false
+   "exit": 11.835,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -4.78
   },
   {
    "date": "2026-12-15",
@@ -10346,8 +10388,10 @@
    "change_pct": 7.3,
    "rel_volume": 4.4,
    "entry": 8.423,
-   "exit": null,
-   "alerted": false
+   "exit": 10.5,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 21.46
   },
   {
    "date": "2026-12-15",
@@ -10357,8 +10401,10 @@
    "change_pct": 6.9,
    "rel_volume": 10.5,
    "entry": 4.235,
-   "exit": null,
-   "alerted": false
+   "exit": 4.595,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": 5.3
   },
   {
    "date": "2026-12-15",
@@ -10368,8 +10414,10 @@
    "change_pct": 4.2,
    "rel_volume": 7.0,
    "entry": 60.5334,
-   "exit": null,
-   "alerted": false
+   "exit": 56.47,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -9.91
   },
   {
    "date": "2026-12-15",
@@ -10379,8 +10427,36 @@
    "change_pct": 10.7,
    "rel_volume": 5.4,
    "entry": 5.945,
-   "exit": null,
-   "alerted": false
+   "exit": 5.3505,
+   "alerted": false,
+   "reason": "stop",
+   "ret_pct": -13.2
+  },
+  {
+   "date": "2026-12-15",
+   "time": "14:20",
+   "symbol": "TKC",
+   "currency": "USD",
+   "change_pct": 4.2,
+   "rel_volume": 10.3,
+   "entry": 4.075,
+   "exit": 4.0501,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.81
+  },
+  {
+   "date": "2026-12-15",
+   "time": "15:52",
+   "symbol": "IRDM",
+   "currency": "USD",
+   "change_pct": 4.7,
+   "rel_volume": 4.1,
+   "entry": 48.03,
+   "exit": 48.06,
+   "alerted": false,
+   "reason": "fin_de_seance",
+   "ret_pct": -3.14
   }
  ]
 }
