@@ -12,10 +12,10 @@ import json
 import os
 from datetime import datetime, timezone
 
-from labo import donnees
-from labo.backtest.moteur import Reglages
-from labo.backtest.validation import juger
-from labo.strategies import charger_tout
+from labo.information import donnees
+from labo.traitement.backtest.moteur import Reglages
+from labo.traitement.backtest.validation import juger
+from labo.traitement.strategies import charger_tout
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RESULTATS = os.path.join(ICI, "resultats")

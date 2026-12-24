@@ -3,7 +3,7 @@
 **Nouveau (déc. 2026) : environnement de trading multi-agents.** Le labo (`labo/`) sert à fabriquer un indicateur
 100 % mathématique et à juger chaque stratégie avec un seul moteur de backtest et un protocole strict.
 Lire d'abord [`CLAUDE.md`](CLAUDE.md), puis [`docs/architecture.md`](docs/architecture.md) et
-[`docs/protocole.md`](docs/protocole.md). L'équipe d'agents Claude Code est dans `.claude/agents/`.
+[`docs/protocole.md`](docs/protocole.md). Organisation : information → traitement → contrôle du risque → exécution (simulée). Les agents Claude Code sont dans `.claude/agents/`.
 
 ```
 pip install -r requirements.txt

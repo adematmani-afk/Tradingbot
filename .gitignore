@@ -1,3 +1,3 @@
 __pycache__/
-labo/cache/
+labo/**/cache/
 .pytest_cache/

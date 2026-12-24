@@ -1,8 +1,8 @@
 import numpy as np
 import pandas as pd
 
-from labo.backtest.mesures import mesurer
-from labo.backtest.moteur import Reglages, executer
+from labo.traitement.backtest.mesures import mesurer
+from labo.traitement.backtest.moteur import Reglages, executer
 
 
 def bougies(rows):

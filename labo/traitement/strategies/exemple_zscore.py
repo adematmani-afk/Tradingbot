@@ -5,7 +5,7 @@ Avec ce ratio, le seuil de rentabilité est un taux de réussite d'environ 25 % 
 """
 import numpy as np
 
-from labo.indicateurs.base import atr, zscore
+from labo.traitement.indicateurs.base import atr, zscore
 from . import strategie
 
 

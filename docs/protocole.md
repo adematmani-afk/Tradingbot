@@ -1,7 +1,7 @@
 # Protocole de validation
 
 Une stratégie ne passe au papier (simulation en direct) que si **tous** ces points sont vrais.
-Ces seuils sont dans `labo/backtest/validation.py` (CRITERES) ; les changer = décision écrite au journal.
+Ces seuils sont dans `labo/traitement/backtest/validation.py` (CRITERES) ; les changer = décision écrite au journal.
 
 1. **Fixée avant le test.** Les paramètres sont choisis sur la période d'entraînement (1re moitié).
    La période de test (2e moitié) n'est regardée qu'une fois. Si on retouche après l'avoir vue,

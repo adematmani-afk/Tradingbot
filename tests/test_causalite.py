@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from labo.indicateurs import REGISTRE
+from labo.traitement.indicateurs import REGISTRE
 
 
 @pytest.mark.parametrize("nom", sorted(REGISTRE))
