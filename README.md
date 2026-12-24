@@ -1,5 +1,21 @@
 # Tradingbot
 
+**Nouveau (déc. 2026) : environnement de trading multi-agents.** Le labo (`labo/`) sert à fabriquer un indicateur
+100 % mathématique et à juger chaque stratégie avec un seul moteur de backtest et un protocole strict.
+Lire d'abord [`CLAUDE.md`](CLAUDE.md), puis [`docs/architecture.md`](docs/architecture.md) et
+[`docs/protocole.md`](docs/protocole.md). L'équipe d'agents Claude Code est dans `.claude/agents/`.
+
+```
+pip install -r requirements.txt
+python -m pytest -q tests
+python -m labo.lancer --strategie exemple_zscore --ticker BTCC-B.TO --intervalle 1h
+```
+
+---
+
+## Ancien système d'alertes (toujours en simulation)
+
+
 Signaux intraday sur un FNB Bitcoin coté en CAD au TSX (par défaut BTCC.B), envoyés sur le téléphone avec [ntfy](https://ntfy.sh).
 Le script ne passe aucun ordre : il propose, et tu exécutes toi-même dans Wealthsimple.
 
