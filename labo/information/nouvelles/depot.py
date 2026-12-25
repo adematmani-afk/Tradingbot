@@ -11,7 +11,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from datetime import timedelta
 
-from labo.information.nouvelles import criticite
+from labo.information.nouvelles import criticite, geographie
 from labo.information.nouvelles.modele import iso, lire_iso, maintenant
 
 CHEMIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cache", "nouvelles.sqlite")
@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS nouvelles(
   id TEXT PRIMARY KEY, evenement TEXT NOT NULL, source TEXT NOT NULL, domaine TEXT NOT NULL,
   titre TEXT NOT NULL, url TEXT NOT NULL, publie TEXT, connu_le TEXT NOT NULL, ancienne INTEGER NOT NULL,
   langue TEXT, lieux TEXT NOT NULL, categories TEXT NOT NULL, ton REAL, score INTEGER NOT NULL,
-  officiel INTEGER NOT NULL);
+  officiel INTEGER NOT NULL, pays TEXT NOT NULL, mers TEXT NOT NULL, matieres TEXT NOT NULL, rupture INTEGER NOT NULL);
 CREATE INDEX IF NOT EXISTS i_connu ON nouvelles(connu_le);
 CREATE INDEX IF NOT EXISTS i_evenement ON nouvelles(evenement);
 CREATE TABLE IF NOT EXISTS sources(
@@ -112,10 +112,11 @@ class Depot:
                 m = mots(n.titre)
                 evenement = (None if ancienne else groupe.chercher(m)) or n.id
                 self.db.execute(
-                    "INSERT INTO nouvelles VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                    "INSERT INTO nouvelles VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                     (n.id, evenement, n.source, n.domaine, n.titre, n.url, publie, t, ancienne, n.langue,
                      json.dumps(n.lieux, ensure_ascii=False), json.dumps(n.categories), n.ton,
-                     criticite.score_article(n.categories, n.officiel), n.officiel))
+                     criticite.score_article(n.categories, n.officiel, n.rupture, len(n.matieres)), n.officiel,
+                     *(json.dumps(v, ensure_ascii=False) for v in (n.pays, n.mers, n.matieres)), n.rupture))
                 if not ancienne:
                     groupe.ajouter(n.id, evenement, m)
                 ajoutees += 1
@@ -141,7 +142,7 @@ class Depot:
                 (nom, iso(quand or maintenant()), str(erreur)[:300]))
 
     def purger(self, jours=14, quand=None):
-        """Retire les événements anciens et mineurs. Un événement critique est gardé en entier."""
+        """Retire les événements anciens et mineurs. Un événement important est gardé en entier."""
         limite = iso((quand or maintenant()) - timedelta(days=jours))
         with self.db:
             return self.db.execute(
@@ -149,37 +150,68 @@ class Depot:
                      SELECT evenement FROM nouvelles GROUP BY evenement
                      HAVING MAX(connu_le) < ? AND
                             MAX(score) + MIN(25, 5 * (COUNT(DISTINCT domaine) - 1)) < ?)""",
-                (limite, criticite.SEUIL_CRITIQUE)).rowcount
+                (limite, criticite.SEUIL_IMPORTANT)).rowcount
 
     # --- lecture (contrat avec le traitement) -------------------------------------------------------
-    def evenements(self, heures=24, a=None, seuil=criticite.SEUIL_CRITIQUE, lieu=None, categorie=None):
+    def evenements(self, heures=24, a=None, seuil=criticite.SEUIL_CRITIQUE, lieu=None, categorie=None,
+                   continent=None, mer=None):
         """Événements classés, tels qu'on les connaissait à l'instant `a` (maintenant par défaut)."""
         a = a or maintenant()
+        periode = (iso(a), iso(a - timedelta(hours=heures)))
         groupes = defaultdict(list)
         for r in self.db.execute(
-                "SELECT * FROM nouvelles WHERE connu_le <= ? AND connu_le > ? AND ancienne=0 ORDER BY connu_le, rowid",
-                (iso(a), iso(a - timedelta(hours=heures)))):
+                """SELECT * FROM nouvelles WHERE connu_le <= ? AND connu_le > ? AND ancienne=0 AND evenement IN (
+                     SELECT evenement FROM nouvelles WHERE connu_le <= ? AND connu_le > ? AND ancienne=0
+                     GROUP BY evenement
+                     HAVING MAX(score) + MIN(25, 5 * (COUNT(DISTINCT domaine) - 1)) >= ? OR (MAX(rupture) > 0 AND COUNT(DISTINCT domaine) >= ?))
+                   ORDER BY connu_le, rowid""", (*periode, *periode, seuil, criticite.MEDIAS_DIFFUSION)):
             groupes[r["evenement"]].append(r)
         sortie = []
         for cle, articles in groupes.items():
             tete = max(articles, key=lambda r: r["score"])
             medias = sorted({r["domaine"] for r in articles})
-            score = criticite.score_evenement(tete["score"], len(medias))
+            score = criticite.score_evenement(tete["score"], len(medias), any(r["rupture"] for r in articles))
             if score < seuil:
                 continue
             categories = criticite.fusionner(*(json.loads(r["categories"]) for r in articles))
+            categories = sorted(categories, key=lambda c: categories[c] * criticite.CATEGORIES[c][0], reverse=True)
             lieux = list(dict.fromkeys(x for r in articles for x in json.loads(r["lieux"])))
-            if categorie and categorie not in categories:
-                continue
-            if lieu and not any(lieu.lower() in x.lower() for x in lieux):
+            pays = geographie.principaux(Counter(x for r in articles for x in json.loads(r["pays"])))
+            mers = list(dict.fromkeys(x for r in articles for x in json.loads(r["mers"])))
+            matieres = [m for m, _ in Counter(x for r in articles for x in json.loads(r["matieres"])).most_common(3)]
+            continents = geographie.continents(pays, mers)
+            if (categorie and categorie not in categories) or (continent and continent not in continents) \
+                    or (mer and mer not in mers) \
+                    or (lieu and not any(lieu.lower() in x.lower() for x in lieux)):
                 continue
             sortie.append({
                 "evenement": cle, "score": score, "titre": tete["titre"], "url": tete["url"],
-                "langue": tete["langue"], "categories": sorted(categories, key=categories.get, reverse=True),
-                "lieux": lieux[:10], "medias": medias, "officiel": any(r["officiel"] for r in articles),
+                "langue": tete["langue"], "categories": categories, "continents": continents, "mers": mers,
+                "pays": [geographie.PAYS[p]["nom"] for p in pays], "lieux": lieux[:10],
+                "matieres": matieres, "actifs": criticite.actifs(matieres, categories, pays),
+                "medias": medias, "officiel": any(r["officiel"] for r in articles),
                 "publie": tete["publie"], "connu_le": articles[0]["connu_le"],
                 "derniere_mention": articles[-1]["connu_le"]})
         return sorted(sortie, key=lambda e: (e["score"], len(e["medias"]), e["derniere_mention"]), reverse=True)
+
+    def couverture(self, heures=24, a=None, population_min=1_000_000):
+        """Par continent : volume reçu, et pays peuplés dont rien n'est arrivé. Un vide est à combler, pas à croire."""
+        a = a or maintenant()
+        r = {c: {"articles": 0, "medias": set(), "pays": Counter()} for c in geographie.CONTINENTS}
+        for x in self.db.execute("SELECT pays, domaine FROM nouvelles WHERE connu_le <= ? AND connu_le > ? AND ancienne=0",
+                                 (iso(a), iso(a - timedelta(hours=heures)))):
+            codes = json.loads(x["pays"])
+            for c in geographie.continents(codes):
+                r[c]["articles"] += 1
+                r[c]["medias"].add(x["domaine"])
+            for p in codes:
+                r[geographie.PAYS[p]["continent"]]["pays"][p] += 1
+        for c, v in r.items():
+            attendus = [p for p, d in geographie.PAYS.items() if d["continent"] == c and d["population"] >= population_min]
+            v["medias"], v["muets"] = len(v["medias"]), sorted(
+                {geographie.PAYS[p]["nom"] for p in attendus if not v["pays"][p]})
+            v["pays"] = len(v["pays"])
+        return r
 
     def sante(self, catalogue, quand=None):
         """État de chaque source. Le silence d'une source n'est pas une absence de nouvelles."""

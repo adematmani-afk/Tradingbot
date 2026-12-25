@@ -1,0 +1,83 @@
+{
+ "note": "Mots cherchés dans Google Actualités pour chaque pays, selon la langue.",
+ "langues": {
+  "en": {
+   "hl": "en-US",
+   "gl": "US",
+   "ceid": "US:en",
+   "mots": "mine OR port OR factory OR military OR explosion OR strike OR oil OR economy OR sanctions OR outage OR ship"
+  },
+  "fr": {
+   "hl": "fr",
+   "gl": "FR",
+   "ceid": "FR:fr",
+   "mots": "mine OR port OR usine OR armée OR explosion OR grève OR pétrole OR économie OR sanctions OR panne OR navire"
+  },
+  "es": {
+   "hl": "es-419",
+   "gl": "US",
+   "ceid": "US:es-419",
+   "mots": "mina OR puerto OR fábrica OR ejército OR explosión OR huelga OR petróleo OR economía OR sanciones OR apagón OR buque"
+  },
+  "pt": {
+   "hl": "pt-BR",
+   "gl": "BR",
+   "ceid": "BR:pt-419",
+   "mots": "mina OR porto OR fábrica OR exército OR explosão OR greve OR petróleo OR economia OR sanções OR apagão OR navio"
+  },
+  "de": {
+   "hl": "de",
+   "gl": "DE",
+   "ceid": "DE:de",
+   "mots": "Bergwerk OR Hafen OR Fabrik OR Militär OR Explosion OR Streik OR Öl OR Wirtschaft OR Sanktionen OR Stromausfall"
+  },
+  "it": {
+   "hl": "it",
+   "gl": "IT",
+   "ceid": "IT:it",
+   "mots": "miniera OR porto OR fabbrica OR esercito OR esplosione OR sciopero OR petrolio OR economia OR sanzioni OR blackout"
+  },
+  "ar": {
+   "hl": "ar",
+   "gl": "AE",
+   "ceid": "AE:ar",
+   "mots": "منجم OR ميناء OR مصنع OR الجيش OR انفجار OR إضراب OR النفط OR اقتصاد OR عقوبات OR سفينة"
+  },
+  "ru": {
+   "hl": "ru",
+   "gl": "RU",
+   "ceid": "RU:ru",
+   "mots": "шахта OR порт OR завод OR армия OR взрыв OR забастовка OR нефть OR экономика OR санкции OR авария"
+  },
+  "id": {
+   "hl": "id",
+   "gl": "ID",
+   "ceid": "ID:id",
+   "mots": "tambang OR pelabuhan OR pabrik OR militer OR ledakan OR mogok OR minyak OR ekonomi OR kapal"
+  },
+  "tr": {
+   "hl": "tr",
+   "gl": "TR",
+   "ceid": "TR:tr",
+   "mots": "maden OR liman OR fabrika OR ordu OR patlama OR grev OR petrol OR ekonomi OR yaptırım OR gemi"
+  },
+  "ja": {
+   "hl": "ja",
+   "gl": "JP",
+   "ceid": "JP:ja",
+   "mots": "鉱山 OR 港 OR 工場 OR 自衛隊 OR 爆発 OR ストライキ OR 原油 OR 経済 OR 制裁 OR 停電"
+  },
+  "ko": {
+   "hl": "ko",
+   "gl": "KR",
+   "ceid": "KR:ko",
+   "mots": "광산 OR 항만 OR 공장 OR 군사 OR 폭발 OR 파업 OR 원유 OR 경제 OR 제재 OR 정전"
+  },
+  "zh": {
+   "hl": "zh-TW",
+   "gl": "TW",
+   "ceid": "TW:zh-Hant",
+   "mots": "礦山 OR 港口 OR 工廠 OR 軍事 OR 爆炸 OR 罷工 OR 石油 OR 經濟 OR 制裁 OR 停電"
+  }
+ }
+}

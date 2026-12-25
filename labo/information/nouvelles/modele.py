@@ -19,6 +19,10 @@ class Nouvelle:
     langue: str | None = None
     lieux: list = field(default_factory=list)       # lieux cités
     categories: dict = field(default_factory=dict)  # {categorie: force du signal, de 0 à 1}
+    pays: list = field(default_factory=list)        # pays au centre de l'article (codes FIPS)
+    mers: list = field(default_factory=list)        # zones maritimes citées
+    matieres: list = field(default_factory=list)    # matières négociables citées
+    rupture: int = 0                  # 0, 10 ou 15 : l'article décrit-il un choc ?
     ton: float | None = None          # ton du texte selon GDELT (négatif = sombre)
     officiel: bool = False            # publié par l'institution elle-même
     media: str | None = None          # adresse du vrai média quand le lien passe par un agrégateur

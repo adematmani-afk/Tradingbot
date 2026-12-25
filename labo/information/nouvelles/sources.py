@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import time
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
@@ -18,7 +19,7 @@ from zoneinfo import ZoneInfo
 import requests
 from defusedxml import ElementTree
 
-from labo.information.nouvelles import criticite
+from labo.information.nouvelles import criticite, geographie
 from labo.information.nouvelles.modele import Nouvelle, iso, nettoyer, url_valide
 
 CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")
@@ -138,7 +139,11 @@ def analyser_flux(contenu, source):
             source=source["nom"], titre=titre, url=lien, publie=date, langue=source.get("langue"),
             lieux=[source["pays"]] if source.get("pays") else [],
             categories={} if mineur else criticite.fusionner(fixes, criticite.par_titre(texte)),
-            officiel=source.get("officiel", False), media=media))
+            officiel=source.get("officiel", False), media=media,
+            pays=(geographie.pays_du_titre(titre) or geographie.codes_du_nom(source.get("pays"))
+                  or geographie.pays_du_site(media or lien)),
+            mers=geographie.mers(texte), matieres=criticite.matieres(texte),
+            rupture=0 if mineur else max(source.get("rupture", 0), criticite.rupture(texte))))
     if vus and not nouvelles:
         raise SourceEnPanne(f"{vus} élément(s) reçu(s), aucun lisible : le format a changé")
     return nouvelles
@@ -189,7 +194,19 @@ def analyser_gkg(texte, source):
             code, _, position = bloc.rpartition(",")
             if code and position.isdigit() and int(position) < EN_TETE:
                 themes[code] += 1
-        lieux = dict.fromkeys(b.split("#")[1] for b in x[9].split(";") if b.count("#") >= 2)
+        lieux, pays = Counter(), Counter()
+        for bloc in x[10].split(";"):
+            b = bloc.split("#")
+            if len(b) >= 9 and b[1]:
+                poids = 3 if b[-1].isdigit() and int(b[-1]) < EN_TETE else 1    # le lieu du début compte plus
+                lieux[b[1]] += poids
+                if b[2] in geographie.PAYS:
+                    pays[b[2]] += poids
+        lieux = [nettoyer(lieu, 100) for lieu, _ in lieux.most_common(15)]
+        for code in geographie.pays_du_titre(titre):
+            pays[code] += 3
+        if not pays:    # un journal local ne nomme pas toujours son pays : l'adresse du site le donne
+            pays.update(geographie.pays_du_site(x[4]))
         langue = re.search(r"srclc:(\w+)", x[25])
         try:
             ton = round(float(x[15].split(",")[0]), 2)
@@ -197,7 +214,9 @@ def analyser_gkg(texte, source):
             ton = None
         nouvelles.append(Nouvelle(
             source=source["nom"], titre=titre, url=x[4], langue=langue.group(1) if langue else "eng",
-            lieux=[nettoyer(lieu, 100) for lieu in lieux if lieu][:15], ton=ton,
+            lieux=lieux, pays=geographie.principaux(pays), ton=ton,
+            mers=geographie.mers(" ; ".join([titre, *lieux[:5]])),
+            matieres=criticite.matieres(titre, themes), rupture=criticite.rupture(titre, themes),
             categories=criticite.fusionner(criticite.par_themes(themes), criticite.par_titre(titre))))
     return nouvelles
 
@@ -271,13 +290,52 @@ def lire_yahoo(source, etat):
                 vues[url] = Nouvelle(
                     source=source["nom"], titre=titre, url=url, langue="en",
                     publie=iso(datetime.fromtimestamp(publie, timezone.utc)) if publie else None,
-                    categories=criticite.par_titre(titre))
+                    categories=criticite.par_titre(titre), rupture=criticite.rupture(titre),
+                    matieres=criticite.matieres(titre), pays=geographie.pays_du_titre(titre),
+                    mers=geographie.mers(titre))
     if len(echecs) == len(source["recherches"]):
         raise SourceEnPanne(echecs[0])
     return Recolte(list(vues.values()), avertissement=" ; ".join(echecs) or None)
 
 
-LECTEURS = {"rss": lire_flux, "gdelt": lire_gdelt, "yahoo": lire_yahoo}
+# --- Google Actualités, pays par pays ----------------------------------------------------------------
+# Complète GDELT dans les pays peu couverts : une recherche par pays, dans une langue qu'on y parle.
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vocabulaire.json"), encoding="utf-8") as _f:
+    VOCABULAIRE = json.load(_f)["langues"]
+
+
+def lire_google(source, etat):
+    """Interroge `lot` pays du continent, puis reprend au suivant au prochain passage."""
+    codes = sorted(c for c, p in geographie.PAYS.items() if p["continent"] == source["continent"] and p.get("recherche"))
+    depart = int(etat.get("curseur") or 0) % len(codes)
+    lot = [codes[(depart + k) % len(codes)] for k in range(min(source["lot"], len(codes)))]
+    r, echecs = Recolte(curseur=str((depart + len(lot)) % len(codes))), []
+    for k, code in enumerate(lot):
+        if k:
+            time.sleep(1)
+        langue, nom = geographie.PAYS[code]["recherche"]
+        v = VOCABULAIRE[langue]
+        try:
+            _, contenu = telecharger("https://news.google.com/rss/search", params={
+                "q": f'"{nom}" ({v["mots"]}) when:1d', "hl": v["hl"], "gl": v["gl"], "ceid": v["ceid"]})
+            trouvees = analyser_flux(contenu, {"nom": source["nom"], "langue": langue})
+        except (SourceEnPanne, requests.RequestException) as e:
+            echecs.append(f"{geographie.PAYS[code]['nom']} : {e}")
+            if "429" in str(e) or "503" in str(e):
+                break           # Google demande de ralentir : on s'arrête là
+            continue
+        for n in trouvees:
+            # Le pays cherché ne vaut que faute de mieux : une mer citée situe mieux l'événement.
+            n.pays = geographie.pays_du_titre(n.titre) or ([] if n.mers else [code])
+        r.nouvelles += trouvees
+    if echecs and not r.nouvelles:
+        raise SourceEnPanne(echecs[0])
+    r.avertissement = " ; ".join(echecs)[:300] or None
+    return r
+
+
+LECTEURS = {"rss": lire_flux, "gdelt": lire_gdelt, "yahoo": lire_yahoo, "google": lire_google}
 
 
 def lire(source, etat):

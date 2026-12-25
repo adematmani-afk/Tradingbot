@@ -17,6 +17,7 @@ from datetime import timedelta
 
 from labo.information.nouvelles.criticite import CATEGORIES, SEUIL_CRITIQUE
 from labo.information.nouvelles.depot import CHEMIN, Depot
+from labo.information.nouvelles.geographie import CONTINENTS, MERS
 from labo.information.nouvelles.modele import lire_iso, maintenant
 from labo.information.nouvelles.sources import charger_catalogue, lire
 
@@ -73,8 +74,11 @@ def afficher_bilan(b):
 def afficher_evenements(evenements, limite):
     for e in evenements[:limite]:
         print(f"[{e['score']:3d}] {e['titre']}")
-        print(f"      {', '.join(e['categories'])} | {len(e['medias'])} média(s){' | OFFICIEL' if e['officiel'] else ''}"
-              f" | connu le {e['connu_le']} | {', '.join(e['lieux'][:3])}")
+        print(f"      {', '.join(e['categories'][:4]) or 'forte diffusion'} | {len(e['medias'])} média(s){' | OFFICIEL' if e['officiel'] else ''}"
+              f" | connu le {e['connu_le']} | {', '.join(e['continents'] + e['mers'])}"
+              f" | {', '.join(e['pays'][:3])}")
+        if e["actifs"]:
+            print(f"      à surveiller : {', '.join(e['actifs'])}")
         print(f"      {e['url']}")
     print(f"{len(evenements)} événement(s)")
 
@@ -111,9 +115,12 @@ def main(argv=None):
     c.add_argument("--seuil", type=int, default=SEUIL_CRITIQUE)
     c.add_argument("--lieu", help="nom anglais, ex. Quebec, Canada, Japan")
     c.add_argument("--categorie", choices=sorted(CATEGORIES))
+    c.add_argument("--continent", choices=CONTINENTS)
+    c.add_argument("--mer", choices=sorted(MERS))
     c.add_argument("--limite", type=int, default=30)
     c.add_argument("--json", action="store_true")
     sp.add_parser("sante", help="état des sources")
+    sp.add_parser("couverture", help="volume par continent et pays sans nouvelles")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -130,11 +137,16 @@ def main(argv=None):
             except KeyboardInterrupt:
                 print("Veille arrêtée.")
         elif a.action == "critiques":
-            ev = depot.evenements(a.heures, seuil=a.seuil, lieu=a.lieu, categorie=a.categorie)
+            ev = depot.evenements(a.heures, seuil=a.seuil, lieu=a.lieu, categorie=a.categorie,
+                                  continent=a.continent, mer=a.mer)
             if a.json:
                 print(json.dumps(ev[:a.limite], ensure_ascii=False, indent=1))
             else:
                 afficher_evenements(ev, a.limite)
+        elif a.action == "couverture":
+            for c, v in depot.couverture().items():
+                print(f"{c:17s} {v['articles']:7d} articles | {v['medias']:5d} médias | {v['pays']:3d} pays"
+                      f"{' | aucune nouvelle : ' + ', '.join(v['muets']) if v['muets'] else ''}")
         else:
             for s in depot.sante(catalogue):
                 print(f"{s['etat']:15s} {s['nom']:32s} {s['detail']}")

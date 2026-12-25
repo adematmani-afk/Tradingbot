@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from labo.information.nouvelles import criticite, sources, veille
+from labo.information.nouvelles import criticite, epreuve, geographie, sources, veille
 from labo.information.nouvelles.depot import Depot
 from labo.information.nouvelles.modele import Nouvelle, iso, nettoyer, url_canonique
 from labo.information.nouvelles.sources import Recolte, SourceEnPanne
@@ -62,9 +62,11 @@ def test_themes_et_scores():
     assert criticite.par_themes({"SANCTIONS": 1}) == {"commerce_sanctions": 0.5}
     assert criticite.par_themes({"SANCTIONS": 3}) == {"commerce_sanctions": 0.85}
     assert criticite.score_article({}) == 0
-    assert criticite.score_article({"macro": 1.0}, officiel=True) == 60
+    assert criticite.score_article({"macro": 1.0}, officiel=True) == 65
     assert criticite.score_evenement(50, 3) == 60
     assert criticite.score_evenement(50, 100) == 75
+    assert criticite.score_evenement(0, 14, en_rupture=True) == 0
+    assert criticite.score_evenement(0, 15, en_rupture=True) == criticite.SEUIL_CRITIQUE
 
 
 RSS = """<?xml version="1.0"?><rss><channel><title>Fil</title>
@@ -132,7 +134,7 @@ def ligne_gkg(url="https://journal.qc.ca/a", titre="Gr&#xE8;ve au port"):
     x = [""] * 27
     x[3], x[4] = "journal.qc.ca", url
     x[8] = "SANCTIONS,20;SANCTIONS,90;CYBER_ATTACK,3000"
-    x[9] = "4#Montreal, Quebec, Canada#CA#CA10#45.5#-73.5#1;1#Canada#CA#CA#60#-96#CA"
+    x[10] = "4#Montreal, Quebec, Canada#CA#CA10##45.5#-73.5#1#40;1#Canada#CA#CA##60#-96#CA#90;1#France#FR#FR##46#2#FR#2900"
     x[15], x[25] = "-2.561,1,2", "srclc:fra;eng:GT-FRA 1.0"
     x[26] = f"<PAGE_TITLE>{titre}</PAGE_TITLE>"
     return "\t".join(x)
@@ -143,8 +145,9 @@ def test_gkg():
     assert len(r) == 1
     n = r[0]
     assert (n.titre, n.langue, n.ton) == ("Grève au port", "fra", -2.56)
-    assert n.lieux == ["Montreal, Quebec, Canada", "Canada"]
-    assert n.categories == {"commerce_sanctions": 0.85}      # le thème cité au loin est ignoré
+    assert n.lieux == ["Montreal, Quebec, Canada", "Canada", "France"] and n.pays == ["CA"]
+    assert n.categories["commerce_sanctions"] == 0.85 and "social" in n.categories
+    assert "cyber" not in n.categories                       # le thème cité au loin est ignoré
 
 
 def faux_gdelt(monkeypatch, dernier, absents=()):
@@ -194,7 +197,7 @@ def test_dedoublonnage_et_regroupement(depot):
     c = nouvelle("Hockey: Montreal wins against Toronto tonight", "https://c.com/1")
     assert depot.enregistrer("test", Recolte([a, b, c, a]), T0) == 3
     assert depot.enregistrer("test", Recolte([a]), T0) == 0
-    ev = depot.evenements(a=T0)
+    ev = depot.evenements(a=T0, seuil=60)
     assert len(ev) == 1 and ev[0]["medias"] == ["a.com", "b.com"] and ev[0]["score"] == 60
 
 
@@ -202,7 +205,7 @@ def test_regroupement_en_chinois(depot):
     depot.enregistrer("t", Recolte([
         nouvelle("中国人民银行宣布下调利率", "https://a.cn/1", categories={"politique_monetaire": 1.0}),
         nouvelle("中国人民银行宣布下调利率了", "https://b.cn/1", categories={"politique_monetaire": 1.0})]), T0)
-    assert len(depot.evenements(a=T0)) == 1
+    assert len(depot.evenements(a=T0, seuil=60)) == 1
 
 
 def test_aucune_fuite_du_futur(depot):
@@ -219,15 +222,18 @@ def test_vieille_nouvelle_et_date_future(depot):
     depot.enregistrer("t", Recolte([
         nouvelle("Bank run in progress somewhere", "https://a.com/1", publie=iso(T0 - timedelta(days=30))),
         nouvelle("Market crash reported everywhere", "https://a.com/2", publie=iso(T0 + timedelta(days=2)))]), T0)
-    ev = depot.evenements(a=T0)
+    ev = depot.evenements(a=T0, seuil=60)
     assert [e["url"] for e in ev] == ["https://a.com/2"] and ev[0]["publie"] is None
 
 
 def test_filtres(depot):
     depot.enregistrer("t", Recolte([
         nouvelle("Bank failure shakes markets", "https://a.com/1", lieux=["Quebec, Canada"])]), T0)
-    assert depot.evenements(a=T0, lieu="quebec") and not depot.evenements(a=T0, lieu="Japan")
-    assert depot.evenements(a=T0, categorie="crise_financiere") and not depot.evenements(a=T0, categorie="cyber")
+    def n(**k):
+        return len(depot.evenements(a=T0, seuil=60, **k))
+
+    assert n(lieu="quebec") and not n(lieu="Japan")
+    assert n(categorie="crise_financiere") and not n(categorie="cyber")
 
 
 def test_purge_garde_le_critique(depot):
@@ -266,3 +272,56 @@ def test_espacement_apres_echecs(depot):
     for _ in range(9):
         depot.noter_echec("t", "x", T0)
     assert veille.prochain_essai(s, depot.etat_source("t")) == T0 + timedelta(minutes=60)
+
+
+def test_mine_au_chili_classee_par_continent_avec_ses_actifs(depot):
+    titre = "Codelco confirma fallecimiento de operario tras derrumbe en mina de cobre"
+    n = sources.analyser_flux(f"<rss><item><title>{titre}</title><link>https://diario.cl/1</link></item></rss>",
+                              {"nom": "x"})
+    depot.enregistrer("x", Recolte(n), T0)
+    e = depot.evenements(a=T0)[0]
+    assert e["continents"] == ["Amérique du Sud"] and "minerais" in e["categories"]
+    assert {"HG=F", "ECH"} <= set(e["actifs"])
+    assert not depot.evenements(a=T0, continent="Europe")
+
+
+def test_zone_maritime_sans_pays():
+    assert geographie.mers("Tanker seized near Strait of Hormuz") == ["détroit d'Ormuz et golfe Persique"]
+    assert geographie.continents([], ["mer Rouge et Bab el-Mandeb"]) == ["Afrique", "Asie"]
+
+
+def test_pays_des_titres_et_des_sites():
+    assert geographie.pays_du_titre("Blast in \u0130ran and in South Korea") == ["IR", "KS"]
+    assert geographie.pays_du_titre("Nigeria: port strike") == ["NI"]
+    assert geographie.pays_du_site("https://www.emol.cl/a") == ["CI"]
+    assert geographie.pays_du_site("https://exemple.tv/a") == geographie.pays_du_site("https://a.com") == []
+
+
+def test_couverture_montre_les_pays_muets(depot):
+    depot.enregistrer("t", Recolte([nouvelle("Une nouvelle", "https://a.cl/1", pays=["CI"])]), T0)
+    v = depot.couverture(a=T0)["Amérique du Sud"]
+    assert v["articles"] == 1 and "Peru" in v["muets"] and "Chile" not in v["muets"]
+
+
+def test_epreuves_valides():
+    epreuves = epreuve.charger()
+    assert {e["continent"] for e in epreuves if e["continent"]} == set(geographie.CONTINENTS) - {"Antarctique"}
+    assert all(e["groupe"] in ("reglage", "examen") for e in epreuves)
+    assert all(e.get("maritime") is None or e["maritime"] in geographie.MERS for e in epreuves)
+
+
+def test_google_interroge_chaque_pays(monkeypatch):
+    demandes = []
+
+    def telecharger(url, params=None, **k):
+        demandes.append(params["q"])
+        if "Perú" in params["q"]:
+            raise SourceEnPanne("HTTP 500")
+        return None, RSS.encode()
+
+    monkeypatch.setattr(sources, "telecharger", telecharger)
+    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 5}, {"curseur": "0"})
+    assert len(demandes) == 5 and r.curseur == "5" and r.nouvelles[0].pays
+    r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 500}, {"curseur": "5"})
+    assert any("Chile" in q for q in demandes) and r.curseur == "5" and "Peru" in r.avertissement
