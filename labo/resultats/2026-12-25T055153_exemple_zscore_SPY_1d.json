@@ -1,0 +1,74 @@
+{
+ "entrainement": {
+  "trades": 108,
+  "taux_reussite": 28.7,
+  "gain_moyen_r": 2.834,
+  "perte_moyenne_r": 1.148,
+  "ratio_gain_perte": 2.47,
+  "seuil_reussite": 28.8,
+  "esperance_r": -0.005,
+  "erreur_type_r": 0.174,
+  "facteur_profit": 0.99,
+  "meilleur_r": 2.92,
+  "pire_r": -1.58,
+  "pire_serie_pertes": 15,
+  "rendement_pct": -2.24,
+  "baisse_max_pct": -18.89,
+  "esperance_pct": -0.35
+ },
+ "test": {
+  "trades": 112,
+  "taux_reussite": 24.1,
+  "gain_moyen_r": 2.837,
+  "perte_moyenne_r": 1.193,
+  "ratio_gain_perte": 2.38,
+  "seuil_reussite": 29.6,
+  "esperance_r": -0.221,
+  "erreur_type_r": 0.164,
+  "facteur_profit": 0.76,
+  "meilleur_r": 2.93,
+  "pire_r": -2.1,
+  "pire_serie_pertes": 7,
+  "rendement_pct": -23.27,
+  "baisse_max_pct": -26.08,
+  "esperance_pct": -0.308
+ },
+ "glissant_esperance_r": [
+  0.043,
+  -0.669,
+  -0.285,
+  -0.018
+ ],
+ "hasard": {
+  "tirages": 20,
+  "esperance_mediane_r": 0.012,
+  "p": 0.9
+ },
+ "verdict": "REJETÉ",
+ "raisons": [
+  "espérance entraînement <= 0 après frais",
+  "espérance test <= 0 après frais",
+  "ne bat pas le hasard (p = 0.9)"
+ ],
+ "contexte": {
+  "strategie": "exemple_zscore",
+  "params": {},
+  "ticker": "SPY",
+  "intervalle": "1d",
+  "periode": [
+   "1993-01-29 09:30:00-05:00",
+   "2026-12-24 09:30:00-05:00"
+  ],
+  "bougies": 8535,
+  "avertissements_donnees": {},
+  "reglages": {
+   "frais_pct": 0.2,
+   "max_bougies": null,
+   "sortie_fin_de_seance": false,
+   "suivi_stop_r": null,
+   "seuil_breakeven_r": null,
+   "risque_par_trade": 0.01
+  },
+  "lance_le": "2026-12-25T05:51:53+00:00"
+ }
+}

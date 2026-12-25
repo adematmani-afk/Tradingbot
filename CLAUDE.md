@@ -42,6 +42,7 @@ Chaîne d'une idée : hypothèse → formule → indicateur → stratégie → b
 ```
 pip install -r requirements.txt
 python -m pytest -q tests                      # tests (causalité des indicateurs, moteur)
+python -m labo.information.nouvelles critiques # nouvelles du monde, voir docs/information.md
 python -m labo.lancer --liste
 python -m labo.lancer --strategie exemple_zscore --ticker BTCC-B.TO --intervalle 1h
 ```

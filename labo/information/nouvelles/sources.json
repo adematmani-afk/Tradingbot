@@ -1,0 +1,28 @@
+{
+ "sources": [
+  {"nom": "gdelt-anglais", "type": "gdelt", "minutes": 5, "silence_h": 2},
+  {"nom": "gdelt-65-langues", "type": "gdelt", "traduit": true, "minutes": 5, "silence_h": 2},
+  {"nom": "yahoo-marches", "type": "yahoo", "minutes": 10, "recherches": ["Bank of Canada", "Federal Reserve", "TSX", "stock market", "oil", "bitcoin", "gold", "tariffs"]},
+  {"nom": "fed", "ignorer": "federal reserve( board)?", "type": "rss", "url": "https://www.federalreserve.gov/feeds/press_all.xml", "pays": "United States", "langue": "en", "minutes": 5, "silence_h": 336, "officiel": true},
+  {"nom": "bce", "ignorer": "\\becb\\b|european central bank", "type": "rss", "url": "https://www.ecb.europa.eu/rss/press.html", "pays": "Europe", "langue": "en", "minutes": 5, "silence_h": 336, "officiel": true},
+  {"nom": "banque-du-canada", "ignorer": "bank of canada", "type": "rss", "url": "https://www.bankofcanada.ca/content_type/press-releases/feed/", "pays": "Canada", "langue": "en", "minutes": 5, "silence_h": 720, "officiel": true},
+  {"nom": "banque-angleterre", "ignorer": "bank of england", "type": "rss", "url": "https://www.bankofengland.co.uk/rss/news", "pays": "United Kingdom", "langue": "en", "minutes": 5, "silence_h": 336, "officiel": true},
+  {"nom": "banque-du-japon", "ignorer": "bank of japan", "type": "rss", "url": "https://www.boj.or.jp/en/rss/whatsnew.xml", "pays": "Japan", "langue": "en", "minutes": 10, "silence_h": 336, "officiel": true},
+  {"nom": "sec-8k", "contact": true, "resume": true, "type": "rss", "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&owner=include&count=100&output=atom", "pays": "United States", "langue": "en", "minutes": 5, "silence_h": 96, "officiel": true},
+  {"nom": "nasdaq-suspensions", "suspensions": true, "page": "https://www.nasdaqtrader.com/Trader.aspx?id=TradeHalts", "type": "rss", "url": "https://www.nasdaqtrader.com/rss.aspx?feed=tradehalts", "pays": "United States", "langue": "en", "minutes": 5, "silence_h": 96, "categories": ["entreprise"], "officiel": true},
+  {"nom": "usgs-seismes", "type": "rss", "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.atom", "langue": "en", "minutes": 5, "silence_h": 336, "categories": ["catastrophe"], "officiel": true},
+  {"nom": "gdacs-catastrophes", "mineur": "^green\\b", "type": "rss", "url": "https://www.gdacs.org/xml/rss.xml", "langue": "en", "minutes": 10, "silence_h": 72, "officiel": true},
+  {"nom": "bbc-monde", "type": "rss", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "langue": "en", "minutes": 10},
+  {"nom": "bbc-affaires", "type": "rss", "url": "https://feeds.bbci.co.uk/news/business/rss.xml", "langue": "en", "minutes": 10},
+  {"nom": "al-jazeera", "type": "rss", "url": "https://www.aljazeera.com/xml/rss/all.xml", "langue": "en", "minutes": 10},
+  {"nom": "france24", "type": "rss", "url": "https://www.france24.com/fr/rss", "langue": "fr", "minutes": 10},
+  {"nom": "deutsche-welle", "type": "rss", "url": "https://rss.dw.com/rdf/rss-en-all", "langue": "en", "minutes": 10},
+  {"nom": "cnbc-marches", "type": "rss", "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html", "pays": "United States", "langue": "en", "minutes": 5},
+  {"nom": "coindesk", "type": "rss", "url": "https://www.coindesk.com/arc/outboundfeeds/rss/", "langue": "en", "minutes": 10},
+  {"nom": "radio-canada", "type": "rss", "url": "https://ici.radio-canada.ca/rss/4159", "pays": "Canada", "langue": "fr", "minutes": 10},
+  {"nom": "la-presse-affaires", "type": "rss", "url": "https://www.lapresse.ca/affaires/rss", "pays": "Quebec, Canada", "langue": "fr", "minutes": 10},
+  {"nom": "cbc-affaires", "type": "rss", "url": "https://www.cbc.ca/webfeed/rss/rss-business", "pays": "Canada", "langue": "en", "minutes": 10},
+  {"nom": "google-quebec", "type": "rss", "url": "https://news.google.com/rss/search?q=Qu%C3%A9bec%20%C3%A9conomie%20when%3A1d&hl=fr-CA&gl=CA&ceid=CA%3Afr", "pays": "Quebec, Canada", "langue": "fr", "minutes": 15},
+  {"nom": "google-montreal", "type": "rss", "url": "https://news.google.com/rss/search?q=Montr%C3%A9al%20when%3A1d&hl=fr-CA&gl=CA&ceid=CA%3Afr", "pays": "Quebec, Canada", "langue": "fr", "minutes": 15}
+ ]
+}

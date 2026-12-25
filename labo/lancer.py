@@ -12,7 +12,7 @@ import json
 import os
 from datetime import datetime, timezone
 
-from labo.information import donnees
+from labo.information import donnees, qualite
 from labo.traitement.backtest.moteur import Reglages
 from labo.traitement.backtest.validation import juger
 from labo.traitement.strategies import charger_tout
@@ -56,21 +56,33 @@ def main(argv=None):
                   seuil_breakeven_r=a.breakeven_r, suivi_stop_r=a.suivi_r)
 
     os.makedirs(RESULTATS, exist_ok=True)
+    refus = 0
     for tk in a.ticker or ["BTCC-B.TO"]:
-        df = donnees.charger(tk, a.intervalle)
+        try:
+            df = donnees.charger(tk, a.intervalle)
+            avertissements = qualite.exiger(df)
+        except (donnees.DonneesIndisponibles, qualite.DonneesRefusees) as e:
+            print(f"\n=== {tk} {a.intervalle} : AUCUN BACKTEST, données refusées : {e}")
+            refus += 1
+            continue
         rapport = juger(fn, params, df, rg, a.tirages)
         rapport["contexte"] = {
             "strategie": a.strategie, "params": params, "ticker": tk, "intervalle": a.intervalle,
             "periode": [str(df.index[0]), str(df.index[-1])], "bougies": len(df),
+            "avertissements_donnees": avertissements,
             "reglages": rg.__dict__, "lance_le": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         }
         afficher(rapport)
         enregistrer(rapport)
+    if refus:
+        raise SystemExit(1)
 
 
 def afficher(r):
     c = r["contexte"]
     print(f"\n=== {c['strategie']} {c['params']} | {c['ticker']} {c['intervalle']} | {c['bougies']} bougies")
+    for probleme, n in c["avertissements_donnees"].items():
+        print(f"  DONNÉES       {probleme} : {n}")
     for nom in ("entrainement", "test"):
         m = r[nom]
         if not m.get("trades"):

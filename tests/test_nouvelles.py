@@ -1,0 +1,268 @@
+"""Département Information, nouvelles. Aucun accès au réseau : les sources sont simulées."""
+import io
+import zipfile
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+from labo.information.nouvelles import criticite, sources, veille
+from labo.information.nouvelles.depot import Depot
+from labo.information.nouvelles.modele import Nouvelle, iso, nettoyer, url_canonique
+from labo.information.nouvelles.sources import Recolte, SourceEnPanne
+
+T0 = datetime(2026, 12, 24, 12, 0, tzinfo=timezone.utc)
+
+
+def nouvelle(titre, url, **k):
+    k.setdefault("categories", criticite.par_titre(titre))
+    return Nouvelle("test", titre, url, **k)
+
+
+@pytest.fixture
+def depot():
+    d = Depot(":memory:")
+    yield d
+    d.fermer()
+
+
+def test_catalogue_valide():
+    for s in sources.charger_catalogue():
+        assert s["type"] in sources.LECTEURS and s["minutes"] > 0
+        assert s["type"] != "rss" or s["url"].startswith("https://")
+        assert set(s.get("categories", [])) <= set(criticite.CATEGORIES)
+
+
+def test_url_canonique():
+    a = url_canonique("http://www.Site.com/a/?utm_source=x&b=2&a=1#haut")
+    assert a == url_canonique("https://site.com/a?a=1&b=2")
+    assert a != url_canonique("https://site.com/a?a=1&b=3")
+
+
+def test_nettoyer_titre_hostile():
+    assert nettoyer("<b>Pétrole</b> &amp;amp; gaz\x1b[31m\n\u202e fin") == "Pétrole & gaz [31m fin"
+    assert nettoyer("Hausse < 5 % et > 2 %") == "Hausse < 5 % et > 2 %"
+
+
+@pytest.mark.parametrize("titre,categorie", [
+    ("Bank of Canada holds key rate", "politique_monetaire"),
+    ("La Banque du Canada baisse son taux directeur", "politique_monetaire"),
+    ("Trump imposes 100% tariff on coal", "commerce_sanctions"),
+    ("Panne d’électricité majeure à Montréal", "energie"),
+    ("Séisme de magnitude 7 au Japon", "catastrophe"),
+])
+def test_categories_du_titre(titre, categorie):
+    assert categorie in criticite.par_titre(titre)
+
+
+def test_mots_entiers_seulement():
+    assert criticite.par_titre("Le festival de Bcely et ses hackberries") == {}
+
+
+def test_themes_et_scores():
+    assert criticite.par_themes({"SANCTIONS": 1}) == {"commerce_sanctions": 0.5}
+    assert criticite.par_themes({"SANCTIONS": 3}) == {"commerce_sanctions": 0.85}
+    assert criticite.score_article({}) == 0
+    assert criticite.score_article({"macro": 1.0}, officiel=True) == 60
+    assert criticite.score_evenement(50, 3) == 60
+    assert criticite.score_evenement(50, 100) == 75
+
+
+RSS = """<?xml version="1.0"?><rss><channel><title>Fil</title>
+<item><title><![CDATA[Fed cuts interest rates]]></title><link>https://ex.com/1</link>
+<pubDate>Thu, 24 Dec 2026 07:00:00 -0500</pubDate></item>
+<item><title>Lien dangereux</title><link>javascript:alert(1)</link></item></channel></rss>"""
+ATOM = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><title>8-K - X INC</title>
+<link rel="alternate" href="https://ex.com/2"/><updated>2026-12-24T12:00:00Z</updated>
+<summary>Item 1.03: Bankruptcy or Receivership</summary></entry></feed>"""
+
+
+def test_flux_rss_et_atom():
+    r = sources.analyser_flux(RSS, {"nom": "fed", "pays": "United States", "officiel": True})
+    assert len(r) == 1 and r[0].publie == "2026-12-24T12:00:00Z" and r[0].officiel
+    assert r[0].lieux == ["United States"] and "politique_monetaire" in r[0].categories
+    a = sources.analyser_flux(ATOM, {"nom": "sec", "resume": True})
+    assert a[0].url == "https://ex.com/2" and "entreprise" in a[0].categories
+
+
+def test_nom_de_l_institution_et_alertes_mineures():
+    def cat(titre, **k):
+        x = f"<rss><item><title>{titre}</title><link>https://ex.com/1</link></item></rss>"
+        return sources.analyser_flux(x, {"nom": "x", **k})[0].categories
+
+    assert cat("Bank of Canada unveils new bank note", ignorer="bank of canada") == {}
+    assert "politique_monetaire" in cat("Bank of Canada raises the policy rate", ignorer="bank of canada")
+    assert cat("Green earthquake alert", mineur="^green") == {}
+
+
+def test_suspension_nasdaq():
+    x = """<rss xmlns:n="http://www.nasdaqtrader.com/"><item><title>ABC</title><n:HaltDate>12/24/2026</n:HaltDate>
+    <n:HaltTime>09:50:00.000</n:HaltTime><n:IssueSymbol>ABC</n:IssueSymbol><n:IssueName>Abc Inc</n:IssueName>
+    <n:ReasonCode>T1</n:ReasonCode></item></rss>"""
+    s = {"nom": "n", "suspensions": True, "page": "https://ex.com/?id=1"}
+    n = sources.analyser_flux(x, s)[0]
+    assert "ABC (Abc Inc), motif T1" in n.titre and n.publie == "2026-12-24T14:50:00Z"
+
+
+def test_flux_au_format_change_est_une_panne():
+    with pytest.raises(SourceEnPanne, match="aucun lisible"):
+        sources.analyser_flux("<rss><item><title>Sans lien</title></item></rss>", {"nom": "x"})
+
+
+def test_agregateur_credite_le_vrai_media():
+    x = """<rss><item><title>T</title><link>https://news.google.com/a</link>
+    <source url="https://www.ledevoir.com">Le Devoir</source></item></rss>"""
+    assert sources.analyser_flux(x, {"nom": "g"})[0].domaine == "ledevoir.com"
+
+
+def test_sec_exige_un_contact(monkeypatch):
+    monkeypatch.delenv("INFO_CONTACT", raising=False)
+    with pytest.raises(SourceEnPanne, match="INFO_CONTACT"):
+        sources.lire_flux({"nom": "sec", "url": "https://x", "contact": True}, {})
+
+
+@pytest.mark.parametrize("contenu", [
+    "<html><body>Accès refusé</body></html>", "pas du xml",
+    '<!DOCTYPE x [<!ENTITY a "b">]><rss><channel><item><title>&a;</title></item></channel></rss>'])
+def test_flux_illisible_est_une_panne(contenu):
+    with pytest.raises(SourceEnPanne):
+        sources.analyser_flux(contenu, {"nom": "x"})
+
+
+def ligne_gkg(url="https://journal.qc.ca/a", titre="Gr&#xE8;ve au port"):
+    x = [""] * 27
+    x[3], x[4] = "journal.qc.ca", url
+    x[8] = "SANCTIONS,20;SANCTIONS,90;CYBER_ATTACK,3000"
+    x[9] = "4#Montreal, Quebec, Canada#CA#CA10#45.5#-73.5#1;1#Canada#CA#CA#60#-96#CA"
+    x[15], x[25] = "-2.561,1,2", "srclc:fra;eng:GT-FRA 1.0"
+    x[26] = f"<PAGE_TITLE>{titre}</PAGE_TITLE>"
+    return "\t".join(x)
+
+
+def test_gkg():
+    r = sources.analyser_gkg(ligne_gkg() + "\nligne\tcassée\n", {"nom": "g"})
+    assert len(r) == 1
+    n = r[0]
+    assert (n.titre, n.langue, n.ton) == ("Grève au port", "fra", -2.56)
+    assert n.lieux == ["Montreal, Quebec, Canada", "Canada"]
+    assert n.categories == {"commerce_sanctions": 0.85}      # le thème cité au loin est ignoré
+
+
+def faux_gdelt(monkeypatch, dernier, absents=()):
+    demandes = []
+
+    def telecharger(url, *a, **k):
+        if url.endswith("lastupdate.txt"):
+            return None, f"1 abc http://data.gdeltproject.org/gdeltv2/{dernier}.gkg.csv.zip".encode()
+        nom = url.rsplit("/", 1)[1][:14]
+        demandes.append(nom)
+        if nom in absents:
+            raise SourceEnPanne("HTTP 404")
+        b = io.BytesIO()
+        with zipfile.ZipFile(b, "w") as z:
+            z.writestr("x.csv", ligne_gkg(f"https://j.ca/{nom}"))
+        return None, b.getvalue()
+
+    monkeypatch.setattr(sources, "telecharger", telecharger)
+    return demandes
+
+
+def test_gdelt_rattrape_un_arret(monkeypatch):
+    demandes = faux_gdelt(monkeypatch, "20261224120000", absents=["20261224113000"])
+    r = sources.lire_gdelt({"nom": "g"}, {"curseur": "20261224110000"})
+    assert demandes == ["20261224111500", "20261224113000", "20261224114500", "20261224120000"]
+    assert r.curseur == "20261224120000" and len(r.nouvelles) == 3 and len(r.trous) == 1
+
+
+def test_gdelt_arret_trop_long_laisse_une_trace(monkeypatch, depot):
+    faux_gdelt(monkeypatch, "20261224120000")
+    r = sources.lire_gdelt({"nom": "g", "rattrapage_h": 1, "lots_max": 2}, {"curseur": "20261223120000"})
+    assert r.curseur == "20261224111500" and len(r.trous) == 1
+    depot.enregistrer("g", r, T0)
+    depot.enregistrer("g", Recolte([nouvelle("Autre", "https://j.ca/z")], curseur=r.curseur), T0)
+    assert depot.sante([{"nom": "g"}], T0)[0]["etat"] == "ok, avec trous"
+
+
+def test_gdelt_dernier_lot_absent_sera_retente(monkeypatch):
+    faux_gdelt(monkeypatch, "20261224120000", absents=["20261224120000"])
+    with pytest.raises(SourceEnPanne):
+        sources.lire_gdelt({"nom": "g"}, {"curseur": "20261224114500"})
+
+
+def test_dedoublonnage_et_regroupement(depot):
+    a = nouvelle("Trump imposes sweeping tariff on imported steel", "https://a.com/1")
+    b = nouvelle("Trump imposes sweeping tariff on imported steel - B", "https://b.com/1")
+    c = nouvelle("Hockey: Montreal wins against Toronto tonight", "https://c.com/1")
+    assert depot.enregistrer("test", Recolte([a, b, c, a]), T0) == 3
+    assert depot.enregistrer("test", Recolte([a]), T0) == 0
+    ev = depot.evenements(a=T0)
+    assert len(ev) == 1 and ev[0]["medias"] == ["a.com", "b.com"] and ev[0]["score"] == 60
+
+
+def test_regroupement_en_chinois(depot):
+    depot.enregistrer("t", Recolte([
+        nouvelle("中国人民银行宣布下调利率", "https://a.cn/1", categories={"politique_monetaire": 1.0}),
+        nouvelle("中国人民银行宣布下调利率了", "https://b.cn/1", categories={"politique_monetaire": 1.0})]), T0)
+    assert len(depot.evenements(a=T0)) == 1
+
+
+def test_aucune_fuite_du_futur(depot):
+    """A l'instant T, ni les articles reçus après T, ni leur effet sur le score ne sont visibles."""
+    titre = "Oil prices surge after pipeline explosion overseas"
+    depot.enregistrer("t", Recolte([nouvelle(titre, "https://a.com/1", publie=iso(T0))]), T0 + timedelta(hours=1))
+    depot.enregistrer("t", Recolte([nouvelle(titre, "https://b.com/1")]), T0 + timedelta(hours=3))
+    assert depot.evenements(a=T0, seuil=0) == []
+    assert len(depot.evenements(a=T0 + timedelta(hours=2), seuil=0)[0]["medias"]) == 1
+    assert len(depot.evenements(a=T0 + timedelta(hours=4), seuil=0)[0]["medias"]) == 2
+
+
+def test_vieille_nouvelle_et_date_future(depot):
+    depot.enregistrer("t", Recolte([
+        nouvelle("Bank run in progress somewhere", "https://a.com/1", publie=iso(T0 - timedelta(days=30))),
+        nouvelle("Market crash reported everywhere", "https://a.com/2", publie=iso(T0 + timedelta(days=2)))]), T0)
+    ev = depot.evenements(a=T0)
+    assert [e["url"] for e in ev] == ["https://a.com/2"] and ev[0]["publie"] is None
+
+
+def test_filtres(depot):
+    depot.enregistrer("t", Recolte([
+        nouvelle("Bank failure shakes markets", "https://a.com/1", lieux=["Quebec, Canada"])]), T0)
+    assert depot.evenements(a=T0, lieu="quebec") and not depot.evenements(a=T0, lieu="Japan")
+    assert depot.evenements(a=T0, categorie="crise_financiere") and not depot.evenements(a=T0, categorie="cyber")
+
+
+def test_purge_garde_le_critique(depot):
+    depot.enregistrer("t", Recolte([nouvelle("Bank failure shakes markets", "https://a.com/1"),
+                                    nouvelle("Concert de Noël au village", "https://a.com/2")]), T0)
+    assert depot.purger(quand=T0 + timedelta(days=5)) == 0
+    assert depot.purger(quand=T0 + timedelta(days=20)) == 1
+
+
+def test_une_panne_n_arrete_pas_les_autres_et_se_voit(depot):
+    def lecteur(s, etat):
+        if s["nom"] == "mauvaise":
+            raise SourceEnPanne("HTTP 500")
+        return Recolte([nouvelle("Une nouvelle quelconque", "https://a.com/1")])
+
+    cat = [{"nom": "bonne", "minutes": 5}, {"nom": "mauvaise", "minutes": 5}]
+    b = veille.passer(depot, cat, lecteur)
+    assert b["ajoutees"] == 1 and list(b["pannes"]) == ["mauvaise"]
+    assert [s["etat"] for s in depot.sante(cat)] == ["ok", "en panne"]
+
+
+def test_source_muette_signalee(depot):
+    depot.enregistrer("t", Recolte([nouvelle("Une nouvelle", "https://a.com/1")]), T0)
+    depot.enregistrer("t", Recolte(), T0 + timedelta(hours=30))
+    assert depot.sante([{"nom": "t"}], T0 + timedelta(hours=30))[0]["etat"] == "silencieuse"
+
+
+def test_espacement_apres_echecs(depot):
+    s = {"nom": "t", "minutes": 5}
+    assert veille.prochain_essai(s, {}) is None
+    depot.enregistrer("t", Recolte(), T0)
+    assert veille.prochain_essai(s, depot.etat_source("t")) == T0 + timedelta(minutes=5)
+    for _ in range(3):
+        depot.noter_echec("t", "x", T0)
+    assert veille.prochain_essai(s, depot.etat_source("t")) == T0 + timedelta(minutes=40)
+    for _ in range(9):
+        depot.noter_echec("t", "x", T0)
+    assert veille.prochain_essai(s, depot.etat_source("t")) == T0 + timedelta(minutes=60)
