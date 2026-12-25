@@ -39,6 +39,20 @@ python -m labo.information.nouvelles.epreuve --groupe reglage --archives /tmp/gd
 python -m labo.information.nouvelles.epreuve --groupe examen  --archives /tmp/gdelt
 ```
 On n'ajuste les règles que sur `reglage` ; `examen` dit si elles tiennent sur des événements jamais regardés.
+
+Résultats du 25 décembre 2026 (38 événements de 2023 à 2026, seuil 75) :
+
+| mesure | reconnus comme critiques |
+|---|---|
+| anciennes règles, 13 événements de réglage (seuil 60) | 8 / 13 |
+| premier examen, 15 événements jamais vus | 14 / 15 (Grasberg raté) |
+| deuxième examen, 10 autres événements jamais vus | 10 / 10 |
+| règles finales, les 38 | 38 / 38, bonne zone 31 / 33 |
+
+À lire avec prudence : ce sont de grands événements choisis par nous, donc plus faciles que la moyenne. Un événement peu
+repris peut mettre des heures à sortir (câbles de la mer Rouge : près de 14 h). Et le tri garde de 100 à 600 événements
+critiques par épreuve de 4 à 14 h : trop pour un humain, il faudra un second tri au traitement.
+
 Quand un vrai événement est raté : l'ajouter à `reglage`, corriger, puis remesurer les deux groupes.
 Compter environ 10 minutes par groupe et 8 Go d'archives en tout. Les autres sources (RSS, Google, Yahoo) n'ont
 pas d'archives : elles ne sont pas mesurées par les épreuves.
