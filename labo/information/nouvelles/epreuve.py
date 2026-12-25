@@ -100,9 +100,10 @@ def main(argv=None):
     ap.add_argument("--groupe", choices=["reglage", "examen"])
     ap.add_argument("--archives", required=True)
     ap.add_argument("--processus", type=int, default=os.cpu_count())
+    ap.add_argument("--vague", type=int, help="1 ou 2 ; toutes par défaut")
     a = ap.parse_args(argv)
     os.makedirs(a.archives, exist_ok=True)
-    epreuves = charger(a.groupe)
+    epreuves = [e for e in charger(a.groupe) if a.vague in (None, e.get("vague", 1))]
     a_prendre = sorted({(t, traduit) for e in epreuves for t in heures_des_lots(e) for traduit in (False, True)})
     with ThreadPoolExecutor(12) as pool:
         list(pool.map(lambda x: len(lot(a.archives, *x)), a_prendre))
@@ -117,7 +118,8 @@ def main(argv=None):
     n = len(resultats)
     print(f"\n{a.groupe or 'tout'} : collectés {sum(r['collecte'] is not None for r in resultats)}/{n}, "
           f"classés critiques {sum(r['critique'] is not None for r in resultats)}/{n}, "
-          f"zone juste {sum(bool(r.get('zone_ok')) for r in resultats)}/{n}, seuil {criticite.SEUIL_CRITIQUE}")
+          f"zone juste {sum(bool(r.get('zone_ok')) for e, r in zip(epreuves, resultats) if e['continent'])}"
+          f"/{sum(bool(e['continent']) for e in epreuves)}, seuil {criticite.SEUIL_CRITIQUE}")
     return resultats
 
 

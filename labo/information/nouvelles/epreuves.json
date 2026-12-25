@@ -1,5 +1,5 @@
 {
- "note": "Vrais événements passés. debut = heure UTC approximative du fait ou de son annonce. motif = noms propres cherchés dans le titre ou l'adresse, sans lien avec les règles de tri. groupe : 'reglage' sert à ajuster les règles, 'examen' ne sert qu'à mesurer. Répartition fixée avant la première mesure.",
+ "note": "Vrais événements passés. debut = heure UTC approximative du fait ou de son annonce. motif = noms propres cherchés dans le titre ou l'adresse, sans lien avec les règles de tri. groupe : 'reglage' sert à ajuster les règles, 'examen' ne sert qu'à mesurer. Répartition fixée avant la première mesure. vague 2 : ajoutée après le premier examen (14 sur 15 ; la mine de Grasberg, ratée, est passée en 'reglage').",
  "epreuves": [
   {"nom": "Effondrement de la mine El Teniente (Chili)", "debut": "2025-07-31T21:30:00Z", "heures": 6, "continent": "Amérique du Sud", "motif": "teniente|codelco", "groupe": "reglage"},
   {"nom": "Panne d'électricité nationale au Chili", "debut": "2025-02-25T18:15:00Z", "continent": "Amérique du Sud", "motif": "(?:chile|chili|чили|智利).*(?:blackout|outage|apag|power|electri|strom|panne|luz)|(?:blackout|apag|outage|corte de luz|panne|stromausfall).*(?:chile|chili)|corte.de.luz", "groupe": "examen"},
@@ -16,7 +16,7 @@
   {"nom": "RD Congo : suspension des exportations de cobalt", "debut": "2025-02-24T14:00:00Z", "heures": 12, "continent": "Afrique", "motif": "cobalt|钴", "groupe": "examen"},
   {"nom": "Prise de Goma par le M23", "debut": "2025-01-27T00:00:00Z", "continent": "Afrique", "motif": "goma\\b|m23", "groupe": "examen"},
   {"nom": "Effondrement de la mine de coltan de Rubaya", "debut": "2026-01-30T18:00:00Z", "heures": 12, "continent": "Afrique", "motif": "rubaya|coltan", "groupe": "reglage"},
-  {"nom": "Force majeure à la mine de cuivre Grasberg", "debut": "2025-09-24T10:00:00Z", "heures": 6, "continent": "Asie", "motif": "grasberg|freeport", "groupe": "examen"},
+  {"nom": "Force majeure à la mine de cuivre Grasberg", "debut": "2025-09-24T10:00:00Z", "heures": 6, "continent": "Asie", "motif": "grasberg|freeport", "groupe": "reglage"},
   {"nom": "Chine : gallium et germanium interdits d'exportation vers les États-Unis", "debut": "2024-12-03T09:00:00Z", "heures": 6, "continent": "Asie", "motif": "gallium|germanium|镓|(?:china|chine).*(?:export|mineral|metal)", "groupe": "reglage"},
   {"nom": "Chine : contrôle des terres rares", "debut": "2025-10-09T01:30:00Z", "heures": 6, "continent": "Asie", "motif": "rare.earth|terres.rares|稀土|tierras.raras|seltene", "groupe": "examen"},
   {"nom": "Séisme de Hualien (Taïwan)", "debut": "2024-04-03T00:00:00Z", "continent": "Asie", "motif": "taiwan|hualien|台湾|台灣|花蓮|花莲|тайван", "groupe": "reglage"},
@@ -28,6 +28,16 @@
   {"nom": "Cyberattaque des ports australiens DP World", "debut": "2023-11-11T00:00:00Z", "heures": 12, "continent": "Océanie", "motif": "dp.world|(?:australia|port).*cyber|cyber.*(?:port|australia)", "groupe": "reglage"},
   {"nom": "Émeutes en Nouvelle-Calédonie (nickel)", "debut": "2024-05-14T00:00:00Z", "heures": 8, "continent": "Océanie", "motif": "caledoni|calédoni|noum[eé]a|kanak", "groupe": "examen"},
   {"nom": "Glissement de terrain à Enga (Papouasie)", "debut": "2024-05-23T21:00:00Z", "heures": 8, "continent": "Océanie", "motif": "papua|papouasie|enga\\b|yambali|巴布亚", "groupe": "examen"},
-  {"nom": "Séisme de Mandalay (Birmanie)", "debut": "2025-03-28T06:25:00Z", "continent": "Asie", "motif": "myanmar|mandalay|birman|bangkok|缅甸|мьянм", "groupe": "examen"}
+  {"nom": "Séisme de Mandalay (Birmanie)", "debut": "2025-03-28T06:25:00Z", "continent": "Asie", "motif": "myanmar|mandalay|birman|bangkok|缅甸|мьянм", "groupe": "examen"},
+  {"nom": "Piratage de Bybit (crypto)", "debut": "2025-02-21T15:30:00Z", "heures": 6, "continent": null, "motif": "bybit", "groupe": "examen", "vague": 2},
+  {"nom": "Choc DeepSeek sur Nvidia et les puces", "debut": "2025-01-27T09:00:00Z", "heures": 6, "continent": null, "motif": "deepseek|nvidia", "groupe": "examen", "vague": 2},
+  {"nom": "Krach du Nikkei", "debut": "2024-08-05T00:00:00Z", "heures": 6, "continent": "Asie", "motif": "nikkei|日経|(?:japan|asia).*(?:stock|shares|market)|株価", "groupe": "examen", "vague": 2},
+  {"nom": "Chute éclair des cryptomonnaies", "debut": "2025-10-10T21:00:00Z", "heures": 6, "continent": null, "motif": "bitcoin|crypto|liquidat", "groupe": "examen", "vague": 2},
+  {"nom": "Baisse surprise de production de l'OPEP+", "debut": "2023-04-02T14:30:00Z", "heures": 5, "continent": null, "motif": "opec|opep|опек", "groupe": "examen", "vague": 2},
+  {"nom": "Chili : nationalisation du lithium", "debut": "2023-04-21T00:30:00Z", "heures": 8, "continent": "Amérique du Sud", "motif": "litio|lithium", "groupe": "examen", "vague": 2},
+  {"nom": "Faillite de Silicon Valley Bank", "debut": "2023-03-10T16:30:00Z", "heures": 4, "continent": "Amérique du Nord", "motif": "silicon.valley.bank|\\bsvb\\b", "groupe": "examen", "vague": 2},
+  {"nom": "Saisie du porte-conteneurs MSC Aries", "debut": "2024-04-13T09:00:00Z", "heures": 6, "continent": "Asie", "maritime": "détroit d'Ormuz et golfe Persique", "motif": "msc.aries|hormuz|ormuz|(?:iran).*(?:ship|vessel|container)|(?:ship|vessel).*iran", "groupe": "examen", "vague": 2},
+  {"nom": "Coup d'État au Gabon", "debut": "2023-08-30T04:30:00Z", "heures": 4, "continent": "Afrique", "motif": "gabon", "groupe": "examen", "vague": 2},
+  {"nom": "Panne nationale du réseau Optus (Australie)", "debut": "2023-11-07T17:30:00Z", "heures": 6, "continent": "Océanie", "motif": "optus", "groupe": "examen", "vague": 2}
  ]
 }

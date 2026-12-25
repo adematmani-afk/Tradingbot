@@ -198,7 +198,7 @@ def test_dedoublonnage_et_regroupement(depot):
     assert depot.enregistrer("test", Recolte([a, b, c, a]), T0) == 3
     assert depot.enregistrer("test", Recolte([a]), T0) == 0
     ev = depot.evenements(a=T0, seuil=60)
-    assert len(ev) == 1 and ev[0]["medias"] == ["a.com", "b.com"] and ev[0]["score"] == 60
+    assert len(ev) == 1 and ev[0]["medias"] == ["a.com", "b.com"] and ev[0]["score"] == 65
 
 
 def test_regroupement_en_chinois(depot):

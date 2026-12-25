@@ -52,7 +52,7 @@ sudo mkdir -p labo/information/cache && sudo chown labo labo/information/cache
 sudo cp deploiement/veille.service /etc/systemd/system/ && sudo systemctl enable --now veille
 journalctl -u veille -f
 ```
-Un seul collecteur suffit : il lit toutes les sources en parallèle, et un collecteur unique évite les doublons.
+Prévoir 2 Go de mémoire et 10 Go de disque. Un seul collecteur suffit : il lit toutes les sources en parallèle, et un collecteur unique évite les doublons.
 
 ## Sources (`labo/information/nouvelles/sources.json`)
 | type | contenu | rythme |

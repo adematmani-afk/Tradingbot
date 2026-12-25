@@ -161,7 +161,8 @@ _RUPTURE = re.compile(
     r"effondre\w*|explose\w*|bloqu[ée]\w*|suspen[ds]\w*|ferm(?:e|eture|[ée]e?)|saisi\w*|coup[ée]s?|attaque\w*|morts?|tu[ée]s|interdi\w*|"
     r"urgence|panne|derrumbe\w*|explosi[óo]n|atrapad\w*|muert\w*|muere\w*|fallecid\w*|suspend\w*|cierr\w*|ataque|apag[óo]n|"
     r"desab\w*|einsturz\w*|eingest[üu]rzt|tote|gesperrt|angriff\w*|besch[äa]digt|взрыв\w*|обруш\w*|погиб\w*|"
-    r"sinking|ablaze|on fire|inundad\w*|riada|rescat\w*|останов\w*|атак\w*|захват\w*|авари\w*)(?!\w)|爆炸|坍塌|停产|袭击|死亡|被困|爆発|崩落|停止|폭발|붕괴|انفجار|انهيار", re.I)
+    r"sinking|ablaze|on fire|inundad\w*|riada|rescat\w*|plung\w*|tumbl\w*|spik(?:es?|ed)|surg(?:es?|ed)|soar\w*|slump\w*|bondi\w*|s['’]envole\w*|chut(?:e|ent)|despl?om\w*|"
+    r"останов\w*|атак\w*|захват\w*|авари\w*)(?!\w)|爆炸|坍塌|停产|袭击|死亡|被困|爆発|崩落|停止|폭발|붕괴|انفجار|انهيار", re.I)
 THEMES_RUPTURE = {
     "CLOSURE", "STRIKE", "EVACUATION", "SEIZE", "BLOCKADE", "STATE_OF_EMERGENCY", "POWER_OUTAGE", "MARITIME_PIRACY", "SHORTAGE",
     "RAIL_INCIDENT", "AVIATION_INCIDENT", "CYBER_ATTACK", "MANMADE_DISASTER_EXPLOSION", "MANMADE_DISASTER_POWER_OUTAGE",
@@ -182,7 +183,9 @@ _MOTIFS = {c: _compiler(mots) for c, (_, mots, _) in CATEGORIES.items()}
 
 
 def par_titre(titre):
-    return {c: 1.0 for c, m in _MOTIFS.items() if m.search(titre)}
+    r = {c: 1.0 for c, m in _MOTIFS.items() if m.search(titre)}
+    r.update({_CATEGORIE_DE[m]: 1.0 for m, (motif, _) in _MATIERES.items() if motif.search(titre)})
+    return r
 
 
 def par_themes(themes_en_tete):
@@ -210,6 +213,10 @@ def rupture(titre, themes_en_tete=None):
     if _RUPTURE.search(titre):
         return 15
     return 10 if THEMES_RUPTURE & set(themes_en_tete or ()) else 0
+
+
+# Une matière nommée dans le titre en fait le sujet de l'article.
+_CATEGORIE_DE = {m: x["categorie"] for m, x in ACTIFS["matieres"].items()}
 
 
 def matieres(titre, themes_en_tete=None):

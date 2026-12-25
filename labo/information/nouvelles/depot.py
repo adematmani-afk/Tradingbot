@@ -8,6 +8,7 @@ import os
 import re
 import sqlite3
 import unicodedata
+from array import array
 from collections import Counter, defaultdict
 from datetime import timedelta
 
@@ -16,6 +17,7 @@ from labo.information.nouvelles.modele import iso, lire_iso, maintenant
 
 CHEMIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "cache", "nouvelles.sqlite")
 FENETRE_H = 48          # au-delà, un titre semblable est un autre événement
+TROP_COURANT = 500
 RESSEMBLANCE = 0.5      # part minimale de mots communs (Jaccard)
 
 SCHEMA = """
@@ -47,29 +49,43 @@ def mots(titre):
 
 
 class Regroupeur:
-    """Rattache chaque titre à un événement déjà vu si les mots se ressemblent assez."""
+    """Rattache chaque titre à un événement déjà vu si les mots se ressemblent assez.
+
+    Deux jours de nouvelles font plus de 500 000 titres : les mots sont donc gardés sous forme de numéros.
+    """
 
     def __init__(self):
-        self.titres, self.par_mot = {}, defaultdict(set)
+        self.numeros, self.titres, self.evenements = {}, [], []
+        self.par_mot = []           # numéro de mot -> positions des titres qui le contiennent
 
-    def ajouter(self, cle, evenement, m):
-        self.titres[cle] = (evenement, m)
+    def ajouter(self, evenement, m):
+        position = len(self.titres)
+        numeros = array("I")
         for x in m:
-            self.par_mot[x].add(cle)
+            n = self.numeros.setdefault(x, len(self.par_mot))
+            if n == len(self.par_mot):
+                self.par_mot.append(array("I"))
+            if len(self.par_mot[n]) <= TROP_COURANT:
+                self.par_mot[n].append(position)
+            numeros.append(n)
+        self.titres.append(numeros)
+        self.evenements.append(evenement)
 
     def chercher(self, m):
         if len(m) < 4:
             return None
-        communs = Counter()
-        for x in m:
-            if len(self.par_mot.get(x, ())) <= 500:      # un mot trop courant ne distingue rien
-                communs.update(self.par_mot.get(x, ()))
+        connus = {self.numeros[x] for x in m if x in self.numeros}
+        candidats = set()
+        for n in connus:
+            if len(self.par_mot[n]) <= TROP_COURANT:      # un mot trop courant ne distingue rien
+                candidats.update(self.par_mot[n])
         meilleur, choix = 0, None
-        for cle in communs:
-            evenement, autre = self.titres[cle]
-            j = len(m & autre) / len(m | autre)
+        for position in sorted(candidats):
+            autre = self.titres[position]
+            communs = sum(n in connus for n in autre)
+            j = communs / (len(m) + len(autre) - communs)
             if j > meilleur:
-                meilleur, choix = j, evenement
+                meilleur, choix = j, self.evenements[position]
         return choix if meilleur >= RESSEMBLANCE else None
 
 
@@ -92,9 +108,9 @@ class Depot:
 
     def regroupeur(self, quand):
         g = Regroupeur()
-        for r in self.db.execute("SELECT id, evenement, titre FROM nouvelles WHERE connu_le >= ?",
+        for r in self.db.execute("SELECT evenement, titre FROM nouvelles WHERE connu_le >= ?",
                                  (iso(quand - timedelta(hours=FENETRE_H)),)):
-            g.ajouter(r["id"], r["evenement"], mots(r["titre"]))
+            g.ajouter(r["evenement"], mots(r["titre"]))
         return g
 
     def enregistrer(self, nom, recolte, quand=None, groupe=None):
@@ -118,7 +134,7 @@ class Depot:
                      criticite.score_article(n.categories, n.officiel, n.rupture, len(n.matieres)), n.officiel,
                      *(json.dumps(v, ensure_ascii=False) for v in (n.pays, n.mers, n.matieres)), n.rupture))
                 if not ancienne:
-                    groupe.ajouter(n.id, evenement, m)
+                    groupe.ajouter(evenement, m)
                 ajoutees += 1
             self.db.executemany("INSERT INTO trous VALUES(?,?,?)", [(nom, t, d) for d in recolte.trous])
             self.db.execute(
