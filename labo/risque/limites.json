@@ -1,0 +1,11 @@
+{
+  "_note": "Limites du contrôle du risque. À modifier seulement avec l'accord écrit de adem.",
+  "risque_par_trade_pct": 1.0,
+  "ratio_gain_perte_min": 2.0,
+  "perte_max_jour_pct": 3.0,
+  "perte_max_totale_pct": 20.0,
+  "positions_max": 1,
+  "taille_max_pct_capital": 100.0,
+  "exiger_strategie_validee": true,
+  "mode": "simulation"
+}

@@ -1,0 +1,49 @@
+name: Labo
+
+on:
+  pull_request:
+    paths: ["labo/**", "tests/**", "requirements.txt"]
+  workflow_dispatch:
+    inputs:
+      strategie:
+        description: "Stratégie (python -m labo.lancer --liste)"
+        default: exemple_zscore
+      tickers:
+        description: "Tickers séparés par des espaces"
+        default: "BTCC-B.TO"
+      intervalle:
+        description: "1d, 1h ou 5m"
+        default: "1h"
+      params:
+        description: "Paramètres nom=valeur séparés par des espaces (optionnel)"
+        default: ""
+
+jobs:
+  labo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q tests
+      - name: Backtest
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          STRATEGIE: ${{ inputs.strategie }}
+          TICKERS: ${{ inputs.tickers }}
+          INTERVALLE: ${{ inputs.intervalle }}
+          PARAMS: ${{ inputs.params }}
+        run: |
+          args=(--strategie "$STRATEGIE" --intervalle "$INTERVALLE")
+          for t in $TICKERS; do args+=(--ticker "$t"); done
+          for p in $PARAMS; do args+=(--param "$p"); done
+          python -m labo.lancer "${args[@]}" | tee rapport.txt
+          { echo '```'; cat rapport.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: resultats
+          path: labo/resultats/
