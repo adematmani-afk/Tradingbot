@@ -56,18 +56,21 @@ Règles actuelles (affaires, mots à double sens, confirmation par trois médias
 
 | mesure | résultat |
 |---|---|
-| 14 événements de réglage | 14 / 14 confirmés |
-| troisième examen, 15 événements jamais vus | 15 / 15 confirmés |
+| les 53 événements, version finale | 53 signalés, dont 51 confirmés |
+| dont 15 événements jamais vus (troisième examen) | 15 / 15 confirmés |
+| délai médian, du fait à l'alerte (GDELT seul) | 75 min pour le signalement, 90 min pour la confirmation |
 | alertes critiques, journée du 9 décembre 2026 (a servi au réglage) | 1 208 avant, 248 après |
 | alertes critiques, journée du 17 novembre 2026 (jamais regardée avant la mesure) | 1 041 avant, 323 après |
 
 L'épreuve de la mine Kloof avait d'abord échoué : l'heure de départ notée était fausse (la première dépêche date du
 23 mai 2025 à 8 h UTC, après la fin de l'épreuve). L'heure a été corrigée, sans toucher aux règles, et l'événement est passé.
 
-À lire avec prudence : ce sont de grands événements choisis par nous, donc plus faciles que la moyenne. Attendre trois
-médias coûte du temps : jusqu'à plusieurs heures pour un fait peu repris ; il apparaît d'abord dans « à confirmer ».
-Et 250 à 320 affaires par jour restent trop pour un humain : il faudra un second tri qui lit les titres.
-Les deux premiers examens (25 événements) n'ont pas été rejoués avec les règles actuelles.
+Restés « à confirmer » : les câbles coupés en mer Rouge et l'arrêt des exportations de cobalt de la RD Congo, repris par
+moins de trois médias distincts pendant l'épreuve. Sur le troisième examen, le nouveau tri alerte 15 min plus tard que
+l'ancien en médiane (13 événements comparables) : c'est le prix de la confirmation.
+
+À lire avec prudence : ce sont de grands événements choisis par nous, donc plus faciles que la moyenne.
+Et 250 à 320 affaires confirmées par jour restent trop pour un humain : il faudra un second tri qui lit les titres.
 
 Quand un vrai événement est raté : l'ajouter à `reglage`, corriger, puis remesurer les deux groupes.
 Compter environ 10 minutes par groupe et 14 Go d'archives en tout. Les autres sources (RSS, Google, Yahoo) n'ont
@@ -89,9 +92,9 @@ Prévoir 2 Go de mémoire et 10 Go de disque. Un seul collecteur suffit : il lit
 |---|---|---|
 | `gdelt` | presse du monde entier, y compris locale, en anglais et traduite de 65 langues | nouveaux lots toutes les 15 min |
 | `rss` | banques centrales, SEC, suspensions Nasdaq, séismes, mines, transport maritime, défense, nucléaire, crypto, médias mondiaux, régionaux, canadiens et québécois | 5 à 15 min |
-| `chocs` | nouvelles de la dernière heure dans le monde entier, en 13 langues, par Google Actualités | chaque recherche toutes les 6 min environ |
-| `medias` | titres de CNBC, Reuters, Bloomberg, CoinDesk, FT, WSJ, MarketWatch et The Block, tels que Google Actualités les publie | chaque média toutes les 8 min environ |
-| `google` | une recherche par pays, dans une langue qu'on y parle (219 pays et territoires, `vocabulaire.json`) | chaque pays environ toutes les 2 h |
+| `chocs` | nouvelles de la dernière heure dans le monde entier, en 13 langues, par Google Actualités | chaque recherche toutes les 9 min environ |
+| `medias` | titres de CNBC, Reuters, Bloomberg, CoinDesk, FT, WSJ, MarketWatch et The Block, tels que Google Actualités les publie | chaque média toutes les 16 min environ |
+| `google` | une recherche par pays, dans une langue qu'on y parle (219 pays et territoires, `vocabulaire.json`) | chaque pays toutes les 1 à 5 h, selon le continent |
 | `yahoo` | nouvelles liées aux marchés | 10 min |
 
 Ajouter une source RSS = ajouter une ligne (`nom`, `type`, `url`, `langue`, `pays`, `minutes`). Champs optionnels :
@@ -125,6 +128,8 @@ cache après 12 h. `qualite.exiger()` bloque le backtest si les données sont in
   articles. L'EIA refuse aussi (retirée). La SEC attend `INFO_CONTACT`.
 - X : accès officiel payant, 0,005 $ US par message lu (vérifié le 25 décembre 2026), pas branché. Telegram : ses
   conditions interdisent d'utiliser ses données avec une IA, donc exclu.
+- Google refuse les recherches trop rapprochées (HTTP 429 après 10 min d'essai le 25 décembre 2026). Elles sont donc
+  espacées de 5 s et s'arrêtent 15 min après un refus ; aller plus vite demande une autre source, pas plus de serveurs.
 - Les flux de Google Actualités sont offerts pour un usage personnel ; à revoir avant tout usage commercial.
 - On garde le titre, le lien et les métadonnées, pas le texte des articles. Pas d'articles payants.
 - Les événements mineurs sont effacés après 14 jours ; ceux à 60 et plus sont conservés.

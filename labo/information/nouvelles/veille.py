@@ -19,7 +19,7 @@ from labo.information.nouvelles.criticite import CATEGORIES, SEUIL_CRITIQUE
 from labo.information.nouvelles.depot import CHEMIN, Depot
 from labo.information.nouvelles.geographie import CONTINENTS, MERS
 from labo.information.nouvelles.modele import lire_iso, maintenant
-from labo.information.nouvelles.sources import charger_catalogue, lire
+from labo.information.nouvelles.sources import PAUSE, charger_catalogue, lire
 
 ATTENTE_MAX_MIN = 60
 
@@ -30,7 +30,10 @@ def prochain_essai(source, etat):
         return None
     minutes = source["minutes"]
     if etat["echecs"]:
-        minutes = max(minutes, min(ATTENTE_MAX_MIN, minutes * 2 ** min(etat["echecs"], 10)))
+        if PAUSE in (etat["erreur"] or ""):         # pause commune à toutes les recherches Google : on revient à sa fin
+            minutes = max(minutes, 5)
+        else:
+            minutes = max(minutes, min(ATTENTE_MAX_MIN, minutes * 2 ** min(etat["echecs"], 10)))
     return lire_iso(etat["dernier_essai"]) + timedelta(minutes=minutes)
 
 

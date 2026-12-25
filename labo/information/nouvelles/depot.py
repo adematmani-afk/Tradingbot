@@ -20,6 +20,7 @@ CHEMIN = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))
 FENETRE_H = 48          # au-delà, un titre semblable est un autre événement
 TROP_COURANT = 500
 RESSEMBLANCE = 0.5      # part minimale de mots communs (Jaccard)
+ECART_TITRE = 10
 AUTRE_PAYS = 0.8        # la même, quand les deux articles situent le fait dans des pays différents
 
 SCHEMA = """
@@ -232,7 +233,11 @@ class Depot:
 
     @staticmethod
     def _resumer(membres, articles):
-        tete = max(articles, key=lambda r: r["score"])
+        meilleur = max(r["score"] for r in articles)
+        diffusion = Counter(r["evenement"] for r in articles)
+        # Le titre montré : parmi les mieux notés, celui de la version la plus reprise, pas un angle isolé.
+        tete = max((r for r in articles if r["score"] >= meilleur - ECART_TITRE),
+                   key=lambda r: (diffusion[r["evenement"]], r["score"]))
         medias = sorted({r["domaine"] for r in articles})
         versions = min(len({version(r["titre"]) for r in articles}), len(medias))
         officiel = any(r["officiel"] for r in articles)
@@ -243,7 +248,7 @@ class Depot:
         matieres = [m for m, _ in Counter(x for r in articles for x in json.loads(r["matieres"])).most_common(3)]
         return {
             "evenement": membres[0], "membres": membres,
-            "score": criticite.score_evenement(tete["score"], versions, max(r["rupture"] for r in articles)),
+            "score": criticite.score_evenement(meilleur, versions, max(r["rupture"] for r in articles)),
             "titre": tete["titre"], "url": tete["url"], "langue": tete["langue"],
             "langues": sorted({r["langue"] for r in articles if r["langue"]}),
             "categories": categories, "continents": geographie.continents(pays, mers), "mers": mers,

@@ -323,7 +323,8 @@ def test_google_interroge_chaque_pays(monkeypatch):
         return None, RSS.encode()
 
     monkeypatch.setattr(sources, "telecharger", telecharger)
-    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sources, "_GOOGLE", sources._Rythme())
+    monkeypatch.setattr(sources._GOOGLE, "ECART_S", 0)
     r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 5}, {"curseur": "0"})
     assert len(demandes) == 5 and r.curseur == "5" and r.nouvelles[0].pays
     r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 500}, {"curseur": "5"})
@@ -396,7 +397,8 @@ def test_chocs_dans_chaque_langue_a_tour_de_role(monkeypatch):
         return None, RSS.encode()
 
     monkeypatch.setattr(sources, "telecharger", telecharger)
-    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    monkeypatch.setattr(sources, "_GOOGLE", sources._Rythme())
+    monkeypatch.setattr(sources._GOOGLE, "ECART_S", 0)
     r = sources.lire_chocs({"nom": "c", "lot": 5}, {"curseur": "24"})
     assert r.curseur == "3" and len(set(demandes)) == 5 and all("when:1h" in q for _, q in demandes)
     sources.lire_medias({"nom": "m", "sites": ["cnbc.com"], "lot": 1}, {})
@@ -408,3 +410,22 @@ def test_un_titre_muet_affaiblit_les_themes():
     assert criticite.par_article("Cartera de regalo plateada", themes, "spa")["maritime"] < 0.6
     assert criticite.par_article("Λιμάνι του Πειραιά", themes, "ell")["maritime"] == 0.85   # langue que nos mots ignorent
     assert criticite.par_article("Tanker adrift", themes, "eng")["maritime"] == 1.0
+
+
+def test_google_refuse_donc_on_se_tait(monkeypatch):
+    appels = []
+
+    def telecharger(url, params=None, **k):
+        appels.append(params["q"])
+        raise SourceEnPanne("HTTP 429")
+
+    monkeypatch.setattr(sources, "telecharger", telecharger)
+    monkeypatch.setattr(sources, "_GOOGLE", sources._Rythme())
+    for _ in range(3):
+        with pytest.raises(SourceEnPanne, match="429"):
+            sources.lire_chocs({"nom": "c", "lot": 5}, {})
+    with pytest.raises(SourceEnPanne, match="pause"):
+        sources.lire_medias({"nom": "m", "sites": ["cnbc.com"], "lot": 1}, {})
+    assert len(appels) == 1
+    etat = {"dernier_essai": iso(T0), "echecs": 9, "erreur": sources.PAUSE}
+    assert veille.prochain_essai({"nom": "c", "minutes": 1}, etat) == T0 + timedelta(minutes=5)

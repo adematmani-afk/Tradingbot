@@ -7,13 +7,14 @@ import io
 import json
 import os
 import re
+import threading
 import time
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -26,6 +27,9 @@ CATALOGUE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.js
 AGENT = "Mozilla/5.0 (compatible; labo-information/1.0)"
 TAILLE_MAX = 60_000_000          # octets, téléchargement
 TAILLE_MAX_ZIP = 400_000_000     # octets, après décompression
+
+
+PAUSE = "pause demandée par Google"
 
 
 class SourceEnPanne(Exception):
@@ -161,7 +165,8 @@ def lire_flux(source, etat):
         if not contact:
             raise SourceEnPanne("à configurer : définir INFO_CONTACT (adresse courriel de contact)")
         entetes["User-Agent"] = f"labo-information/1.0 ({contact})"
-    r, contenu = telecharger(source["url"], entetes)
+    demander = _GOOGLE.demander if urlsplit(source["url"]).hostname == "news.google.com" else telecharger
+    r, contenu = demander(source["url"], entetes=entetes)
     if r.status_code == 304:
         return Recolte(etag=etat.get("etag"), modifie=etat.get("modifie"))
     return Recolte(analyser_flux(contenu, source), etag=r.headers.get("ETag"),
@@ -322,9 +327,37 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vocabulaire.
     VOCABULAIRE = json.load(_f)["langues"]
 
 
+class _Rythme:
+    """Toutes les recherches Google passent ici, une à la fois et espacées.
+
+    Essai du 25 décembre 2026 : une soixantaine de recherches lancées ensemble ont valu un refus (HTTP 429).
+    Après un refus, on ne demande plus rien à Google pendant quinze minutes, pour aucune source.
+    """
+    ECART_S, PAUSE_S = 5, 900
+
+    def __init__(self):
+        self.verrou, self.dernier, self.reprise = threading.Lock(), 0, 0
+
+    def demander(self, url, **k):
+        with self.verrou:
+            if time.monotonic() < self.reprise:
+                raise SourceEnPanne(f"HTTP 429 récent : {PAUSE}")
+            time.sleep(max(0, self.dernier + self.ECART_S - time.monotonic()))
+            self.dernier = time.monotonic()
+            try:
+                return telecharger(url, **k)
+            except SourceEnPanne as e:
+                if "429" in str(e) or "503" in str(e):
+                    self.reprise = time.monotonic() + self.PAUSE_S
+                raise
+
+
+_GOOGLE = _Rythme()
+
+
 def _chercher_google(requete, langue, source):
     v = VOCABULAIRE[langue]
-    _, contenu = telecharger("https://news.google.com/rss/search", params={
+    _, contenu = _GOOGLE.demander("https://news.google.com/rss/search", params={
         "q": requete, "hl": v["hl"], "gl": v["gl"], "ceid": v["ceid"]})
     return analyser_flux(contenu, {"nom": source["nom"], "langue": langue})
 
@@ -334,9 +367,7 @@ def _tournee(source, etat, travaux, lire_un, nommer=str):
     depart = int(etat.get("curseur") or 0) % len(travaux)
     lot = [travaux[(depart + k) % len(travaux)] for k in range(min(source["lot"], len(travaux)))]
     r, echecs = Recolte(curseur=str((depart + len(lot)) % len(travaux))), []
-    for k, travail in enumerate(lot):
-        if k:
-            time.sleep(1)
+    for travail in lot:
         try:
             r.nouvelles += lire_un(travail)
         except (SourceEnPanne, requests.RequestException) as e:
@@ -368,7 +399,7 @@ def lire_chocs(source, etat):
     """Nouvelles de la dernière heure, dans treize langues : c'est notre voie la plus rapide sans compte."""
     travaux = [(langue, i) for i in range(2) for langue in VOCABULAIRE]
     return _tournee(source, etat, travaux, lambda t: _chercher_google(
-        f"({VOCABULAIRE[t[0]]['chocs'][t[1]]}) when:1h", t[0], source))
+        f"({VOCABULAIRE[t[0]]['chocs'][t[1]]}) when:1h", t[0], source), lambda t: f"{t[0]} {t[1] + 1}")
 
 
 def lire_medias(source, etat):
