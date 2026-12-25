@@ -328,28 +328,33 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vocabulaire.
 
 
 class _Rythme:
-    """Toutes les recherches Google passent ici, une à la fois et espacées.
+    """Toutes les recherches Google passent ici, une à la fois, à un rythme qui s'adapte.
 
-    Essai du 25 décembre 2026 : une soixantaine de recherches lancées ensemble ont valu un refus (HTTP 429).
-    Après un refus, on ne demande plus rien à Google pendant quinze minutes, pour aucune source.
+    Google ne publie pas sa limite. Après un refus (HTTP 429), on se tait quinze minutes, puis on va deux fois
+    moins vite ; chaque succès accélère un peu. Une source qui devrait trop attendre rend la main : elle ne doit
+    pas retarder les autres.
     """
-    ECART_S, PAUSE_S = 5, 900
+    ECART_MIN_S, ECART_MAX_S, ATTENTE_MAX_S, PAUSE_S = 5, 300, 12, 900
 
     def __init__(self):
-        self.verrou, self.dernier, self.reprise = threading.Lock(), 0, 0
+        self.verrou, self.ecart, self.libre = threading.Lock(), self.ECART_MIN_S, 0
 
     def demander(self, url, **k):
         with self.verrou:
-            if time.monotonic() < self.reprise:
-                raise SourceEnPanne(f"HTTP 429 récent : {PAUSE}")
-            time.sleep(max(0, self.dernier + self.ECART_S - time.monotonic()))
-            self.dernier = time.monotonic()
+            attente = self.libre - time.monotonic()
+            if attente > self.ATTENTE_MAX_S:
+                raise SourceEnPanne(f"{PAUSE}, encore {attente:.0f} s")
+            time.sleep(max(0, attente))
             try:
-                return telecharger(url, **k)
+                r = telecharger(url, **k)
             except SourceEnPanne as e:
                 if "429" in str(e) or "503" in str(e):
-                    self.reprise = time.monotonic() + self.PAUSE_S
+                    self.ecart = min(self.ECART_MAX_S, 2 * self.ecart)
+                    self.libre = time.monotonic() + self.PAUSE_S
                 raise
+            self.ecart = max(self.ECART_MIN_S, 0.97 * self.ecart)
+            self.libre = time.monotonic() + self.ecart
+            return r
 
 
 _GOOGLE = _Rythme()
@@ -366,16 +371,18 @@ def _tournee(source, etat, travaux, lire_un, nommer=str):
     """Fait `lot` recherches, puis reprend à la suivante au prochain passage."""
     depart = int(etat.get("curseur") or 0) % len(travaux)
     lot = [travaux[(depart + k) % len(travaux)] for k in range(min(source["lot"], len(travaux)))]
-    r, echecs = Recolte(curseur=str((depart + len(lot)) % len(travaux))), []
+    r, echecs, faits = Recolte(), [], 0
     for travail in lot:
         try:
             r.nouvelles += lire_un(travail)
         except (SourceEnPanne, requests.RequestException) as e:
             echecs.append(f"{nommer(travail)} : {e}")
-            if "429" in str(e) or "503" in str(e):
-                break           # Google demande de ralentir : on s'arrête là
+            if PAUSE in str(e) or "429" in str(e) or "503" in str(e):
+                break           # on reprendra à cette recherche-ci
+        faits += 1
     if echecs and not r.nouvelles:
         raise SourceEnPanne(echecs[0])
+    r.curseur = str((depart + faits) % len(travaux))
     r.avertissement = " ; ".join(echecs)[:300] or None
     return r
 

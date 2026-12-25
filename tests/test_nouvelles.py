@@ -324,7 +324,8 @@ def test_google_interroge_chaque_pays(monkeypatch):
 
     monkeypatch.setattr(sources, "telecharger", telecharger)
     monkeypatch.setattr(sources, "_GOOGLE", sources._Rythme())
-    monkeypatch.setattr(sources._GOOGLE, "ECART_S", 0)
+    monkeypatch.setattr(sources._GOOGLE, "ECART_MIN_S", 0)
+    monkeypatch.setattr(sources._GOOGLE, "ecart", 0)
     r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 5}, {"curseur": "0"})
     assert len(demandes) == 5 and r.curseur == "5" and r.nouvelles[0].pays
     r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 500}, {"curseur": "5"})
@@ -398,7 +399,8 @@ def test_chocs_dans_chaque_langue_a_tour_de_role(monkeypatch):
 
     monkeypatch.setattr(sources, "telecharger", telecharger)
     monkeypatch.setattr(sources, "_GOOGLE", sources._Rythme())
-    monkeypatch.setattr(sources._GOOGLE, "ECART_S", 0)
+    monkeypatch.setattr(sources._GOOGLE, "ECART_MIN_S", 0)
+    monkeypatch.setattr(sources._GOOGLE, "ecart", 0)
     r = sources.lire_chocs({"nom": "c", "lot": 5}, {"curseur": "24"})
     assert r.curseur == "3" and len(set(demandes)) == 5 and all("when:1h" in q for _, q in demandes)
     sources.lire_medias({"nom": "m", "sites": ["cnbc.com"], "lot": 1}, {})
@@ -422,10 +424,20 @@ def test_google_refuse_donc_on_se_tait(monkeypatch):
     monkeypatch.setattr(sources, "telecharger", telecharger)
     monkeypatch.setattr(sources, "_GOOGLE", sources._Rythme())
     for _ in range(3):
-        with pytest.raises(SourceEnPanne, match="429"):
+        with pytest.raises(SourceEnPanne, match="429|pause"):
             sources.lire_chocs({"nom": "c", "lot": 5}, {})
     with pytest.raises(SourceEnPanne, match="pause"):
         sources.lire_medias({"nom": "m", "sites": ["cnbc.com"], "lot": 1}, {})
-    assert len(appels) == 1
+    assert len(appels) == 1 and sources._GOOGLE.ecart == 10
     etat = {"dernier_essai": iso(T0), "echecs": 9, "erreur": sources.PAUSE}
     assert veille.prochain_essai({"nom": "c", "minutes": 1}, etat) == T0 + timedelta(minutes=5)
+
+
+def test_tournee_reprend_a_la_recherche_refusee():
+    def lire_un(t):
+        if t == "c":
+            raise SourceEnPanne("HTTP 429")
+        return [nouvelle(t, f"https://a.com/{t}")]
+
+    r = sources._tournee({"lot": 4}, {}, list("abcde"), lire_un)
+    assert len(r.nouvelles) == 2 and r.curseur == "2" and "429" in r.avertissement

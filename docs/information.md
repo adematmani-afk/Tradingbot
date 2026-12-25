@@ -92,9 +92,9 @@ Prévoir 2 Go de mémoire et 10 Go de disque. Un seul collecteur suffit : il lit
 |---|---|---|
 | `gdelt` | presse du monde entier, y compris locale, en anglais et traduite de 65 langues | nouveaux lots toutes les 15 min |
 | `rss` | banques centrales, SEC, suspensions Nasdaq, séismes, mines, transport maritime, défense, nucléaire, crypto, médias mondiaux, régionaux, canadiens et québécois | 5 à 15 min |
-| `chocs` | nouvelles de la dernière heure dans le monde entier, en 13 langues, par Google Actualités | chaque recherche toutes les 9 min environ |
-| `medias` | titres de CNBC, Reuters, Bloomberg, CoinDesk, FT, WSJ, MarketWatch et The Block, tels que Google Actualités les publie | chaque média toutes les 16 min environ |
-| `google` | une recherche par pays, dans une langue qu'on y parle (219 pays et territoires, `vocabulaire.json`) | chaque pays toutes les 1 à 5 h, selon le continent |
+| `chocs` | nouvelles de la dernière heure dans le monde entier, en 13 langues, par Google Actualités | chaque recherche toutes les 9 min au mieux |
+| `medias` | titres de CNBC, Reuters, Bloomberg, CoinDesk, FT, WSJ, MarketWatch et The Block, tels que Google Actualités les publie | chaque média toutes les 16 min au mieux |
+| `google` | une recherche par pays, dans une langue qu'on y parle (219 pays et territoires, `vocabulaire.json`) | chaque pays toutes les 1 à 5 h au mieux, selon le continent |
 | `yahoo` | nouvelles liées aux marchés | 10 min |
 
 Ajouter une source RSS = ajouter une ligne (`nom`, `type`, `url`, `langue`, `pays`, `minutes`). Champs optionnels :
@@ -128,8 +128,9 @@ cache après 12 h. `qualite.exiger()` bloque le backtest si les données sont in
   articles. L'EIA refuse aussi (retirée). La SEC attend `INFO_CONTACT`.
 - X : accès officiel payant, 0,005 $ US par message lu (vérifié le 25 décembre 2026), pas branché. Telegram : ses
   conditions interdisent d'utiliser ses données avec une IA, donc exclu.
-- Google refuse les recherches trop rapprochées (HTTP 429 après 10 min d'essai le 25 décembre 2026). Elles sont donc
-  espacées de 5 s et s'arrêtent 15 min après un refus ; aller plus vite demande une autre source, pas plus de serveurs.
+- Google refuse les recherches trop rapprochées (HTTP 429 après 10 min d'essai le 25 décembre 2026) sans publier sa
+  limite. L'outil se tait alors 15 min puis ralentit de moitié ; il accélère quand tout va bien. Les rythmes du tableau
+  des sources sont donc des maximums. Le rythme tenable sur une journée reste à mesurer sur le serveur.
 - Les flux de Google Actualités sont offerts pour un usage personnel ; à revoir avant tout usage commercial.
 - On garde le titre, le lien et les métadonnées, pas le texte des articles. Pas d'articles payants.
 - Les événements mineurs sont effacés après 14 jours ; ceux à 60 et plus sont conservés.
