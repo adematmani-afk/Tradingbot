@@ -170,13 +170,30 @@ def lire_flux(source, etat):
 
 # --- GDELT ----------------------------------------------------------------------------------------
 # Un fichier toutes les 15 minutes, nommé par son heure : on peut donc rattraper un arrêt.
-# Colonnes GKG 2.1 : 3 domaine, 4 adresse, 8 thèmes + position, 9 lieux, 15 ton, 25 langue, 26 extras.
+# Colonnes GKG 2.1 : 3 domaine, 4 adresse, 8 thèmes, 10 lieux, 12 personnes, 14 organisations, 23 noms propres
+# (tous avec position), 15 ton, 25 langue, 26 extras. Thèmes, lieux et noms sont en anglais, même pour les traductions.
 
 GDELT = "https://storage.googleapis.com/data.gdeltproject.org/gdeltv2/"
 PAS = timedelta(minutes=15)
 FORMAT = "%Y%m%d%H%M%S"
 EN_TETE = 350                    # caractères : un thème cité là est sans doute le sujet de l'article
+NOMS_EN_TETE = 700               # les noms propres du début disent de quel fait on parle
 _TITRE = re.compile(r"<PAGE_TITLE>(.*?)</PAGE_TITLE>", re.S)
+
+
+def _entites(x):
+    """Villes, personnes et organisations du début de l'article : le lien entre deux langues."""
+    r = {}
+    for bloc in x[10].split(";"):
+        b = bloc.split("#")
+        if len(b) >= 9 and b[0] in ("3", "4") and b[-1].isdigit() and int(b[-1]) < NOMS_EN_TETE:
+            r[b[1].split(",")[0].lower()] = None
+    for colonne in (x[12], x[14], x[23]):
+        for bloc in colonne.split(";"):
+            nom, _, position = bloc.rpartition(",")
+            if nom and position.isdigit() and int(position) < NOMS_EN_TETE:
+                r[nom.lower()] = None
+    return [nettoyer(n, 60) for n in list(r)[:20]]
 
 
 def analyser_gkg(texte, source):
@@ -214,10 +231,10 @@ def analyser_gkg(texte, source):
             ton = None
         nouvelles.append(Nouvelle(
             source=source["nom"], titre=titre, url=x[4], langue=langue.group(1) if langue else "eng",
-            lieux=lieux, pays=geographie.principaux(pays), ton=ton,
+            lieux=lieux, pays=geographie.principaux(pays), ton=ton, entites=_entites(x),
             mers=geographie.mers(" ; ".join([titre, *lieux[:5]])),
             matieres=criticite.matieres(titre, themes), rupture=criticite.rupture(titre, themes),
-            categories=criticite.fusionner(criticite.par_themes(themes), criticite.par_titre(titre))))
+            categories=criticite.par_article(titre, themes, langue.group(1) if langue else "eng")))
     return nouvelles
 
 
@@ -305,37 +322,63 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vocabulaire.
     VOCABULAIRE = json.load(_f)["langues"]
 
 
-def lire_google(source, etat):
-    """Interroge `lot` pays du continent, puis reprend au suivant au prochain passage."""
-    codes = sorted(c for c, p in geographie.PAYS.items() if p["continent"] == source["continent"] and p.get("recherche"))
-    depart = int(etat.get("curseur") or 0) % len(codes)
-    lot = [codes[(depart + k) % len(codes)] for k in range(min(source["lot"], len(codes)))]
-    r, echecs = Recolte(curseur=str((depart + len(lot)) % len(codes))), []
-    for k, code in enumerate(lot):
+def _chercher_google(requete, langue, source):
+    v = VOCABULAIRE[langue]
+    _, contenu = telecharger("https://news.google.com/rss/search", params={
+        "q": requete, "hl": v["hl"], "gl": v["gl"], "ceid": v["ceid"]})
+    return analyser_flux(contenu, {"nom": source["nom"], "langue": langue})
+
+
+def _tournee(source, etat, travaux, lire_un, nommer=str):
+    """Fait `lot` recherches, puis reprend à la suivante au prochain passage."""
+    depart = int(etat.get("curseur") or 0) % len(travaux)
+    lot = [travaux[(depart + k) % len(travaux)] for k in range(min(source["lot"], len(travaux)))]
+    r, echecs = Recolte(curseur=str((depart + len(lot)) % len(travaux))), []
+    for k, travail in enumerate(lot):
         if k:
             time.sleep(1)
-        langue, nom = geographie.PAYS[code]["recherche"]
-        v = VOCABULAIRE[langue]
         try:
-            _, contenu = telecharger("https://news.google.com/rss/search", params={
-                "q": f'"{nom}" ({v["mots"]}) when:1d', "hl": v["hl"], "gl": v["gl"], "ceid": v["ceid"]})
-            trouvees = analyser_flux(contenu, {"nom": source["nom"], "langue": langue})
+            r.nouvelles += lire_un(travail)
         except (SourceEnPanne, requests.RequestException) as e:
-            echecs.append(f"{geographie.PAYS[code]['nom']} : {e}")
+            echecs.append(f"{nommer(travail)} : {e}")
             if "429" in str(e) or "503" in str(e):
                 break           # Google demande de ralentir : on s'arrête là
-            continue
-        for n in trouvees:
-            # Le pays cherché ne vaut que faute de mieux : une mer citée situe mieux l'événement.
-            n.pays = geographie.pays_du_titre(n.titre) or ([] if n.mers else [code])
-        r.nouvelles += trouvees
     if echecs and not r.nouvelles:
         raise SourceEnPanne(echecs[0])
     r.avertissement = " ; ".join(echecs)[:300] or None
     return r
 
 
-LECTEURS = {"rss": lire_flux, "gdelt": lire_gdelt, "yahoo": lire_yahoo, "google": lire_google}
+def lire_google(source, etat):
+    """Pays du continent, chacun dans une langue qu'on y parle."""
+    codes = sorted(c for c, p in geographie.PAYS.items() if p["continent"] == source["continent"] and p.get("recherche"))
+
+    def lire_un(code):
+        langue, nom = geographie.PAYS[code]["recherche"]
+        trouvees = _chercher_google(f'"{nom}" ({VOCABULAIRE[langue]["mots"]}) when:1d', langue, source)
+        for n in trouvees:
+            # Le pays cherché ne vaut que faute de mieux : une mer citée situe mieux l'événement.
+            n.pays = geographie.pays_du_titre(n.titre) or ([] if n.mers else [code])
+        return trouvees
+
+    return _tournee(source, etat, codes, lire_un, lambda code: geographie.PAYS[code]["nom"])
+
+
+def lire_chocs(source, etat):
+    """Nouvelles de la dernière heure, dans treize langues : c'est notre voie la plus rapide sans compte."""
+    travaux = [(langue, i) for i in range(2) for langue in VOCABULAIRE]
+    return _tournee(source, etat, travaux, lambda t: _chercher_google(
+        f"({VOCABULAIRE[t[0]]['chocs'][t[1]]}) when:1h", t[0], source))
+
+
+def lire_medias(source, etat):
+    """Titres de médias qui refusent les programmes sur leur site, tels que Google Actualités les publie."""
+    return _tournee(source, etat, source["sites"], lambda site: _chercher_google(
+        f"site:{site} when:{source.get('depuis', '1d')}", source.get("langue", "en"), source))
+
+
+LECTEURS = {"rss": lire_flux, "gdelt": lire_gdelt, "yahoo": lire_yahoo, "google": lire_google,
+            "chocs": lire_chocs, "medias": lire_medias}
 
 
 def lire(source, etat):

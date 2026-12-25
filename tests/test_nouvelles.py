@@ -63,10 +63,11 @@ def test_themes_et_scores():
     assert criticite.par_themes({"SANCTIONS": 3}) == {"commerce_sanctions": 0.85}
     assert criticite.score_article({}) == 0
     assert criticite.score_article({"macro": 1.0}, officiel=True) == 65
-    assert criticite.score_evenement(50, 3) == 60
+    assert criticite.score_evenement(50, 4) == 60
     assert criticite.score_evenement(50, 100) == 75
-    assert criticite.score_evenement(0, 14, en_rupture=True) == 0
-    assert criticite.score_evenement(0, 15, en_rupture=True) == criticite.SEUIL_CRITIQUE
+    assert criticite.score_evenement(0, 14, force_rupture=15) == 0
+    assert criticite.score_evenement(0, 15, force_rupture=10) == 0
+    assert criticite.score_evenement(0, 15, force_rupture=15) == criticite.SEUIL_CRITIQUE
 
 
 RSS = """<?xml version="1.0"?><rss><channel><title>Fil</title>
@@ -193,19 +194,19 @@ def test_gdelt_dernier_lot_absent_sera_retente(monkeypatch):
 
 def test_dedoublonnage_et_regroupement(depot):
     a = nouvelle("Trump imposes sweeping tariff on imported steel", "https://a.com/1")
-    b = nouvelle("Trump imposes sweeping tariff on imported steel - B", "https://b.com/1")
+    b = nouvelle("Trump imposes sweeping tariff on imported steel - Radio B", "https://b.com/1")
     c = nouvelle("Hockey: Montreal wins against Toronto tonight", "https://c.com/1")
     assert depot.enregistrer("test", Recolte([a, b, c, a]), T0) == 3
     assert depot.enregistrer("test", Recolte([a]), T0) == 0
-    ev = depot.evenements(a=T0, seuil=60)
-    assert len(ev) == 1 and ev[0]["medias"] == ["a.com", "b.com"] and ev[0]["score"] == 65
+    ev = depot.evenements(a=T0, seuil=55, a_confirmer=True)
+    assert len(ev) == 1 and ev[0]["medias"] == ["a.com", "b.com"] and ev[0]["versions"] == 1
 
 
 def test_regroupement_en_chinois(depot):
     depot.enregistrer("t", Recolte([
         nouvelle("中国人民银行宣布下调利率", "https://a.cn/1", categories={"politique_monetaire": 1.0}),
         nouvelle("中国人民银行宣布下调利率了", "https://b.cn/1", categories={"politique_monetaire": 1.0})]), T0)
-    assert len(depot.evenements(a=T0, seuil=60)) == 1
+    assert len(depot.evenements(a=T0, seuil=55, a_confirmer=True)) == 1
 
 
 def test_aucune_fuite_du_futur(depot):
@@ -213,16 +214,16 @@ def test_aucune_fuite_du_futur(depot):
     titre = "Oil prices surge after pipeline explosion overseas"
     depot.enregistrer("t", Recolte([nouvelle(titre, "https://a.com/1", publie=iso(T0))]), T0 + timedelta(hours=1))
     depot.enregistrer("t", Recolte([nouvelle(titre, "https://b.com/1")]), T0 + timedelta(hours=3))
-    assert depot.evenements(a=T0, seuil=0) == []
-    assert len(depot.evenements(a=T0 + timedelta(hours=2), seuil=0)[0]["medias"]) == 1
-    assert len(depot.evenements(a=T0 + timedelta(hours=4), seuil=0)[0]["medias"]) == 2
+    assert depot.evenements(a=T0, seuil=0, a_confirmer=True) == []
+    assert len(depot.evenements(a=T0 + timedelta(hours=2), seuil=0, a_confirmer=True)[0]["medias"]) == 1
+    assert len(depot.evenements(a=T0 + timedelta(hours=4), seuil=0, a_confirmer=True)[0]["medias"]) == 2
 
 
 def test_vieille_nouvelle_et_date_future(depot):
     depot.enregistrer("t", Recolte([
         nouvelle("Bank run in progress somewhere", "https://a.com/1", publie=iso(T0 - timedelta(days=30))),
         nouvelle("Market crash reported everywhere", "https://a.com/2", publie=iso(T0 + timedelta(days=2)))]), T0)
-    ev = depot.evenements(a=T0, seuil=60)
+    ev = depot.evenements(a=T0, seuil=55, a_confirmer=True)
     assert [e["url"] for e in ev] == ["https://a.com/2"] and ev[0]["publie"] is None
 
 
@@ -230,7 +231,7 @@ def test_filtres(depot):
     depot.enregistrer("t", Recolte([
         nouvelle("Bank failure shakes markets", "https://a.com/1", lieux=["Quebec, Canada"])]), T0)
     def n(**k):
-        return len(depot.evenements(a=T0, seuil=60, **k))
+        return len(depot.evenements(a=T0, seuil=55, a_confirmer=True, **k))
 
     assert n(lieu="quebec") and not n(lieu="Japan")
     assert n(categorie="crise_financiere") and not n(categorie="cyber")
@@ -279,10 +280,12 @@ def test_mine_au_chili_classee_par_continent_avec_ses_actifs(depot):
     n = sources.analyser_flux(f"<rss><item><title>{titre}</title><link>https://diario.cl/1</link></item></rss>",
                               {"nom": "x"})
     depot.enregistrer("x", Recolte(n), T0)
-    e = depot.evenements(a=T0)[0]
+    assert not depot.evenements(a=T0)                          # un seul média : signalée, mais à confirmer
+    e = depot.evenements(a=T0, a_confirmer=True)[0]
+    assert not e["confirme"]
     assert e["continents"] == ["Amérique du Sud"] and "minerais" in e["categories"]
     assert {"HG=F", "ECH"} <= set(e["actifs"])
-    assert not depot.evenements(a=T0, continent="Europe")
+    assert not depot.evenements(a=T0, continent="Europe", a_confirmer=True)
 
 
 def test_zone_maritime_sans_pays():
@@ -325,3 +328,83 @@ def test_google_interroge_chaque_pays(monkeypatch):
     assert len(demandes) == 5 and r.curseur == "5" and r.nouvelles[0].pays
     r = sources.lire_google({"nom": "g", "continent": "Amérique du Sud", "lot": 500}, {"curseur": "5"})
     assert any("Chile" in q for q in demandes) and r.curseur == "5" and "Peru" in r.avertissement
+
+
+def test_mots_a_double_sens():
+    def fort(titre, categorie):
+        return criticite.par_titre(titre).get(categorie, 0) == 1.0
+
+    assert not fort("Eisenkot strikes on a deal with rivals", "guerre")
+    assert not fort("Coup de froid sur le Québec", "politique")
+    assert fort("Missile strikes on Kyiv", "guerre") and fort("Military coup in Gabon", "politique")
+    assert not criticite.rupture("Tornillos De Acero Inoxidable, Lote De 25, explosión de color")
+    assert not fort("Town bans cryptocurrency mining", "minerais") and fort("Copper mining halted", "minerais")
+
+
+TOUR = ["riyadh", "kingdom centre tower", "houthi"]
+
+
+def test_meme_fait_en_plusieurs_langues(depot):
+    depot.enregistrer("t", Recolte([
+        nouvelle("Houthi missile hits Kingdom Tower in Saudi capital, 13 injured", "https://a.com/1", langue="eng",
+                 pays=["SA"], entites=TOUR),
+        nouvelle("Al menos 13 heridos en un ataque con misiles contra el rascacielos de Riad", "https://b.es/1",
+                 langue="spa", pays=["SA"], entites=TOUR),
+        nouvelle("Ракетный удар хуситов по небоскрёбу в столице, есть раненые", "https://c.ru/1", langue="rus",
+                 pays=["SA"], entites=TOUR),
+        nouvelle("Magnitude 6 earthquake strikes near Baghdad overnight", "https://d.com/1", pays=["IZ"]),
+        nouvelle("Magnitude 6 earthquake strikes near Lima overnight", "https://d.com/2", pays=["PE"])]), T0)
+    ev = depot.evenements(a=T0, seuil=40, a_confirmer=True)
+    tour = [e for e in ev if "guerre" in e["categories"]]
+    assert len(tour) == 1 and tour[0]["langues"] == ["eng", "rus", "spa"] and tour[0]["confirme"]
+    assert len([e for e in ev if e["categories"][0] == "catastrophe"]) == 2       # deux pays, deux séismes
+
+
+def test_une_depeche_recopiee_ne_fait_qu_une_version(depot):
+    depot.enregistrer("t", Recolte([
+        nouvelle(f"Oil pipeline explosion halts exports from Libya | Radio {k}", f"https://radio{k}.com/1", rupture=15)
+        for k in range(20)]), T0)
+    assert not depot.evenements(a=T0)
+    e = depot.evenements(a=T0, seuil=60, a_confirmer=True)[0]
+    assert len(e["medias"]) == 20 and e["versions"] == 1
+
+
+def test_veille_annonce_une_fois_puis_a_la_confirmation():
+    a = {"membres": ["x"], "confirme": False}
+    b = {"membres": ["y", "x"], "confirme": True}
+    vus = set()
+    assert veille.nouvelles_affaires([a], vus) == [a] and veille.nouvelles_affaires([a], vus) == []
+    assert veille.nouvelles_affaires([b], vus) == [b] and veille.nouvelles_affaires([b], vus) == []
+
+
+def test_base_d_une_ancienne_version(tmp_path):
+    import sqlite3
+    from labo.information.nouvelles import depot as module
+    c = sqlite3.connect(tmp_path / "v.sqlite")
+    c.executescript(module.SCHEMA.replace(",\n  entites TEXT NOT NULL DEFAULT '[]'", ""))
+    c.close()
+    d = Depot(tmp_path / "v.sqlite")
+    assert d.enregistrer("t", Recolte([nouvelle("Une nouvelle", "https://a.com/1")]), T0) == 1
+    d.fermer()
+
+
+def test_chocs_dans_chaque_langue_a_tour_de_role(monkeypatch):
+    demandes = []
+
+    def telecharger(url, params=None, **k):
+        demandes.append((params["hl"], params["q"]))
+        return None, RSS.encode()
+
+    monkeypatch.setattr(sources, "telecharger", telecharger)
+    monkeypatch.setattr(sources.time, "sleep", lambda s: None)
+    r = sources.lire_chocs({"nom": "c", "lot": 5}, {"curseur": "24"})
+    assert r.curseur == "3" and len(set(demandes)) == 5 and all("when:1h" in q for _, q in demandes)
+    sources.lire_medias({"nom": "m", "sites": ["cnbc.com"], "lot": 1}, {})
+    assert "site:cnbc.com" in demandes[-1][1]
+
+
+def test_un_titre_muet_affaiblit_les_themes():
+    themes = {"WB_167_PORTS": 3}
+    assert criticite.par_article("Cartera de regalo plateada", themes, "spa")["maritime"] < 0.6
+    assert criticite.par_article("Λιμάνι του Πειραιά", themes, "ell")["maritime"] == 0.85   # langue que nos mots ignorent
+    assert criticite.par_article("Tanker adrift", themes, "eng")["maritime"] == 1.0

@@ -60,7 +60,7 @@ def heures_des_lots(epreuve):
 def rejouer(epreuve, archives):
     motif = re.compile(epreuve["motif"], re.I)
     debut = lire_iso(epreuve["debut"])
-    depot, r = Depot(":memory:"), {"nom": epreuve["nom"], "collecte": None, "critique": None, "score": 0,
+    depot, r = Depot(":memory:"), {"nom": epreuve["nom"], "collecte": None, "critique": None, "signale": None, "score": 0,
                                    "articles": 0, "total": 0, "critiques": 0, "rang": None}
     groupe, meilleur = depot.regroupeur(debut), None
     for t in heures_des_lots(epreuve):
@@ -76,8 +76,11 @@ def rejouer(epreuve, archives):
         minutes = int((t - debut).total_seconds() // 60)
         if trouves and r["collecte"] is None:
             r["collecte"] = minutes
-        evenements = depot.evenements(a=t)
-        r["critiques"] = len(evenements)
+        toutes = depot.evenements(a=t, a_confirmer=True)
+        if r["signale"] is None and any(motif.search(e["titre"]) or motif.search(unquote(e["url"])) for e in toutes):
+            r["signale"] = minutes
+        evenements = [e for e in toutes if e["confirme"]]
+        r["critiques"], r["a_confirmer"] = len(evenements), len(toutes) - len(evenements)
         for rang, e in enumerate(evenements, 1):
             if motif.search(e["titre"]) or motif.search(unquote(e["url"])):
                 if r["critique"] is None:
@@ -100,7 +103,7 @@ def main(argv=None):
     ap.add_argument("--groupe", choices=["reglage", "examen"])
     ap.add_argument("--archives", required=True)
     ap.add_argument("--processus", type=int, default=os.cpu_count())
-    ap.add_argument("--vague", type=int, help="1 ou 2 ; toutes par défaut")
+    ap.add_argument("--vague", type=int, help="1, 2 ou 3 ; toutes par défaut")
     a = ap.parse_args(argv)
     os.makedirs(a.archives, exist_ok=True)
     epreuves = [e for e in charger(a.groupe) if a.vague in (None, e.get("vague", 1))]
@@ -111,7 +114,8 @@ def main(argv=None):
         resultats = list(pool.map(rejouer, epreuves, [a.archives] * len(epreuves)))
     for e, r in zip(epreuves, resultats):
         print(f"{'CRITIQUE' if r['critique'] is not None else 'collecté' if r['collecte'] is not None else 'RATÉ':8s} "
-              f"{r['nom']}\n         collecté +{r['collecte']} min, critique +{r['critique']} min, score {r['score']}, "
+              f"{r['nom']}\n         collecté +{r['collecte']} min, à confirmer +{r['signale']} min, critique +{r['critique']} min, "
+              f"score {r['score']}, "
               f"rang {r['rang']}/{r['critiques']}, {r['articles']} articles sur {r['total']}"
               f"{'' if 'zone_ok' not in r else ', zone ' + ('juste' if r['zone_ok'] else 'FAUSSE ' + str(r['zone']))}"
               f"\n         {r.get('exemple', '')}")

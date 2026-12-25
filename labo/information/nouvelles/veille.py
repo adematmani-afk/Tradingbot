@@ -73,19 +73,30 @@ def afficher_bilan(b):
 
 def afficher_evenements(evenements, limite):
     for e in evenements[:limite]:
-        print(f"[{e['score']:3d}] {e['titre']}")
-        print(f"      {', '.join(e['categories'][:4]) or 'forte diffusion'} | {len(e['medias'])} média(s){' | OFFICIEL' if e['officiel'] else ''}"
+        print(f"[{e['score']:3d}] {'' if e['confirme'] else 'À CONFIRMER : '}{e['titre']}")
+        print(f"      {', '.join(e['categories'][:4]) or 'forte diffusion'} | {len(e['medias'])} média(s), {len(e['langues'])} langue(s){' | OFFICIEL' if e['officiel'] else ''}"
               f" | connu le {e['connu_le']} | {', '.join(e['continents'] + e['mers'])}"
               f" | {', '.join(e['pays'][:3])}")
         if e["actifs"]:
             print(f"      à surveiller : {', '.join(e['actifs'])}")
         print(f"      {e['url']}")
-    print(f"{len(evenements)} événement(s)")
+    print(f"{len(evenements)} affaire(s)")
+
+
+def nouvelles_affaires(affaires, vus):
+    """Affaires jamais annoncées. `vus` retient (événement, confirmé) : une confirmation est une nouvelle annonce.
+
+    Une affaire regroupe plusieurs événements et son premier peut changer : on regarde donc tous ses membres.
+    """
+    nouvelles = [e for e in affaires if not any((m, e["confirme"]) in vus or (m, True) in vus for m in e["membres"])]
+    vus.update((m, e["confirme"]) for e in affaires for m in e["membres"])
+    return nouvelles
 
 
 def veiller(depot, catalogue, duree=None, dormir=time.sleep):
     fin = maintenant() + timedelta(minutes=duree) if duree else None
-    vus = {e["evenement"] for e in depot.evenements()}
+    vus = set()
+    nouvelles_affaires(depot.evenements(a_confirmer=True), vus)
     entretien = None
     while fin is None or maintenant() < fin:
         if entretien is None or maintenant() - entretien > timedelta(hours=6):
@@ -96,8 +107,7 @@ def veiller(depot, catalogue, duree=None, dormir=time.sleep):
         if dues:
             bilan = passer(depot, dues, groupe=groupe)
             afficher_bilan(bilan)
-            nouveaux = [e for e in depot.evenements() if e["evenement"] not in vus] if bilan["ajoutees"] else []
-            vus.update(e["evenement"] for e in nouveaux)
+            nouveaux = nouvelles_affaires(depot.evenements(a_confirmer=True), vus) if bilan["ajoutees"] else []
             if nouveaux:
                 afficher_evenements(nouveaux, 10)
         dormir(15)
@@ -118,6 +128,7 @@ def main(argv=None):
     c.add_argument("--continent", choices=CONTINENTS)
     c.add_argument("--mer", choices=sorted(MERS))
     c.add_argument("--limite", type=int, default=30)
+    c.add_argument("--a-confirmer", action="store_true", help="montrer aussi ce que moins de trois médias racontent")
     c.add_argument("--json", action="store_true")
     sp.add_parser("sante", help="état des sources")
     sp.add_parser("couverture", help="volume par continent et pays sans nouvelles")
@@ -138,7 +149,7 @@ def main(argv=None):
                 print("Veille arrêtée.")
         elif a.action == "critiques":
             ev = depot.evenements(a.heures, seuil=a.seuil, lieu=a.lieu, categorie=a.categorie,
-                                  continent=a.continent, mer=a.mer)
+                                  continent=a.continent, mer=a.mer, a_confirmer=a.a_confirmer)
             if a.json:
                 print(json.dumps(ev[:a.limite], ensure_ascii=False, indent=1))
             else:

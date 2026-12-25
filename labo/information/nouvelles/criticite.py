@@ -12,12 +12,15 @@ score d'un événement = meilleur article + 5 par média supplémentaire (25 au 
                       c'est le filet pour ce que personne n'avait prévu.
 """
 import json
+import math
 import os
 import re
 
 SEUIL_CRITIQUE = 75      # à lire tout de suite
 SEUIL_IMPORTANT = 60     # à garder et à consulter
 MEDIAS_DIFFUSION = 15
+VERSIONS_CONFIRMEES = 3    # en dessous, et sans source officielle : « à confirmer »
+RUPTURE_NETTE = 15        # choc décrit dans le titre lui-même
 
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "actifs.json"), encoding="utf-8") as f:
     ACTIFS = json.load(f)
@@ -28,12 +31,12 @@ CATEGORIES = {
         r"bank run|bank failure|bailout|market crash|stocks? (?:plunge|crash|tumble)|circuit breaker|sovereign default|"
         r"debt default|krach (?:boursier|financier|du|de la|des)|faillite bancaire|panique bancaire|d[ée]faut de paiement|"
         r"ca[ií]da de la bolsa|b[öo]rsencrash|"
-        r"sell-?off|liquidity crisis|credit (?:crunch|downgrade)|downgrades?|margin calls?|d[ée]gringol\w*|desplome|обвал\w*|дефолт\w*|暴跌|熔断|デフォルト",
+        r"sell-?off|liquidity crisis|credit (?:crunch|downgrade)|margin calls?|d[ée]gringol\w*|обвал\w*|дефолт\w*|暴跌|熔断|デフォルト",
         {"EPU_CATS_SOVEREIGN_DEBT_CURRENCY_CRISES", "ECON_BANKRUPTCY", "ECON_CURRENCY_RESERVES"}),
     "politique_monetaire": (60,
         r"(?:interest|policy|key|bank) rates?|rate (?:cut|hike|decision)s?|central bank|federal reserve|the fed|fomc|"
         r"bank of (?:canada|england|japan)|ecb|taux (?:directeur|d['’]int[ée]r[êe]t)s?|banque (?:du canada|centrale)|"
-        r"bce|banco central|leitzins|zentralbank|"
+        r"bce|leitzins|zentralbank|"
         r"powell|lagarde|macklem|ключев\w+ ставк\w+|центробанк\w*|美联储|央行|降息|加息|利上げ|利下げ|日銀|기준금리|suku bunga|faiz karar\w*",
         {"EPU_POLICY_CENTRAL_BANK", "ECON_CENTRALBANK", "WB_1235_CENTRAL_BANKS", "ECON_INTEREST_RATES",
          "EPU_CATS_MONETARY_POLICY"}),
@@ -45,8 +48,9 @@ CATEGORIES = {
          "EPU_CATS_FISCAL_POLICY", "EPU_CATS_DEBT_CEILING_GOV_SHUTDOWN", "ECON_DEBT"}),
     "guerre": (55,
         r"airstrikes?|air strikes?|missiles?|invasion|invades?|declares? war|troops|ceasefire|drone (?:attack|strike)s?|"
-        r"frappes?|cessez-le-feu|guerre|misiles?|guerra|raketen?|krieg|"
-        r"offensive|captures?|seiz(?:e|es|ed) (?:city|town|ship|vessel)|rebels?|strikes? on|attacks? on|ataques?|bombarde\w*|angriffe?|удар\w*|войн\w*|ракет\w*|空袭|导弹|战争|攻撃|공습|غارات|هجوم|حرب",
+        r"frappes? (?:a[ée]riennes?|russes?|isra[ée]liennes?|am[ée]ricaines?|iraniennes?|de drones?)|cessez-le-feu|misiles?|"
+        r"seiz(?:e|es|ed) (?:city|town|ship|vessel)|rebels?|bombarde\w*|raketenangriffe?|luftangriffe?|"
+        r"ракетн\w+|беспилотник\w*|空袭|导弹|공습|غارات",
         {"ARMEDCONFLICT", "CEASEFIRE", "BLOCKADE", "WB_2469_NUCLEAR_AND_CHEMICAL_WAR",
          "WB_2433_CONFLICT_AND_VIOLENCE"}),
     "terrorisme": (50,
@@ -66,7 +70,7 @@ CATEGORIES = {
     "politique": (50,
         r"coup d['’][ée]tat|military coup|state of emergency|martial law|resigns?|impeach\w*|snap election|"
         r"[ée]tat d['’]urgence|loi martiale|d[ée]missionne|destitution|golpe de estado|"
-        r"coup|putsch|golpe militar|junta|martial|ley marcial|kriegsrecht|riots?|[ée]meutes?|disturbios|unrest|uprising|переворот\w*|военн\w+ положени\w*|政变|戒严|戒嚴|계엄|戒厳令|انقلاب|nationali[sz]\w*|nacionaliza\w*|expropri\w*",
+        r"coup attempt|attempted coup|putsch|golpe militar|junta militar|ley marcial|kriegsrecht|riots?|[ée]meutes?|disturbios|unrest|uprising|переворот\w*|военн\w+ положени\w*|政变|戒严|戒嚴|계엄|戒厳令|انقلاب|nationali[sz]\w*|nacionaliza\w*|expropri\w*",
         {"STATE_OF_EMERGENCY", "POLITICAL_TURMOIL", "COUP",
          "VIOLENT_UNREST"}),
     "catastrophe": (50,
@@ -97,28 +101,28 @@ CATEGORIES = {
     "minerais": (55,
         r"(?:gold|copper|coal|lithium|nickel|cobalt|coltan|iron|uranium|silver|zinc|tin|diamond) mines?|"
         r"mine (?:collapse|accident|disaster|explosion|closure|shutdown|strike|blast|flood)\w*|(?:trapped|killed) miners?|"
-        r"miners|mining|smelters?|rare[- ]earths?|critical minerals?|lithium|cobalt|nickel|gallium|germanium|coltan|"
-        r"minas?|miner[oa]s?|miner[ií]a|minera[çc][ãa]o|litio|cobre|yacimiento|mini[èe]re?s?|mineurs? (?:tu|bloqu|pi[ée]g)\w*|"
+        r"miners|(?<!crypto )(?<!cryptocurrency )(?<!bitcoin )mining|smelters?|rare[- ]earths?|critical minerals?|lithium|cobalt|nickel|gallium|germanium|coltan|"
+        r"miner[oa]s?|miner[ií]a|minera[çc][ãa]o|litio|cobre|yacimiento|mini[èe]re?s?|mineurs? (?:tu|bloqu|pi[ée]g)\w*|"
         r"minerais?|terres rares|tierras raras|bergwerk\w*|grube|шахт\w*|рудник\w*|горняк\w*|煤矿|矿山|矿难|锂|稀土|鉱山|"
-        r"tambang|maden\w*|منجم",
+        r"tambang|منجم",
         {"WB_1699_METAL_ORE_MINING", "WB_895_MINING_SYSTEMS", "WB_2934_COPPER", "WB_2936_GOLD", "WB_2931_IRON",
          "WB_2938_TIN", "ENV_MINING", "ENV_METALS", "WB_1700_NONMETALLIC_MINERAL_MINING_AND_QUARRYING"}),
     "industrie": (45,
         r"factor(?:y|ies)|(?:chemical|steel|car|auto|battery|chip|power|cement|fertili[sz]er) plants?|semiconductors?|"
-        r"chip ?makers?|supply chains?|shortages?|manufacturing|shipyards?|usines?|p[ée]nurie|f[áa]bricas?|fabrik\w*|werk|"
+        r"chip ?makers?|supply chains?|shortages?|shipyards?|usines?|p[ée]nurie|f[áa]bricas?|"
         r"завод\w*|工厂|工場|芯片|半导体|半導体|공장",
         {"SHORTAGE", "MANMADE_DISASTER_EXPLOSION", "MANMADE_DISASTER_FACTORY_FIRE"}),
     "militaire": (50,
         r"nav(?:y|al)|warships?|aircraft carrier|submarines?|fighter jets?|military (?:exercise|drill|base|aid|buildup)s?|"
         r"mobili[sz]ation|army|armed forces|nato|otan|defen[cs]e (?:minister|spending|contract)|arms (?:deal|sale)s?|"
         r"nuclear (?:test|weapon)s?|marine de guerre|arm[ée]e|sous-marins?|navire de guerre|ej[ée]rcito|armada|fuerzas armadas|"
-        r"marine|bundeswehr|военн\w*|арми\w*|флот\w*|军舰|军演|海军|自衛隊|북한|جيش",
+        r"bundeswehr|военн\w*|арми\w*|флот\w*|军舰|军演|海军|自衛隊|북한|جيش",
         {"MILITARY", "MILITARY_COOPERATION", "SLFID_MILITARY_SPENDING"}),
     "maritime": (55,
-        r"(?:cargo|container|merchant|bulk)[- ]?(?:ship|vessel|carrier)s?|tankers?|ports?|seaports?|dockworkers?|longshoremen|"
+        r"(?:cargo|container|merchant|bulk)[- ]?(?:ship|vessel|carrier)s?|tankers?|seaports?|dockworkers?|longshoremen|"
         r"shipping (?:lane|route|line|compan|disruption|rate)\w*|piracy|pirates|vessels?|(?:undersea|subsea|submarine) cables?|"
         r"hijack\w*|blockade|strait|houthis?|navires?|p[ée]troliers?|cargos?|porte-conteneurs|d[ée]troit|puertos?|buques?|"
-        r"hafen|frachter|schiff\w*|kaapel\w*|порт\w{0,2}|судн\w*|танкер\w*|港口|货轮|海峡|港|سفينة|ميناء",
+        r"frachter|kaapel\w*|судн\w*|танкер\w*|港口|货轮|海峡|港|سفينة|ميناء",
         {"MARITIME_INCIDENT", "MARITIME_PIRACY", "PIRACY", "WB_167_PORTS"}),
     "transport": (45,
         r"bridge (?:collaps|clos)\w*|rail(?:way|road)? (?:strike|lockout|shutdown|stoppage)\w*|(?:airport|airspace) (?:clos|shut)\w*|"
@@ -127,8 +131,8 @@ CATEGORIES = {
         {"RAIL_INCIDENT", "AVIATION_INCIDENT", "MANMADE_DISASTER_PLANE_CRASH", "MANMADE_DISASTER_DERAILMENT",
          "MANMADE_DISASTER_TRAIN_DERAILMENT", "MANMADE_DISASTER_BRIDGE_COLLAPSE"}),
     "numerique": (50,
-        r"(?:it|internet|cloud|network|global|system) outages?|internet (?:shutdown|blackout)|data cent(?:er|re)s?|"
-        r"aws|azure|panne (?:informatique|mondiale|d['’]internet)|ca[íi]da (?:mundial|global)|сбо[йя]\w*|系统故障",
+        r"(?:it|internet|cloud|network|global|system) outages?|internet (?:shutdown|blackout)|"
+        r"panne (?:informatique|mondiale|d['’]internet)|ca[íi]da (?:mundial|global)|сбо[йя]\w*|系统故障",
         {"WB_667_ICT_INFRASTRUCTURE"}),
     "agriculture": (45,
         r"wheat|soybeans?|cocoa|coffee (?:price|crop)s?|grain|crop (?:failure|loss)\w*|fertili[sz]ers?|bird flu|swine fever|"
@@ -153,12 +157,41 @@ CATEGORIES = {
         r"人民币|円安|円高|환율",
         {"ECON_CURRENCY_EXCHANGE_RATE"}),
 }
+# Mots à double sens (« strikes a deal », « attaque » d'un politicien, « coup » en français, « port » USB) :
+# seuls, ils ne donnent qu'un demi-signal. Les thèmes GDELT, tirés du texte entier, confirment ou non.
+AMBIGUS = {
+    "guerre": r"offensive|captures?|strikes? (?:on|against)|attacks? (?:on|against)|frappes?|guerre|guerra|krieg|ataques?|"
+              r"raketen?|angriffe?|удар\w*|войн\w*|ракет\w*|атак\w*|战争|攻撃|هجوم|حرب",
+    "politique_monetaire": r"banco central",
+    "crise_financiere": r"downgrades?|desplome\w*|plunge\w*",
+    "politique": r"coup|junta|martial",
+    "minerais": r"mines?|minas?|maden\w*",
+    "militaire": r"marine",
+    "maritime": r"ports?|puertos?|hafen|schiff\w*|порт\w{0,2}",
+    "industrie": r"manufacturing|fabrik\w*|werk",
+    "numerique": r"data cent(?:er|re)s?|aws|azure",
+}
+# Titres sans fait nouveau : cours du jour, conseils, annonces de vente, rétrospectives, faits divers jugés.
+_ROUTINE = re.compile(
+    r"(?<!\w)(?:explainer|explained|what to know|things to know|everything we know|here['’]s (?:what|why|how)|how to|"
+    r"stocks? to (?:buy|watch)|price (?:today|prediction|forecast)|rates? today|(?:gold|silver|petrol|diesel)\W+(?:\w+\W+){0,3}"
+    r"(?:prices?|rates?) today|horoscope|news summary|in the news today|world news|newsletter|podcast|opinion|editorial|"
+    r"op-ed|book review|movie|tv series|anniversary|court told|sentenced|on trial|recipe|giveaway|coupon|"
+    r"prices? today|cost and profit|rangebound|what to expect|"
+    r"(?:ahead of|awaits?|awaiting|eyes|before) (?:\w+\W+){0,4}(?:fed|fomc|boc|ecb|rates?|decisions?|earnings|cpi|data)|"
+    r"live updates|ce qu['’]il faut savoir|pourquoi|comment|tribune|[ée]ditorial|anniversaire|"
+    r"por qu[ée]|c[óo]mo|qu[ée] es|opini[óo]n|aniversario|cu[áa]les son|"
+    r"warum|kommentar|aktie|(?:pack|lote|lot|set) (?:de|of) \d+|acero inoxidable|acier inox|edelstahl|\d+ ?(?:mm|cm|pcs)|"
+    r"(?:gold|silver|crypto\w*|bitcoin|ethereum) price|to (?:announce|report) (?:\w+ )?(?:quarter\w*|results)|"
+    r"market (?:size|report|share|outlook|forecast))(?!\w)|财经早餐|早参|早报|今日金价", re.I)
+MALUS_ROUTINE = 25
+
 # Ce qui casse une situation normale. Seul, ce signal ne classe rien ; avec une catégorie, il l'aggrave.
 _RUPTURE = re.compile(
     r"(?<!\w)(?:collaps\w*|explo(?:sion|des?|ded)\w*|blasts?|trapped|kill(?:ed|s)|dead|deadly|halt(?:s|ed)?|suspend(?:s|ed)?|"
-    r"shut(?:s|down)?|shutdown|clos(?:es|ure)|seiz(?:es?|ed|ure)|hijack\w*|sever(?:ed|s)|cut|damaged|ban(?:s|ned)?|block(?:s|ed|ade)|"
-    r"attack(?:s|ed)?|strikes?|struck|hits?|outage|blackout|breaking|emergency|force majeure|crash(?:es|ed)?|evacuat\w*|sinks?|sunk|"
-    r"effondre\w*|explose\w*|bloqu[ée]\w*|suspen[ds]\w*|ferm(?:e|eture|[ée]e?)|saisi\w*|coup[ée]s?|attaque\w*|morts?|tu[ée]s|interdi\w*|"
+    r"shut(?:s|down)?|shutdown|clos(?:es|ure)|seiz(?:es?|ed|ure)|hijack\w*|sever(?:ed|s)|cables? cut|damaged|ban(?:s|ned)?|block(?:s|ed|ade)|"
+    r"attack(?:s|ed)?|struck|outage|blackout|breaking|emergency|force majeure|crash(?:es|ed)?|evacuat\w*|sinks?|sunk|"
+    r"effondre\w*|explose\w*|bloqu[ée]\w*|suspen[ds]\w*|ferm(?:e|eture|[ée]e?)|saisi\w*|coup[ée]e?s|attaque\w*|morts?|tu[ée]s|interdi\w*|"
     r"urgence|panne|derrumbe\w*|explosi[óo]n|atrapad\w*|muert\w*|muere\w*|fallecid\w*|suspend\w*|cierr\w*|ataque|apag[óo]n|"
     r"desab\w*|einsturz\w*|eingest[üu]rzt|tote|gesperrt|angriff\w*|besch[äa]digt|взрыв\w*|обруш\w*|погиб\w*|"
     r"sinking|ablaze|on fire|inundad\w*|riada|rescat\w*|plung\w*|tumbl\w*|spik(?:es?|ed)|surg(?:es?|ed)|soar\w*|slump\w*|bondi\w*|s['’]envole\w*|chut(?:e|ent)|despl?om\w*|"
@@ -180,10 +213,12 @@ def _compiler(mots):
 
 
 _MOTIFS = {c: _compiler(mots) for c, (_, mots, _) in CATEGORIES.items()}
+_MOTIFS_AMBIGUS = {c: _compiler(mots) for c, mots in AMBIGUS.items()}
 
 
 def par_titre(titre):
-    r = {c: 1.0 for c, m in _MOTIFS.items() if m.search(titre)}
+    r = {c: 0.5 for c, m in _MOTIFS_AMBIGUS.items() if m.search(titre)}
+    r.update({c: 1.0 for c, m in _MOTIFS.items() if m.search(titre)})
     r.update({_CATEGORIE_DE[m]: 1.0 for m, (motif, _) in _MATIERES.items() if motif.search(titre)})
     return r
 
@@ -201,6 +236,20 @@ def par_themes(themes_en_tete):
     return r
 
 
+LANGUES_LUES = {"eng", "fra", "spa", "por", "deu", "rus", "zho", "jpn", "kor"}
+
+
+def par_article(titre, themes_en_tete, langue):
+    """Titre et thèmes ensemble. Un titre muet, dans une langue que nos mots couvrent, affaiblit les thèmes :
+
+    GDELT voit parfois un « port » ou une « attaque » dans une annonce de vente ou une nécrologie.
+    """
+    titre_seul, themes = par_titre(titre), par_themes(themes_en_tete)
+    if not titre_seul and langue in LANGUES_LUES:
+        themes = {c: 0.7 * f for c, f in themes.items()}
+    return fusionner(themes, titre_seul)
+
+
 def fusionner(*signaux):
     r = {}
     for s in signaux:
@@ -209,7 +258,14 @@ def fusionner(*signaux):
     return r
 
 
+def routine(titre):
+    return bool(_ROUTINE.search(titre))
+
+
 def rupture(titre, themes_en_tete=None):
+    """0, 10 ou 15 ; un titre de routine ne décrit jamais un choc."""
+    if routine(titre):
+        return 0
     if _RUPTURE.search(titre):
         return 15
     return 10 if THEMES_RUPTURE & set(themes_en_tete or ()) else 0
@@ -235,16 +291,17 @@ def actifs(noms_matieres, categories, pays_iso_ou_fips, limite=8):
     return list(dict.fromkeys(r))[:limite]
 
 
-def score_article(categories, officiel=False, force_rupture=0, nb_matieres=0):
+def score_article(categories, officiel=False, force_rupture=0, nb_matieres=0, de_routine=False):
     if not categories:
         return 0
     forces = sorted((CATEGORIES[c][0] * f for c, f in categories.items()), reverse=True)
-    return round(min(100, forces[0] + 5 * min(2, len(forces) - 1) + (15 if officiel else 0)
-                     + force_rupture + (5 if nb_matieres else 0)))
+    score = forces[0] + 5 * min(2, len(forces) - 1) + (15 if officiel else 0) + force_rupture + (5 if nb_matieres else 0)
+    return round(max(0, min(100, score) - (MALUS_ROUTINE if de_routine else 0)))
 
 
-def score_evenement(meilleur_article, nb_medias, en_rupture=False):
-    score = min(100, meilleur_article + min(25, 5 * (nb_medias - 1))) if meilleur_article else 0
-    if en_rupture and nb_medias >= MEDIAS_DIFFUSION:
+def score_evenement(meilleur_article, versions, force_rupture=0):
+    """versions : nombre de titres différents, chacun d'un média différent."""
+    score = min(100, meilleur_article + min(25, round(5 * math.log2(versions)))) if meilleur_article else 0
+    if force_rupture >= RUPTURE_NETTE and versions >= MEDIAS_DIFFUSION:
         score = max(score, SEUIL_CRITIQUE)
     return score

@@ -1,5 +1,5 @@
 {
- "note": "Vrais événements passés. debut = heure UTC approximative du fait ou de son annonce. motif = noms propres cherchés dans le titre ou l'adresse, sans lien avec les règles de tri. groupe : 'reglage' sert à ajuster les règles, 'examen' ne sert qu'à mesurer. Répartition fixée avant la première mesure. vague 2 : ajoutée après le premier examen (14 sur 15 ; la mine de Grasberg, ratée, est passée en 'reglage').",
+ "note": "Vrais événements passés. debut = heure UTC approximative du fait ou de son annonce. motif = noms propres cherchés dans le titre ou l'adresse, sans lien avec les règles de tri. groupe : 'reglage' sert à ajuster les règles, 'examen' ne sert qu'à mesurer. Répartition fixée avant la première mesure. vague 2 : ajoutée après le premier examen (14 sur 15 ; la mine de Grasberg, ratée, est passée en 'reglage'). vague 3 : ajoutée le 2026-12-25 avant de mesurer la réduction du bruit.",
  "epreuves": [
   {"nom": "Effondrement de la mine El Teniente (Chili)", "debut": "2025-07-31T21:30:00Z", "heures": 6, "continent": "Amérique du Sud", "motif": "teniente|codelco", "groupe": "reglage"},
   {"nom": "Panne d'électricité nationale au Chili", "debut": "2025-02-25T18:15:00Z", "continent": "Amérique du Sud", "motif": "(?:chile|chili|чили|智利).*(?:blackout|outage|apag|power|electri|strom|panne|luz)|(?:blackout|apag|outage|corte de luz|panne|stromausfall).*(?:chile|chili)|corte.de.luz", "groupe": "examen"},
@@ -38,6 +38,21 @@
   {"nom": "Faillite de Silicon Valley Bank", "debut": "2023-03-10T16:30:00Z", "heures": 4, "continent": "Amérique du Nord", "motif": "silicon.valley.bank|\\bsvb\\b", "groupe": "examen", "vague": 2},
   {"nom": "Saisie du porte-conteneurs MSC Aries", "debut": "2024-04-13T09:00:00Z", "heures": 6, "continent": "Asie", "maritime": "détroit d'Ormuz et golfe Persique", "motif": "msc.aries|hormuz|ormuz|(?:iran).*(?:ship|vessel|container)|(?:ship|vessel).*iran", "groupe": "examen", "vague": 2},
   {"nom": "Coup d'État au Gabon", "debut": "2023-08-30T04:30:00Z", "heures": 4, "continent": "Afrique", "motif": "gabon", "groupe": "examen", "vague": 2},
-  {"nom": "Panne nationale du réseau Optus (Australie)", "debut": "2023-11-07T17:30:00Z", "heures": 6, "continent": "Océanie", "motif": "optus", "groupe": "examen", "vague": 2}
+  {"nom": "Panne nationale du réseau Optus (Australie)", "debut": "2023-11-07T17:30:00Z", "heures": 6, "continent": "Océanie", "motif": "optus", "groupe": "examen", "vague": 2},
+  {"nom": "Ouragan Otis à Acapulco", "debut": "2023-10-25T06:30:00Z", "heures": 6, "continent": "Amérique du Nord", "motif": "otis|acapulco", "groupe": "examen", "vague": 3},
+  {"nom": "Panne nationale d'électricité à Cuba", "debut": "2024-10-18T15:00:00Z", "heures": 5, "continent": "Amérique du Nord", "motif": "cuba.*(?:blackout|outage|apag|power|electri|strom|panne|grid)|(?:blackout|apag|outage|panne|stromausfall|power).*(?:cuba|kuba)|古巴|куб[аеуы]", "groupe": "examen", "vague": 3},
+  {"nom": "Grève des ports de la côte est américaine", "debut": "2024-10-01T04:00:00Z", "heures": 4, "continent": "Amérique du Nord", "motif": "(?:port|dock|ila\\b|longshore).*(?:strike|walk)|strike.*(?:port|dock)|huelga.*(?:puerto|portuari|estibador)|gr[eè]ve.*(?:port|docker)|hafen.*streik|streik.*h[aä]fen", "groupe": "examen", "vague": 3},
+  {"nom": "Tentative de coup d'État en Bolivie", "debut": "2024-06-26T19:00:00Z", "heures": 5, "continent": "Amérique du Sud", "motif": "bolivia|bolivie|bolivien|боливи|玻利维亚|la.paz|z[uú][nñ]iga", "groupe": "examen", "vague": 3},
+  {"nom": "Grève à la mine Escondida (Chili)", "debut": "2024-08-13T12:00:00Z", "heures": 10, "continent": "Amérique du Sud", "motif": "escondida|\\bbhp\\b", "groupe": "examen", "vague": 3},
+  {"nom": "Incendie et fermeture de l'aéroport Heathrow", "debut": "2025-03-21T01:00:00Z", "heures": 5, "continent": "Europe", "motif": "heathrow|хитроу|希思罗", "groupe": "examen", "vague": 3},
+  {"nom": "Baisse surprise du taux suisse", "debut": "2024-03-21T08:30:00Z", "heures": 4, "continent": "Europe", "motif": "\\bsnb\\b|\\bbns\\b|swiss.national.bank|nationalbank|banque.nationale.suisse|(?:swiss|suisse|suiz|schweiz).*(?:rate|taux|zins|tasa|tipo)", "groupe": "examen", "vague": 3},
+  {"nom": "Chute de Bachar al-Assad", "debut": "2024-12-08T03:00:00Z", "heures": 4, "continent": "Asie", "motif": "assad|syria|syrie|siria|syrien|сири|асад|叙利亚|سوريا|الأسد", "groupe": "examen", "vague": 3},
+  {"nom": "Séisme de Noto (Japon)", "debut": "2024-01-01T07:15:00Z", "heures": 4, "continent": "Asie", "motif": "japan|japon|jap[oó]n|япони|日本|石川|能登|ishikawa|noto\\b", "groupe": "examen", "vague": 3},
+  {"nom": "Liquidation d'Evergrande", "debut": "2024-01-29T02:00:00Z", "heures": 4, "continent": "Asie", "motif": "evergrande|恒大|эвергранд", "groupe": "examen", "vague": 3},
+  {"nom": "Navire True Confidence frappé, premiers marins tués", "debut": "2024-03-06T11:00:00Z", "heures": 8, "continent": "Asie", "maritime": "mer Rouge et Bab el-Mandeb", "motif": "true.confidence|houthi|hut[ií]|huthi|gulf.of.aden|хусит|胡塞", "groupe": "examen", "vague": 3},
+  {"nom": "Piratage de WazirX (crypto)", "debut": "2024-07-18T08:00:00Z", "heures": 8, "continent": null, "motif": "wazirx", "groupe": "examen", "vague": 3},
+  {"nom": "Cyclone Chido à Mayotte", "debut": "2024-12-14T07:00:00Z", "heures": 8, "continent": "Afrique", "motif": "mayotte|chido", "groupe": "examen", "vague": 3},
+  {"nom": "Mineurs bloqués à la mine Kloof (Afrique du Sud)", "debut": "2025-05-23T07:30:00Z", "heures": 6, "continent": "Afrique", "motif": "kloof|sibanye|(?:south.africa|gold.mine|mina|mine).*(?:miners|trapped|stuck|underground|mineros|mineurs)|miners.*(?:trapped|stuck|underground)", "groupe": "examen", "vague": 3},
+  {"nom": "Séisme de Port-Vila (Vanuatu)", "debut": "2024-12-17T02:00:00Z", "heures": 5, "continent": "Océanie", "motif": "vanuatu|瓦努阿图|вануату", "groupe": "examen", "vague": 3}
  ]
 }

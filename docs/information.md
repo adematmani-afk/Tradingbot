@@ -4,7 +4,8 @@ Rôle : apporter au traitement toute l'information utile, vérifiée et datée. 
 
 ```
 GDELT (monde, 65 langues) ┐
-flux officiels et médias  ├─> nettoyage ─> dédoublonnage ─> événements ─> tri ─> evenements(a=...)
+Google, dernière heure    │
+flux officiels et médias  ├─> nettoyage ─> dédoublonnage ─> événements ─> affaires ─> evenements(a=...)
 nouvelles Yahoo           ┘                                                          │
 prix Yahoo ─> bougies terminées ─> contrôle de qualité (bloquant) ───────────────────┴─> TRAITEMENT
 ```
@@ -15,6 +16,7 @@ python -m labo.information.nouvelles passe                    # un passage sur t
 python -m labo.information.nouvelles veille                   # en continu, Ctrl+C pour arrêter
 python -m labo.information.nouvelles critiques --lieu Quebec  # lieux en anglais ; --categorie, --json
 python -m labo.information.nouvelles critiques --continent "Amérique du Sud"    # ou --mer "canal de Suez"
+python -m labo.information.nouvelles critiques --a-confirmer  # ajoute ce que moins de trois médias racontent
 python -m labo.information.nouvelles couverture               # volume par continent, pays sans nouvelles
 python -m labo.information.nouvelles sante                    # quelles sources répondent ?
 ```
@@ -26,11 +28,17 @@ Après un arrêt, elle rattrape jusqu'à 6 h de GDELT ; au-delà, le trou est no
 Malacca, mer de Chine, Baltique, Arctique...). Une mer compte pour tous les continents qui la bordent. `couverture`
 liste les pays de plus d'un million d'habitants dont rien n'est arrivé : c'est un trou à combler, pas du calme.
 
-## Tri et actifs
-`criticite.py` note chaque article selon son sujet, la présence d'un choc (explosion, arrêt, saisie...) et une matière
-négociable. 75 et plus : critique, à lire tout de suite. 60 à 74 : important, gardé. Un choc repris par 15 médias passe
-en critique même hors de tout sujet prévu. `actifs.json` relie l'événement à des actifs cotés à surveiller ; il ne donne
-ni sens ni signal.
+## Tri, affaires et actifs
+1. **Article** (`criticite.py`) : note selon le sujet, la présence d'un choc (explosion, arrêt, saisie...) et une matière
+   négociable. Un mot à double sens (« strikes a deal », « coup », « port ») ne vaut qu'un demi-signal ; un titre de
+   routine (cours du jour, conseils, annonce de vente) perd 25 points.
+2. **Affaire** (`affaires.py`) : les événements qui racontent le même fait sont réunis, même en langues différentes,
+   grâce aux noms propres que GDELT donne en anglais. Une dépêche recopiée par cent radios ne compte que pour une version.
+3. **Niveau** : 75 et plus, critique ; 60 à 74, important, gardé. Une affaire critique est *confirmée* si trois médias la
+   racontent avec des titres différents, ou si la source est officielle. Sinon elle est *à confirmer* : signalée à part,
+   jamais effacée, et annoncée de nouveau si elle se confirme.
+
+`actifs.json` relie l'affaire à des actifs cotés à surveiller ; il ne donne ni sens ni signal.
 
 ## Entraînement (`epreuve.py`, `epreuves.json`)
 De vrais événements passés sont rejoués avec les archives GDELT, à l'heure d'origine, dans le vrai code.
@@ -40,21 +48,29 @@ python -m labo.information.nouvelles.epreuve --groupe examen  --archives /tmp/gd
 ```
 On n'ajuste les règles que sur `reglage` ; `examen` dit si elles tiennent sur des événements jamais regardés.
 
-Résultats du 25 décembre 2026 (38 événements de 2023 à 2026, seuil 75) :
+Résultats du 25 décembre 2026 (53 événements de 2023 à 2026, seuil 75).
 
-| mesure | reconnus comme critiques |
+Anciennes règles, avant la réduction du bruit : 8 / 13 au départ, puis 38 / 38 après réglage et deux examens.
+
+Règles actuelles (affaires, mots à double sens, confirmation par trois médias) :
+
+| mesure | résultat |
 |---|---|
-| anciennes règles, 13 événements de réglage (seuil 60) | 8 / 13 |
-| premier examen, 15 événements jamais vus | 14 / 15 (Grasberg raté) |
-| deuxième examen, 10 autres événements jamais vus | 10 / 10 |
-| règles finales, les 38 | 38 / 38, bonne zone 31 / 33 |
+| 14 événements de réglage | 14 / 14 confirmés |
+| troisième examen, 15 événements jamais vus | 15 / 15 confirmés |
+| alertes critiques, journée du 9 décembre 2026 (a servi au réglage) | 1 208 avant, 248 après |
+| alertes critiques, journée du 17 novembre 2026 (jamais regardée avant la mesure) | 1 041 avant, 323 après |
 
-À lire avec prudence : ce sont de grands événements choisis par nous, donc plus faciles que la moyenne. Un événement peu
-repris peut mettre des heures à sortir (câbles de la mer Rouge : près de 14 h). Et le tri garde de 100 à 600 événements
-critiques par épreuve de 4 à 14 h : trop pour un humain, il faudra un second tri au traitement.
+L'épreuve de la mine Kloof avait d'abord échoué : l'heure de départ notée était fausse (la première dépêche date du
+23 mai 2025 à 8 h UTC, après la fin de l'épreuve). L'heure a été corrigée, sans toucher aux règles, et l'événement est passé.
+
+À lire avec prudence : ce sont de grands événements choisis par nous, donc plus faciles que la moyenne. Attendre trois
+médias coûte du temps : jusqu'à plusieurs heures pour un fait peu repris ; il apparaît d'abord dans « à confirmer ».
+Et 250 à 320 affaires par jour restent trop pour un humain : il faudra un second tri qui lit les titres.
+Les deux premiers examens (25 événements) n'ont pas été rejoués avec les règles actuelles.
 
 Quand un vrai événement est raté : l'ajouter à `reglage`, corriger, puis remesurer les deux groupes.
-Compter environ 10 minutes par groupe et 8 Go d'archives en tout. Les autres sources (RSS, Google, Yahoo) n'ont
+Compter environ 10 minutes par groupe et 14 Go d'archives en tout. Les autres sources (RSS, Google, Yahoo) n'ont
 pas d'archives : elles ne sont pas mesurées par les épreuves.
 
 ## Installer sur un serveur (Linux, toujours allumé)
@@ -73,6 +89,8 @@ Prévoir 2 Go de mémoire et 10 Go de disque. Un seul collecteur suffit : il lit
 |---|---|---|
 | `gdelt` | presse du monde entier, y compris locale, en anglais et traduite de 65 langues | nouveaux lots toutes les 15 min |
 | `rss` | banques centrales, SEC, suspensions Nasdaq, séismes, mines, transport maritime, défense, nucléaire, crypto, médias mondiaux, régionaux, canadiens et québécois | 5 à 15 min |
+| `chocs` | nouvelles de la dernière heure dans le monde entier, en 13 langues, par Google Actualités | chaque recherche toutes les 6 min environ |
+| `medias` | titres de CNBC, Reuters, Bloomberg, CoinDesk, FT, WSJ, MarketWatch et The Block, tels que Google Actualités les publie | chaque média toutes les 8 min environ |
 | `google` | une recherche par pays, dans une langue qu'on y parle (219 pays et territoires, `vocabulaire.json`) | chaque pays environ toutes les 2 h |
 | `yahoo` | nouvelles liées aux marchés | 10 min |
 
@@ -82,9 +100,9 @@ Ajouter une source RSS = ajouter une ligne (`nom`, `type`, `url`, `langue`, `pay
 `contact` (la source exige la variable d'environnement `INFO_CONTACT`), `silence_h` (heures sans nouveauté avant de signaler la source), `actif`.
 
 ## Contrat avec le traitement
-`Depot().evenements(heures, a, seuil, lieu, categorie)` rend les événements **connus à l'instant `a`** :
-`score, titre, url, categories, continents, mers, pays, lieux, matieres, actifs, medias, officiel, publie, connu_le,
-derniere_mention`.
+`Depot().evenements(heures, a, seuil, lieu, categorie)` rend les affaires **connues à l'instant `a`** :
+`score, titre, url, categories, continents, mers, pays, lieux, matieres, actifs, medias, versions, langues,
+confirme, officiel, publie, connu_le, derniere_mention, membres`. Par défaut, seules les affaires confirmées ; `a_confirmer=True` rend tout.
 `lieux` = lieux cités par l'article (GDELT) ou pays du média (RSS).
 
 - `connu_le` est l'heure où nous avons reçu la nouvelle. C'est la seule à utiliser dans un backtest.
@@ -98,10 +116,15 @@ cache après 12 h. `qualite.exiger()` bloque le backtest si les données sont in
 ## Limites connues
 - Le score (0 à 100) suit des règles écrites à la main dans `criticite.py`. Il n'a pas
   encore été comparé aux réactions de prix, et il laisse passer du bruit.
-- Le regroupement compare les mots des titres : un même événement en deux langues reste deux événements.
+- La réunion en affaires n'est pas parfaite : une grosse histoire garde plusieurs affaires, une par angle.
 - Plusieurs médias peuvent recopier la même dépêche : leur nombre mesure la diffusion, pas la véracité.
-- GDELT a de 15 à 30 min de retard environ. Pour réagir à la minute, il faudrait un fil payant.
-- Testé le 25 décembre 2026 : CNBC, CoinDesk et l'EIA refusent l'accès automatisé (retirés) ; la SEC attend `INFO_CONTACT`.
+- GDELT est lent : le 9 décembre 2026, un article sur deux y arrivait plus de 93 min après l'heure annoncée par le média
+  (162 084 articles datés ; heure parfois donnée sans bon fuseau). Le serveur n'y change rien. Les recherches `chocs`
+  rendent des articles publiés de 1 à 10 min plus tôt pour les plus récents, selon la langue (essai du 25 décembre 2026).
+- Les sites de CNBC et CoinDesk refusent l'accès automatisé : on lit leurs titres par Google Actualités, pas leurs
+  articles. L'EIA refuse aussi (retirée). La SEC attend `INFO_CONTACT`.
+- X : accès officiel payant, 0,005 $ US par message lu (vérifié le 25 décembre 2026), pas branché. Telegram : ses
+  conditions interdisent d'utiliser ses données avec une IA, donc exclu.
 - Les flux de Google Actualités sont offerts pour un usage personnel ; à revoir avant tout usage commercial.
-- On garde le titre, le lien et les métadonnées, pas le texte des articles. Ni X, ni Telegram, ni médias payants.
+- On garde le titre, le lien et les métadonnées, pas le texte des articles. Pas d'articles payants.
 - Les événements mineurs sont effacés après 14 jours ; ceux à 60 et plus sont conservés.

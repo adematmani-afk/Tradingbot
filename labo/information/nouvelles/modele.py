@@ -22,6 +22,7 @@ class Nouvelle:
     pays: list = field(default_factory=list)        # pays au centre de l'article (codes FIPS)
     mers: list = field(default_factory=list)        # zones maritimes citées
     matieres: list = field(default_factory=list)    # matières négociables citées
+    entites: list = field(default_factory=list)     # noms propres cités au début du texte, en minuscules
     rupture: int = 0                  # 0, 10 ou 15 : l'article décrit-il un choc ?
     ton: float | None = None          # ton du texte selon GDELT (négatif = sombre)
     officiel: bool = False            # publié par l'institution elle-même
