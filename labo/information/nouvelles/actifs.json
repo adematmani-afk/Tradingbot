@@ -1,0 +1,36 @@
+{
+ "note": "Actifs que l'on peut suivre en bourse et qui ont un lien direct avec le sujet. Ce n'est ni un signal ni un sens (hausse ou baisse). Symboles Yahoo.",
+ "matieres": {
+  "cuivre": {"categorie": "minerais", "mots": "copper|cuivre|cobre|kupfer|медь|меди|铜|銅", "themes": ["WB_2934_COPPER"], "actifs": ["HG=F", "COPX", "FCX"]},
+  "or": {"categorie": "minerais", "mots": "gold (?:price|mine|miner|reserve|bullion)\\w*|bullion|mine d['’]or|cours de l['’]or|mina de oro|precio del oro|goldpreis|金价|黄金", "themes": ["ECON_GOLDPRICE"], "actifs": ["GC=F", "GLD", "GDX"]},
+  "argent (métal)": {"categorie": "minerais", "mots": "silver (?:price|mine|miner)\\w*|mina de plata|silberpreis", "themes": [], "actifs": ["SI=F", "SLV"]},
+  "fer et acier": {"categorie": "minerais", "mots": "iron ore|steel(?:makers?)?|minerai de fer|sid[ée]rurgie|acier|acero|mineral de hierro|min[ée]rio de ferro|stahl|铁矿|钢铁", "themes": [], "actifs": ["SLX", "VALE", "BHP", "RIO"]},
+  "aluminium": {"categorie": "minerais", "mots": "alumini?um|bauxite|alumina|aluminio", "themes": [], "actifs": ["ALI=F", "AA"]},
+  "lithium": {"categorie": "minerais", "mots": "lithium|litio|l[íi]tio|锂", "themes": [], "actifs": ["LIT", "ALB", "SQM"]},
+  "nickel et cobalt": {"categorie": "minerais", "mots": "nickel|n[íi]quel|cobalto?|coltan|tantal\\w*|镍|钴", "themes": [], "actifs": ["VALE", "BATT", "PICK"]},
+  "terres rares et métaux critiques": {"categorie": "minerais", "mots": "rare[- ]earths?|terres rares|tierras raras|terras raras|seltene erden|critical minerals?|min[ée]raux critiques|gallium|germanium|antimony|antimoine|tungsten|tungst[èe]ne|graphite|稀土|镓|锗|锑", "themes": [], "actifs": ["REMX", "MP"]},
+  "uranium et nucléaire": {"categorie": "energie", "mots": "uranium|uranio|nuclear (?:plant|reactor|power)|centrale nucl[ée]aire", "themes": ["WB_509_NUCLEAR_ENERGY"], "actifs": ["URA", "CCJ"]},
+  "platine et palladium": {"categorie": "minerais", "mots": "platinum|palladium|platine|platino", "themes": [], "actifs": ["PL=F", "PA=F"]},
+  "pétrole": {"categorie": "energie", "mots": "oil|crude|opec\\+?|opep\\+?|p[ée]trole|petr[óo]leo|erd[öo]l|brent|refiner(?:y|ies)|raffinerie|tankers?|p[ée]troliers?|нефт\\w*|石油|原油", "themes": ["ECON_OILPRICE"], "actifs": ["CL=F", "BZ=F", "XLE"]},
+  "gaz naturel": {"categorie": "energie", "mots": "natural gas|lng|gas (?:supply|pipeline|price)s?|gazoduc|gaz naturel|gnl|gas natural|erdgas|天然气", "themes": ["ECON_NATGASPRICE"], "actifs": ["NG=F", "LNG"]},
+  "blé et maïs": {"categorie": "agriculture", "mots": "wheat|corn (?:crop|price|export)s?|grain (?:export|deal|ship)\\w*|bl[ée] (?:tendre|dur)|c[ée]r[ée]ales|trigo|ma[ií]z|weizen|小麦", "themes": [], "actifs": ["ZW=F", "ZC=F", "WEAT"]},
+  "soja et riz": {"categorie": "agriculture", "mots": "soybeans?|soja|rice (?:export|price)s?", "themes": [], "actifs": ["ZS=F", "ZR=F"]},
+  "cacao, café, sucre": {"categorie": "agriculture", "mots": "cocoa|cacao|coffee (?:price|crop|export)s?|cours du caf[ée]|sugar (?:price|export)s?", "themes": [], "actifs": ["CC=F", "KC=F", "SB=F"]},
+  "bitcoin et cryptomonnaies": {"categorie": "crypto", "mots": "bitcoin|btc|ethereum|ether|solana|crypto\\w*|stablecoins?|binance|coinbase|tether|биткоин\\w*|криптовалют\\w*|比特币|加密货币|ビットコイン|비트코인", "themes": ["ECON_BITCOIN"], "actifs": ["BTC-USD", "ETH-USD", "COIN", "MSTR", "BTCC-B.TO"]},
+  "puces électroniques": {"categorie": "industrie", "mots": "semiconductors?|chip ?makers?|chips? (?:export|stock|curb|sale|industry|giant|ban|war|firm)\\w*|ai chips?|puces? (?:[ée]lectronique|informatique)s?|semi-?conducteurs?|semiconductores|halbleiter|nvidia|tsmc|asml|芯片|半导体|半導体", "themes": [], "actifs": ["SOXX", "NVDA", "TSM"]}
+ },
+ "categories": {
+  "crise_financiere": ["SPY", "XLF", "^VIX"], "politique_monetaire": ["TLT", "SPY", "GC=F"], "macro": ["SPY", "TLT"],
+  "marches": ["SPY", "QQQ"], "devises": ["UUP", "GC=F"], "guerre": ["ITA", "GC=F", "CL=F"], "militaire": ["ITA"],
+  "commerce_sanctions": ["SPY", "FXI"], "energie": ["CL=F", "NG=F"], "maritime": ["BDRY", "CL=F"], "transport": ["IYT", "JETS"],
+  "numerique": ["CIBR", "QQQ"], "agriculture": ["DBA"], "minerais": ["PICK", "XME"], "sante": ["XBI"], "industrie": ["XLI"],
+  "crypto": ["BTC-USD", "ETH-USD"]
+ },
+ "pays": {
+  "US": ["SPY"], "CA": ["EWC", "XIU.TO"], "MX": ["EWW"], "BR": ["EWZ"], "CI": ["ECH"], "PE": ["EPU"], "AR": ["ARGT"],
+  "UK": ["EWU"], "FR": ["EWQ"], "GM": ["EWG"], "IT": ["EWI"], "SP": ["EWP"], "SZ": ["EWL"], "SW": ["EWD"], "PL": ["EPOL"],
+  "GR": ["GREK"], "NO": ["NORW"], "TU": ["TUR"], "IS": ["EIS"], "SA": ["KSA"], "AE": ["UAE"], "QA": ["QAT"], "CH": ["FXI"],
+  "HK": ["EWH"], "TW": ["EWT"], "JA": ["EWJ"], "KS": ["EWY"], "IN": ["INDA"], "ID": ["EIDO"], "TH": ["THD"], "MY": ["EWM"],
+  "SN": ["EWS"], "VM": ["VNM"], "RP": ["EPHE"], "AS": ["EWA"], "NZ": ["ENZL"], "SF": ["EZA"]
+ }
+}

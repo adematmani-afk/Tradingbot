@@ -33,6 +33,26 @@ def verifier(df, saut_max_pct=20.0):
     return pb
 
 
+# Ces problèmes faussent le calcul lui-même ; les autres (grands sauts, volume nul) peuvent être réels.
+BLOQUANTS = ("aucune donnée", "index non trié", "horodatages en double", "prix manquants",
+             "prix nuls ou négatifs", "haut/bas incohérents")
+TOLERANCE = 0.001   # part des bougies : Yahoo laisse parfois un haut/bas décalé d'un arrondi
+
+
+class DonneesRefusees(Exception):
+    pass
+
+
+def exiger(df):
+    """Porte de sortie du département : refuse les données inutilisables, retourne les avertissements."""
+    pb = verifier(df)
+    graves = {k: n for k, n in pb.items() if k in BLOQUANTS
+              and not (k == "haut/bas incohérents" and n <= TOLERANCE * len(df))}
+    if graves:
+        raise DonneesRefusees(", ".join(f"{k} ({n})" for k, n in graves.items()))
+    return pb
+
+
 def resume(df):
     return {"bougies": len(df), "debut": str(df.index[0]) if len(df) else None,
             "fin": str(df.index[-1]) if len(df) else None, "problemes": verifier(df)}

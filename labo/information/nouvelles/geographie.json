@@ -1,0 +1,3837 @@
+{
+"source": "GeoNames (CC BY 4.0) et ISO 3166 (pycountry). Clés : codes FIPS, ceux de GDELT.",
+"pays": {
+"AN": {
+"nom": "Andorra",
+"iso": "AD",
+"continent": "Europe",
+"population": 77006,
+"noms": [
+"andorra",
+"andorre"
+],
+"recherche": [
+"en",
+"Andorra"
+]
+},
+"AE": {
+"nom": "United Arab Emirates",
+"iso": "AE",
+"continent": "Asie",
+"population": 9630959,
+"noms": [
+"emirados árabes unidos",
+"emirati arabi uniti",
+"emiratos árabes unidos",
+"united arab emirates",
+"vereinigte arabische emirate",
+"émirats arabes unis"
+],
+"recherche": [
+"ar",
+"الإمارات"
+]
+},
+"AF": {
+"nom": "Afghanistan",
+"iso": "AF",
+"continent": "Asie",
+"population": 37172386,
+"noms": [
+"afeganistão",
+"afganistán",
+"afghanistan"
+],
+"recherche": [
+"en",
+"Afghanistan"
+]
+},
+"AC": {
+"nom": "Antigua and Barbuda",
+"iso": "AG",
+"continent": "Amérique du Nord",
+"population": 96286,
+"noms": [
+"antigua and barbuda",
+"antigua e barbuda",
+"antigua und barbuda",
+"antigua y barbuda",
+"antigua-et-barbuda",
+"antígua e barbuda"
+],
+"recherche": [
+"en",
+"Antigua and Barbuda"
+]
+},
+"AV": {
+"nom": "Anguilla",
+"iso": "AI",
+"continent": "Amérique du Nord",
+"population": 13254,
+"noms": [
+"anguila",
+"anguilla"
+]
+},
+"AL": {
+"nom": "Albania",
+"iso": "AL",
+"continent": "Europe",
+"population": 2866376,
+"noms": [
+"albania",
+"albanie",
+"albanien",
+"albânia"
+],
+"recherche": [
+"en",
+"Albania"
+]
+},
+"AM": {
+"nom": "Armenia",
+"iso": "AM",
+"continent": "Asie",
+"population": 3090500,
+"noms": [
+"armenia",
+"armenien",
+"arménia",
+"arménie"
+],
+"recherche": [
+"en",
+"Armenia"
+]
+},
+"AO": {
+"nom": "Angola",
+"iso": "AO",
+"continent": "Afrique",
+"population": 30809762,
+"noms": [
+"angola"
+],
+"recherche": [
+"pt",
+"Angola"
+]
+},
+"AY": {
+"nom": "Antarctica",
+"iso": "AQ",
+"continent": "Antarctique",
+"population": 0,
+"noms": [
+"antarctica",
+"antarctique",
+"antarktis",
+"antartide",
+"antártida"
+],
+"recherche": [
+"en",
+"Antarctica"
+]
+},
+"AR": {
+"nom": "Argentina",
+"iso": "AR",
+"continent": "Amérique du Sud",
+"population": 44494502,
+"noms": [
+"argentina",
+"argentine",
+"argentinien"
+],
+"recherche": [
+"es",
+"Argentina"
+]
+},
+"AQ": {
+"nom": "American Samoa",
+"iso": "AS",
+"continent": "Océanie",
+"population": 55465,
+"noms": [
+"american samoa",
+"amerikanisch-samoa",
+"samoa americana",
+"samoa americane",
+"samoa américaines",
+"samoa estadounidense"
+],
+"recherche": [
+"en",
+"American Samoa"
+]
+},
+"AU": {
+"nom": "Austria",
+"iso": "AT",
+"continent": "Europe",
+"population": 8847037,
+"noms": [
+"austria",
+"autriche",
+"áustria",
+"österreich"
+],
+"recherche": [
+"de",
+"Österreich"
+]
+},
+"AS": {
+"nom": "Australia",
+"iso": "AU",
+"continent": "Océanie",
+"population": 24992369,
+"noms": [
+"australia",
+"australie",
+"australien",
+"austrália"
+],
+"recherche": [
+"en",
+"Australia"
+]
+},
+"AA": {
+"nom": "Aruba",
+"iso": "AW",
+"continent": "Amérique du Nord",
+"population": 105845,
+"noms": [
+"aruba"
+],
+"recherche": [
+"en",
+"Aruba"
+]
+},
+"AJ": {
+"nom": "Azerbaijan",
+"iso": "AZ",
+"continent": "Asie",
+"population": 10224900,
+"noms": [
+"aserbaidschan",
+"azerbaigian",
+"azerbaijan",
+"azerbaijão",
+"azerbaiyán",
+"azerbaïdjan"
+],
+"recherche": [
+"en",
+"Azerbaijan"
+]
+},
+"BK": {
+"nom": "Bosnia and Herzegovina",
+"iso": "BA",
+"continent": "Europe",
+"population": 3323929,
+"noms": [
+"bosnia and herzegovina",
+"bosnia y herzegovina",
+"bosnia-erzegovina",
+"bosnie-herzégovine",
+"bosnien und herzegowina",
+"bósnia e herzegovina"
+],
+"recherche": [
+"en",
+"Bosnia and Herzegovina"
+]
+},
+"BB": {
+"nom": "Barbados",
+"iso": "BB",
+"continent": "Amérique du Nord",
+"population": 286641,
+"noms": [
+"barbade",
+"barbados"
+],
+"recherche": [
+"en",
+"Barbados"
+]
+},
+"BG": {
+"nom": "Bangladesh",
+"iso": "BD",
+"continent": "Asie",
+"population": 161356039,
+"noms": [
+"bangladeche",
+"bangladesch",
+"bangladesh",
+"bangladés"
+],
+"recherche": [
+"en",
+"Bangladesh"
+]
+},
+"BE": {
+"nom": "Belgium",
+"iso": "BE",
+"continent": "Europe",
+"population": 11422068,
+"noms": [
+"belgien",
+"belgio",
+"belgique",
+"belgium",
+"bélgica"
+],
+"recherche": [
+"fr",
+"Belgique"
+]
+},
+"UV": {
+"nom": "Burkina Faso",
+"iso": "BF",
+"continent": "Afrique",
+"population": 19751535,
+"noms": [
+"burkina faso",
+"burquina faso"
+],
+"recherche": [
+"fr",
+"Burkina Faso"
+]
+},
+"BU": {
+"nom": "Bulgaria",
+"iso": "BG",
+"continent": "Europe",
+"population": 7000039,
+"noms": [
+"bulgaria",
+"bulgarie",
+"bulgarien",
+"bulgária"
+],
+"recherche": [
+"en",
+"Bulgaria"
+]
+},
+"BA": {
+"nom": "Bahrain",
+"iso": "BH",
+"continent": "Asie",
+"population": 1569439,
+"noms": [
+"bahrain",
+"bahrein",
+"bahreïn",
+"baréin",
+"barém"
+],
+"recherche": [
+"ar",
+"البحرين"
+]
+},
+"BY": {
+"nom": "Burundi",
+"iso": "BI",
+"continent": "Afrique",
+"population": 11175378,
+"noms": [
+"burundi"
+],
+"recherche": [
+"fr",
+"Burundi"
+]
+},
+"BN": {
+"nom": "Benin",
+"iso": "BJ",
+"continent": "Afrique",
+"population": 11485048,
+"noms": [
+"benim",
+"benin",
+"benín",
+"bénin"
+],
+"recherche": [
+"fr",
+"Bénin"
+]
+},
+"TB": {
+"nom": "Saint Barthelemy",
+"iso": "BL",
+"continent": "Amérique du Nord",
+"population": 8450,
+"noms": [
+"saint barthelemy",
+"saint barthélemy",
+"saint-barthélemy",
+"san bartolomé"
+]
+},
+"BD": {
+"nom": "Bermuda",
+"iso": "BM",
+"continent": "Amérique du Nord",
+"population": 63968,
+"noms": [
+"bermuda",
+"bermudas",
+"bermudes",
+"islas bermudas"
+],
+"recherche": [
+"en",
+"Bermuda"
+]
+},
+"BX": {
+"nom": "Brunei",
+"iso": "BN",
+"continent": "Asie",
+"population": 428962,
+"noms": [
+"brunei",
+"brunei darussalam",
+"brunéi darussalam"
+],
+"recherche": [
+"en",
+"Brunei"
+]
+},
+"BL": {
+"nom": "Bolivia",
+"iso": "BO",
+"continent": "Amérique du Sud",
+"population": 11353142,
+"noms": [
+"bolivia",
+"bolivie",
+"bolivien",
+"bolívia"
+],
+"recherche": [
+"es",
+"Bolivia"
+]
+},
+"BR": {
+"nom": "Brazil",
+"iso": "BR",
+"continent": "Amérique du Sud",
+"population": 209469333,
+"noms": [
+"brasil",
+"brasile",
+"brasilien",
+"brazil",
+"brésil"
+],
+"recherche": [
+"pt",
+"Brasil"
+]
+},
+"BF": {
+"nom": "Bahamas",
+"iso": "BS",
+"continent": "Amérique du Nord",
+"population": 385640,
+"noms": [
+"bahamas"
+],
+"recherche": [
+"en",
+"Bahamas"
+]
+},
+"BT": {
+"nom": "Bhutan",
+"iso": "BT",
+"continent": "Asie",
+"population": 754394,
+"noms": [
+"bhoutan",
+"bhutan",
+"bután",
+"butão"
+],
+"recherche": [
+"en",
+"Bhutan"
+]
+},
+"BV": {
+"nom": "Bouvet Island",
+"iso": "BV",
+"continent": "Antarctique",
+"population": 0,
+"noms": [
+"bouvet island",
+"bouvet-insel",
+"ilha bouvet",
+"isla bouvet",
+"isola bouvet",
+"île bouvet"
+]
+},
+"BC": {
+"nom": "Botswana",
+"iso": "BW",
+"continent": "Afrique",
+"population": 2254126,
+"noms": [
+"botsuana",
+"botswana"
+],
+"recherche": [
+"en",
+"Botswana"
+]
+},
+"BO": {
+"nom": "Belarus",
+"iso": "BY",
+"continent": "Europe",
+"population": 9485386,
+"noms": [
+"belarus",
+"bielorrusia",
+"bielorussia",
+"bielorússia",
+"bélarus"
+],
+"recherche": [
+"ru",
+"Беларусь"
+]
+},
+"BH": {
+"nom": "Belize",
+"iso": "BZ",
+"continent": "Amérique du Nord",
+"population": 383071,
+"noms": [
+"belice",
+"belize"
+],
+"recherche": [
+"en",
+"Belize"
+]
+},
+"CA": {
+"nom": "Canada",
+"iso": "CA",
+"continent": "Amérique du Nord",
+"population": 37058856,
+"noms": [
+"canada",
+"canadá",
+"kanada"
+],
+"recherche": [
+"en",
+"Canada"
+]
+},
+"CK": {
+"nom": "Cocos Islands",
+"iso": "CC",
+"continent": "Asie",
+"population": 628,
+"noms": [
+"cocos islands",
+"ilhas cocos"
+]
+},
+"CG": {
+"nom": "Democratic Republic of the Congo",
+"iso": "CD",
+"continent": "Afrique",
+"population": 84068091,
+"noms": [
+"democratic republic of the congo",
+"demokratische republik kongo",
+"dr congo",
+"drc",
+"rd congo",
+"rdc",
+"repubblica democratica del congo",
+"république démocratique du congo"
+],
+"recherche": [
+"fr",
+"RDC"
+]
+},
+"CT": {
+"nom": "Central African Republic",
+"iso": "CF",
+"continent": "Afrique",
+"population": 4666377,
+"noms": [
+"central african republic",
+"repubblica centrafricana",
+"república centro-africana",
+"república centroafricana",
+"république centrafricaine",
+"zentralafrikanische republik"
+],
+"recherche": [
+"fr",
+"Centrafrique"
+]
+},
+"CF": {
+"nom": "Republic of the Congo",
+"iso": "CG",
+"continent": "Afrique",
+"population": 5244363,
+"noms": [
+"congo",
+"kongo",
+"republic of the congo",
+"république du congo"
+],
+"recherche": [
+"fr",
+"Congo-Brazzaville"
+]
+},
+"SZ": {
+"nom": "Switzerland",
+"iso": "CH",
+"continent": "Europe",
+"population": 8516543,
+"noms": [
+"schweiz",
+"suisse",
+"suiza",
+"suíça",
+"svizzera",
+"switzerland"
+],
+"recherche": [
+"de",
+"Schweiz"
+]
+},
+"IV": {
+"nom": "Ivory Coast",
+"iso": "CI",
+"continent": "Afrique",
+"population": 25069229,
+"noms": [
+"costa d'avorio",
+"costa de marfíl",
+"costa do marfim",
+"côte d'ivoire",
+"ivory coast"
+],
+"recherche": [
+"fr",
+"Côte d'Ivoire"
+]
+},
+"CW": {
+"nom": "Cook Islands",
+"iso": "CK",
+"continent": "Océanie",
+"population": 21388,
+"noms": [
+"cook islands",
+"cookinseln",
+"ilhas cook",
+"islas cook",
+"isole cook",
+"îles cook"
+]
+},
+"CI": {
+"nom": "Chile",
+"iso": "CL",
+"continent": "Amérique du Sud",
+"population": 18729160,
+"noms": [
+"chile",
+"chili",
+"cile"
+],
+"recherche": [
+"es",
+"Chile"
+]
+},
+"CM": {
+"nom": "Cameroon",
+"iso": "CM",
+"continent": "Afrique",
+"population": 25216237,
+"noms": [
+"camarões",
+"cameroon",
+"cameroun",
+"camerun",
+"camerún",
+"kamerun"
+],
+"recherche": [
+"fr",
+"Cameroun"
+]
+},
+"CH": {
+"nom": "China",
+"iso": "CN",
+"continent": "Asie",
+"population": 1411778724,
+"noms": [
+"china",
+"chine",
+"cina"
+],
+"recherche": [
+"zh",
+"中國"
+]
+},
+"CO": {
+"nom": "Colombia",
+"iso": "CO",
+"continent": "Amérique du Sud",
+"population": 49648685,
+"noms": [
+"colombia",
+"colombie",
+"colômbia",
+"kolumbien"
+],
+"recherche": [
+"es",
+"Colombia"
+]
+},
+"CS": {
+"nom": "Costa Rica",
+"iso": "CR",
+"continent": "Amérique du Nord",
+"population": 4999441,
+"noms": [
+"costa rica"
+],
+"recherche": [
+"es",
+"Costa Rica"
+]
+},
+"CU": {
+"nom": "Cuba",
+"iso": "CU",
+"continent": "Amérique du Nord",
+"population": 11338138,
+"noms": [
+"cuba",
+"kuba"
+],
+"recherche": [
+"es",
+"Cuba"
+]
+},
+"CV": {
+"nom": "Cabo Verde",
+"iso": "CV",
+"continent": "Afrique",
+"population": 543767,
+"noms": [
+"cabo verde",
+"cap-vert",
+"capo verde",
+"kap verde"
+],
+"recherche": [
+"pt",
+"Cabo Verde"
+]
+},
+"UC": {
+"nom": "Curacao",
+"iso": "CW",
+"continent": "Amérique du Nord",
+"population": 159849,
+"noms": [
+"curacao",
+"curazao",
+"curaçao",
+"curação"
+],
+"recherche": [
+"en",
+"Curacao"
+]
+},
+"KT": {
+"nom": "Christmas Island",
+"iso": "CX",
+"continent": "Océanie",
+"population": 1500,
+"noms": [
+"christmas island",
+"ilha natal",
+"isla de navidad",
+"isola di natale",
+"weihnachtsinseln"
+]
+},
+"CY": {
+"nom": "Cyprus",
+"iso": "CY",
+"continent": "Europe",
+"population": 1189265,
+"noms": [
+"chipre",
+"chypre",
+"cipro",
+"cyprus",
+"zypern"
+],
+"recherche": [
+"en",
+"Cyprus"
+]
+},
+"EZ": {
+"nom": "Czechia",
+"iso": "CZ",
+"continent": "Europe",
+"population": 10625695,
+"noms": [
+"cechia",
+"chequia",
+"chéquia",
+"czechia",
+"tchéquie",
+"tschechien"
+],
+"recherche": [
+"en",
+"Czechia"
+]
+},
+"GM": {
+"nom": "Germany",
+"iso": "DE",
+"continent": "Europe",
+"population": 82927922,
+"noms": [
+"alemanha",
+"alemania",
+"allemagne",
+"deutschland",
+"germania",
+"germany"
+],
+"recherche": [
+"de",
+"Deutschland"
+]
+},
+"DJ": {
+"nom": "Djibouti",
+"iso": "DJ",
+"continent": "Afrique",
+"population": 958920,
+"noms": [
+"djibouti",
+"dschibuti",
+"gibuti",
+"yibuti"
+],
+"recherche": [
+"fr",
+"Djibouti"
+]
+},
+"DA": {
+"nom": "Denmark",
+"iso": "DK",
+"continent": "Europe",
+"population": 5797446,
+"noms": [
+"danemark",
+"danimarca",
+"denmark",
+"dinamarca",
+"dänemark"
+],
+"recherche": [
+"en",
+"Denmark"
+]
+},
+"DO": {
+"nom": "Dominica",
+"iso": "DM",
+"continent": "Amérique du Nord",
+"population": 71625,
+"noms": [
+"dominica",
+"dominique"
+],
+"recherche": [
+"en",
+"Dominica"
+]
+},
+"DR": {
+"nom": "Dominican Republic",
+"iso": "DO",
+"continent": "Amérique du Nord",
+"population": 10627165,
+"noms": [
+"dominican republic",
+"dominikanische republik",
+"repubblica dominicana",
+"república dominicana",
+"république dominicaine"
+],
+"recherche": [
+"es",
+"República Dominicana"
+]
+},
+"AG": {
+"nom": "Algeria",
+"iso": "DZ",
+"continent": "Afrique",
+"population": 42228429,
+"noms": [
+"algeria",
+"algerien",
+"algérie",
+"argélia"
+],
+"recherche": [
+"fr",
+"Algérie"
+]
+},
+"EC": {
+"nom": "Ecuador",
+"iso": "EC",
+"continent": "Amérique du Sud",
+"population": 17084357,
+"noms": [
+"ecuador",
+"equador",
+"équateur"
+],
+"recherche": [
+"es",
+"Ecuador"
+]
+},
+"EN": {
+"nom": "Estonia",
+"iso": "EE",
+"continent": "Europe",
+"population": 1320884,
+"noms": [
+"estland",
+"estonia",
+"estonie",
+"estónia"
+],
+"recherche": [
+"en",
+"Estonia"
+]
+},
+"EG": {
+"nom": "Egypt",
+"iso": "EG",
+"continent": "Afrique",
+"population": 98423595,
+"noms": [
+"egipto",
+"egito",
+"egitto",
+"egypt",
+"ägypten",
+"égypte"
+],
+"recherche": [
+"ar",
+"مصر"
+]
+},
+"WI": {
+"nom": "Western Sahara",
+"iso": "EH",
+"continent": "Afrique",
+"population": 273008,
+"noms": [
+"saara ocidental",
+"sahara occidental",
+"sahara occidentale",
+"western sahara",
+"westsahara"
+],
+"recherche": [
+"ar",
+"الصّحراء الغربيّة"
+]
+},
+"ER": {
+"nom": "Eritrea",
+"iso": "ER",
+"continent": "Afrique",
+"population": 6209262,
+"noms": [
+"eritrea",
+"eritreia",
+"érythrée"
+],
+"recherche": [
+"en",
+"Eritrea"
+]
+},
+"SP": {
+"nom": "Spain",
+"iso": "ES",
+"continent": "Europe",
+"population": 46723749,
+"noms": [
+"espagne",
+"espanha",
+"españa",
+"spagna",
+"spain",
+"spanien"
+],
+"recherche": [
+"es",
+"España"
+]
+},
+"ET": {
+"nom": "Ethiopia",
+"iso": "ET",
+"continent": "Afrique",
+"population": 109224559,
+"noms": [
+"ethiopia",
+"etiopia",
+"etiopía",
+"etiópia",
+"äthiopien",
+"éthiopie"
+],
+"recherche": [
+"en",
+"Ethiopia"
+]
+},
+"FI": {
+"nom": "Finland",
+"iso": "FI",
+"continent": "Europe",
+"population": 5518050,
+"noms": [
+"finland",
+"finlande",
+"finlandia",
+"finlândia",
+"finnland"
+],
+"recherche": [
+"en",
+"Finland"
+]
+},
+"FJ": {
+"nom": "Fiji",
+"iso": "FJ",
+"continent": "Océanie",
+"population": 883483,
+"noms": [
+"fidji",
+"fidschi",
+"figi",
+"fiji",
+"fiyi"
+],
+"recherche": [
+"en",
+"Fiji"
+]
+},
+"FK": {
+"nom": "Falkland Islands",
+"iso": "FK",
+"continent": "Amérique du Sud",
+"population": 2638,
+"noms": [
+"falkland islands"
+],
+"recherche": [
+"en",
+"Falkland Islands"
+]
+},
+"FM": {
+"nom": "Micronesia",
+"iso": "FM",
+"continent": "Océanie",
+"population": 112640,
+"noms": [
+"micronesia"
+],
+"recherche": [
+"en",
+"Micronesia"
+]
+},
+"FO": {
+"nom": "Faroe Islands",
+"iso": "FO",
+"continent": "Europe",
+"population": 48497,
+"noms": [
+"faroe islands",
+"färöer-inseln",
+"ilhas faroé",
+"islas feroe",
+"isole fær øer",
+"îles féroé"
+]
+},
+"FR": {
+"nom": "France",
+"iso": "FR",
+"continent": "Europe",
+"population": 66987244,
+"noms": [
+"france",
+"francia",
+"frankreich",
+"frança"
+],
+"recherche": [
+"fr",
+"France"
+]
+},
+"GB": {
+"nom": "Gabon",
+"iso": "GA",
+"continent": "Afrique",
+"population": 2119275,
+"noms": [
+"gabon",
+"gabun",
+"gabão",
+"gabón"
+],
+"recherche": [
+"fr",
+"Gabon"
+]
+},
+"UK": {
+"nom": "United Kingdom",
+"iso": "GB",
+"continent": "Europe",
+"population": 66488991,
+"noms": [
+"britain",
+"regno unito",
+"reino unido",
+"royaume-uni",
+"uk",
+"united kingdom",
+"vereinigtes königreich"
+],
+"recherche": [
+"en",
+"UK"
+]
+},
+"GJ": {
+"nom": "Grenada",
+"iso": "GD",
+"continent": "Amérique du Nord",
+"population": 111454,
+"noms": [
+"granada",
+"grenada",
+"grenade"
+],
+"recherche": [
+"en",
+"Grenada"
+]
+},
+"GG": {
+"nom": "Georgia",
+"iso": "GE",
+"continent": "Asie",
+"population": 3704500,
+"noms": [
+"georgien",
+"geórgia",
+"géorgie"
+],
+"recherche": [
+"en",
+"Georgia Tbilisi"
+]
+},
+"FG": {
+"nom": "French Guiana",
+"iso": "GF",
+"continent": "Amérique du Sud",
+"population": 195506,
+"noms": [
+"französisch-guyana",
+"french guiana",
+"guayana francesa",
+"guiana francesa",
+"guyana francese",
+"guyane française"
+],
+"recherche": [
+"fr",
+"Guyane française"
+]
+},
+"GK": {
+"nom": "Guernsey",
+"iso": "GG",
+"continent": "Europe",
+"population": 65228,
+"noms": [
+"guernesey"
+],
+"recherche": [
+"en",
+"Guernsey"
+]
+},
+"GH": {
+"nom": "Ghana",
+"iso": "GH",
+"continent": "Afrique",
+"population": 29767108,
+"noms": [
+"gana",
+"ghana"
+],
+"recherche": [
+"en",
+"Ghana"
+]
+},
+"GI": {
+"nom": "Gibraltar",
+"iso": "GI",
+"continent": "Europe",
+"population": 33718,
+"noms": [
+"gibilterra",
+"gibraltar"
+]
+},
+"GL": {
+"nom": "Greenland",
+"iso": "GL",
+"continent": "Amérique du Nord",
+"population": 56025,
+"noms": [
+"greenland",
+"groenlandia",
+"gronelândia",
+"groënland",
+"grönland"
+],
+"recherche": [
+"en",
+"Greenland"
+]
+},
+"GA": {
+"nom": "Gambia",
+"iso": "GM",
+"continent": "Afrique",
+"population": 2280102,
+"noms": [
+"gambia",
+"gambie",
+"gâmbia"
+],
+"recherche": [
+"en",
+"Gambia"
+]
+},
+"GV": {
+"nom": "Guinea",
+"iso": "GN",
+"continent": "Afrique",
+"population": 12414318,
+"noms": [
+"conakry",
+"guiné",
+"guinée"
+],
+"recherche": [
+"fr",
+"Guinée"
+]
+},
+"GP": {
+"nom": "Guadeloupe",
+"iso": "GP",
+"continent": "Amérique du Nord",
+"population": 443000,
+"noms": [
+"guadalupa",
+"guadalupe",
+"guadeloupe"
+],
+"recherche": [
+"fr",
+"Guadeloupe"
+]
+},
+"EK": {
+"nom": "Equatorial Guinea",
+"iso": "GQ",
+"continent": "Afrique",
+"population": 1308974,
+"noms": [
+"equatorial guinea",
+"guinea ecuatorial",
+"guinea equatoriale",
+"guiné equatorial",
+"guinée équatoriale",
+"äquatorialguinea"
+],
+"recherche": [
+"es",
+"Guinea Ecuatorial"
+]
+},
+"GR": {
+"nom": "Greece",
+"iso": "GR",
+"continent": "Europe",
+"population": 10727668,
+"noms": [
+"grecia",
+"greece",
+"griechenland",
+"grèce",
+"grécia"
+],
+"recherche": [
+"en",
+"Greece"
+]
+},
+"SX": {
+"nom": "South Georgia and the South Sandwich Islands",
+"iso": "GS",
+"continent": "Antarctique",
+"population": 30,
+"noms": [
+"georgia del sud e isole sandwich australi",
+"géorgie du sud et les îles sandwich du sud",
+"ilhas geórgia do sul e sandwich do sul",
+"islas georgias del sur y sándwich del sur",
+"south georgia and the south sandwich islands",
+"south georgia und die südlichen sandwichinseln"
+]
+},
+"GT": {
+"nom": "Guatemala",
+"iso": "GT",
+"continent": "Amérique du Nord",
+"population": 17247807,
+"noms": [
+"guatemala"
+],
+"recherche": [
+"es",
+"Guatemala"
+]
+},
+"GQ": {
+"nom": "Guam",
+"iso": "GU",
+"continent": "Océanie",
+"population": 165768,
+"noms": [
+"guam"
+],
+"recherche": [
+"en",
+"Guam"
+]
+},
+"PU": {
+"nom": "Guinea-Bissau",
+"iso": "GW",
+"continent": "Afrique",
+"population": 1874309,
+"noms": [
+"guinea-bissau",
+"guinea-bisáu",
+"guiné-bissáu",
+"guinée-bissau"
+],
+"recherche": [
+"pt",
+"Guiné-Bissáu"
+]
+},
+"GY": {
+"nom": "Guyana",
+"iso": "GY",
+"continent": "Amérique du Sud",
+"population": 779004,
+"noms": [
+"guiana",
+"guyana"
+],
+"recherche": [
+"en",
+"Guyana"
+]
+},
+"HK": {
+"nom": "Hong Kong",
+"iso": "HK",
+"continent": "Asie",
+"population": 7396076,
+"noms": [
+"hong kong",
+"hongkong"
+],
+"recherche": [
+"zh",
+"香港"
+]
+},
+"HM": {
+"nom": "Heard Island and McDonald Islands",
+"iso": "HM",
+"continent": "Antarctique",
+"population": 0,
+"noms": [
+"heard island and mcdonald islands",
+"heard und mcdonaldinseln",
+"ilha heard e ilhas mcdonald",
+"isla heard e islas mcdonald",
+"isole heard e mcdonald",
+"îles heard-et-macdonald"
+]
+},
+"HO": {
+"nom": "Honduras",
+"iso": "HN",
+"continent": "Amérique du Nord",
+"population": 9587522,
+"noms": [
+"honduras"
+],
+"recherche": [
+"es",
+"Honduras"
+]
+},
+"HR": {
+"nom": "Croatia",
+"iso": "HR",
+"continent": "Europe",
+"population": 3871833,
+"noms": [
+"croacia",
+"croatia",
+"croatie",
+"croazia",
+"croácia",
+"kroatien"
+],
+"recherche": [
+"en",
+"Croatia"
+]
+},
+"HA": {
+"nom": "Haiti",
+"iso": "HT",
+"continent": "Amérique du Nord",
+"population": 11123176,
+"noms": [
+"haiti",
+"haití",
+"haïti"
+],
+"recherche": [
+"fr",
+"Haïti"
+]
+},
+"HU": {
+"nom": "Hungary",
+"iso": "HU",
+"continent": "Europe",
+"population": 9768785,
+"noms": [
+"hongrie",
+"hungary",
+"hungria",
+"hungría",
+"ungarn",
+"ungheria"
+],
+"recherche": [
+"en",
+"Hungary"
+]
+},
+"ID": {
+"nom": "Indonesia",
+"iso": "ID",
+"continent": "Asie",
+"population": 267663435,
+"noms": [
+"indonesia",
+"indonesien",
+"indonésia",
+"indonésie"
+],
+"recherche": [
+"id",
+"Indonesia"
+]
+},
+"EI": {
+"nom": "Ireland",
+"iso": "IE",
+"continent": "Europe",
+"population": 4853506,
+"noms": [
+"ireland",
+"irland",
+"irlanda",
+"irlande"
+],
+"recherche": [
+"en",
+"Ireland"
+]
+},
+"IS": {
+"nom": "Israel",
+"iso": "IL",
+"continent": "Asie",
+"population": 8883800,
+"noms": [
+"israel",
+"israele",
+"israël"
+],
+"recherche": [
+"en",
+"Israel"
+]
+},
+"IM": {
+"nom": "Isle of Man",
+"iso": "IM",
+"continent": "Europe",
+"population": 84077,
+"noms": [
+"ilha de man",
+"insel man",
+"isla de man",
+"isle of man",
+"isola di man",
+"île de man"
+],
+"recherche": [
+"en",
+"Isle of Man"
+]
+},
+"IN": {
+"nom": "India",
+"iso": "IN",
+"continent": "Asie",
+"population": 1352617328,
+"noms": [
+"inde",
+"india",
+"indien",
+"índia"
+],
+"recherche": [
+"en",
+"India"
+]
+},
+"IO": {
+"nom": "British Indian Ocean Territory",
+"iso": "IO",
+"continent": "Asie",
+"population": 4000,
+"noms": [
+"britisches territorium im indischen ozean",
+"british indian ocean territory",
+"territoire britannique de l'océan indien",
+"territorio britannico dell'oceano indiano",
+"territorio británico del océano índico",
+"território britânico do oceano índico"
+]
+},
+"IZ": {
+"nom": "Iraq",
+"iso": "IQ",
+"continent": "Asie",
+"population": 38433600,
+"noms": [
+"irak",
+"iraq",
+"iraque"
+],
+"recherche": [
+"ar",
+"العراق"
+]
+},
+"IR": {
+"nom": "Iran",
+"iso": "IR",
+"continent": "Asie",
+"population": 81800269,
+"noms": [
+"iran",
+"irán",
+"irão"
+],
+"recherche": [
+"en",
+"Iran"
+]
+},
+"IC": {
+"nom": "Iceland",
+"iso": "IS",
+"continent": "Europe",
+"population": 353574,
+"noms": [
+"iceland",
+"island",
+"islanda",
+"islande",
+"islandia",
+"islândia"
+],
+"recherche": [
+"en",
+"Iceland"
+]
+},
+"IT": {
+"nom": "Italy",
+"iso": "IT",
+"continent": "Europe",
+"population": 60431283,
+"noms": [
+"italia",
+"italie",
+"italien",
+"italy",
+"itália"
+],
+"recherche": [
+"it",
+"Italia"
+]
+},
+"JE": {
+"nom": "Jersey",
+"iso": "JE",
+"continent": "Europe",
+"population": 90812,
+"noms": [],
+"recherche": [
+"en",
+"Jersey"
+]
+},
+"JM": {
+"nom": "Jamaica",
+"iso": "JM",
+"continent": "Amérique du Nord",
+"population": 2934855,
+"noms": [
+"giamaica",
+"jamaica",
+"jamaika",
+"jamaïque"
+],
+"recherche": [
+"en",
+"Jamaica"
+]
+},
+"JO": {
+"nom": "Jordan",
+"iso": "JO",
+"continent": "Asie",
+"population": 9956011,
+"noms": [
+"giordania",
+"jordania",
+"jordanie",
+"jordanien",
+"jordânia"
+],
+"recherche": [
+"ar",
+"الأردن"
+]
+},
+"JA": {
+"nom": "Japan",
+"iso": "JP",
+"continent": "Asie",
+"population": 126529100,
+"noms": [
+"giappone",
+"japan",
+"japon",
+"japão",
+"japón"
+],
+"recherche": [
+"ja",
+"日本"
+]
+},
+"KE": {
+"nom": "Kenya",
+"iso": "KE",
+"continent": "Afrique",
+"population": 51393010,
+"noms": [
+"kenia",
+"kenya",
+"quénia"
+],
+"recherche": [
+"en",
+"Kenya"
+]
+},
+"KG": {
+"nom": "Kyrgyzstan",
+"iso": "KG",
+"continent": "Asie",
+"population": 6315800,
+"noms": [
+"kirghizistan",
+"kirgisistan",
+"kirguistán",
+"kyrgyzstan",
+"quirguistão"
+],
+"recherche": [
+"ru",
+"Киргизия"
+]
+},
+"CB": {
+"nom": "Cambodia",
+"iso": "KH",
+"continent": "Asie",
+"population": 16249798,
+"noms": [
+"cambodge",
+"cambodia",
+"cambogia",
+"camboja",
+"camboya",
+"kambodscha"
+],
+"recherche": [
+"en",
+"Cambodia"
+]
+},
+"KR": {
+"nom": "Kiribati",
+"iso": "KI",
+"continent": "Océanie",
+"population": 115847,
+"noms": [
+"kiribati"
+],
+"recherche": [
+"en",
+"Kiribati"
+]
+},
+"CN": {
+"nom": "Comoros",
+"iso": "KM",
+"continent": "Afrique",
+"population": 832322,
+"noms": [
+"comore",
+"comores",
+"comoros",
+"komoren"
+],
+"recherche": [
+"fr",
+"Comores"
+]
+},
+"SC": {
+"nom": "Saint Kitts and Nevis",
+"iso": "KN",
+"continent": "Amérique du Nord",
+"population": 52441,
+"noms": [
+"saint kitts and nevis",
+"saint kitts e nevis",
+"saint-christophe-et-niévès",
+"san cristóbal y nieves",
+"st. kitts und nevis",
+"são cristóvão e nevis"
+],
+"recherche": [
+"en",
+"Saint Kitts and Nevis"
+]
+},
+"KN": {
+"nom": "North Korea",
+"iso": "KP",
+"continent": "Asie",
+"population": 25549819,
+"noms": [
+"corea del nord",
+"corea del norte",
+"coreia do norte",
+"corée du nord",
+"nordkorea",
+"north korea"
+],
+"recherche": [
+"ko",
+"North Korea"
+]
+},
+"KS": {
+"nom": "South Korea",
+"iso": "KR",
+"continent": "Asie",
+"population": 51635256,
+"noms": [
+"corea del sud",
+"corea del sur",
+"coreia do sul",
+"corée du sud",
+"south korea",
+"südkorea"
+],
+"recherche": [
+"ko",
+"한국"
+]
+},
+"KV": {
+"nom": "Kosovo",
+"iso": "XK",
+"continent": "Europe",
+"population": 1845300,
+"noms": [
+"kosovo"
+],
+"recherche": [
+"en",
+"Kosovo"
+]
+},
+"KU": {
+"nom": "Kuwait",
+"iso": "KW",
+"continent": "Asie",
+"population": 4137309,
+"noms": [
+"koweït",
+"kuwait"
+],
+"recherche": [
+"ar",
+"الكويت"
+]
+},
+"CJ": {
+"nom": "Cayman Islands",
+"iso": "KY",
+"continent": "Amérique du Nord",
+"population": 64174,
+"noms": [
+"cayman islands",
+"cayman-inseln",
+"ilhas caimão",
+"islas caimán",
+"isole cayman",
+"îles caïmans"
+],
+"recherche": [
+"en",
+"Cayman Islands"
+]
+},
+"KZ": {
+"nom": "Kazakhstan",
+"iso": "KZ",
+"continent": "Asie",
+"population": 18276499,
+"noms": [
+"cazaquistão",
+"kasachstan",
+"kazajistán",
+"kazakhstan",
+"kazakistan"
+],
+"recherche": [
+"ru",
+"Казахстан"
+]
+},
+"LA": {
+"nom": "Laos",
+"iso": "LA",
+"continent": "Asie",
+"population": 7061507,
+"noms": [
+"lao people's democratic republic",
+"laos",
+"república democrática popular de lao",
+"república democrática popular do laos"
+],
+"recherche": [
+"en",
+"Laos"
+]
+},
+"LE": {
+"nom": "Lebanon",
+"iso": "LB",
+"continent": "Asie",
+"population": 6848925,
+"noms": [
+"lebanon",
+"liban",
+"libano",
+"libanon",
+"líbano"
+],
+"recherche": [
+"ar",
+"لبنان"
+]
+},
+"ST": {
+"nom": "Saint Lucia",
+"iso": "LC",
+"continent": "Amérique du Nord",
+"population": 181889,
+"noms": [
+"saint lucia",
+"sainte-lucie",
+"santa lucía",
+"santa lúcia",
+"st. lucia"
+],
+"recherche": [
+"en",
+"Saint Lucia"
+]
+},
+"LS": {
+"nom": "Liechtenstein",
+"iso": "LI",
+"continent": "Europe",
+"population": 37910,
+"noms": [
+"liechtenstein"
+]
+},
+"CE": {
+"nom": "Sri Lanka",
+"iso": "LK",
+"continent": "Asie",
+"population": 21670000,
+"noms": [
+"sri lanka"
+],
+"recherche": [
+"en",
+"Sri Lanka"
+]
+},
+"LI": {
+"nom": "Liberia",
+"iso": "LR",
+"continent": "Afrique",
+"population": 4818977,
+"noms": [
+"liberia",
+"libéria"
+],
+"recherche": [
+"en",
+"Liberia"
+]
+},
+"LT": {
+"nom": "Lesotho",
+"iso": "LS",
+"continent": "Afrique",
+"population": 2108132,
+"noms": [
+"lesotho",
+"lesoto"
+],
+"recherche": [
+"en",
+"Lesotho"
+]
+},
+"LH": {
+"nom": "Lithuania",
+"iso": "LT",
+"continent": "Europe",
+"population": 2789533,
+"noms": [
+"litauen",
+"lithuania",
+"lituania",
+"lituanie",
+"lituânia"
+],
+"recherche": [
+"en",
+"Lithuania"
+]
+},
+"LU": {
+"nom": "Luxembourg",
+"iso": "LU",
+"continent": "Europe",
+"population": 607728,
+"noms": [
+"lussemburgo",
+"luxembourg",
+"luxemburg",
+"luxemburgo"
+],
+"recherche": [
+"fr",
+"Luxembourg"
+]
+},
+"LG": {
+"nom": "Latvia",
+"iso": "LV",
+"continent": "Europe",
+"population": 1926542,
+"noms": [
+"latvia",
+"letonia",
+"lettland",
+"lettonia",
+"lettonie",
+"letónia"
+],
+"recherche": [
+"en",
+"Latvia"
+]
+},
+"LY": {
+"nom": "Libya",
+"iso": "LY",
+"continent": "Afrique",
+"population": 6678567,
+"noms": [
+"libia",
+"libya",
+"libye",
+"libyen",
+"líbia"
+],
+"recherche": [
+"ar",
+"ليبيا"
+]
+},
+"MO": {
+"nom": "Morocco",
+"iso": "MA",
+"continent": "Afrique",
+"population": 36029138,
+"noms": [
+"maroc",
+"marocco",
+"marokko",
+"marrocos",
+"marruecos",
+"morocco"
+],
+"recherche": [
+"fr",
+"Maroc"
+]
+},
+"MN": {
+"nom": "Monaco",
+"iso": "MC",
+"continent": "Europe",
+"population": 38682,
+"noms": [
+"monaco",
+"mónaco"
+]
+},
+"MD": {
+"nom": "Moldova",
+"iso": "MD",
+"continent": "Europe",
+"population": 3545883,
+"noms": [
+"moldau",
+"moldavia",
+"moldavie",
+"moldova",
+"moldávia"
+],
+"recherche": [
+"en",
+"Moldova"
+]
+},
+"MJ": {
+"nom": "Montenegro",
+"iso": "ME",
+"continent": "Europe",
+"population": 622345,
+"noms": [
+"montenegro",
+"monténégro"
+],
+"recherche": [
+"en",
+"Montenegro"
+]
+},
+"RN": {
+"nom": "Saint Martin",
+"iso": "MF",
+"continent": "Amérique du Nord",
+"population": 37264,
+"noms": [
+"saint martin"
+]
+},
+"MA": {
+"nom": "Madagascar",
+"iso": "MG",
+"continent": "Afrique",
+"population": 26262368,
+"noms": [
+"madagascar",
+"madagaskar",
+"madagáscar"
+],
+"recherche": [
+"fr",
+"Madagascar"
+]
+},
+"RM": {
+"nom": "Marshall Islands",
+"iso": "MH",
+"continent": "Océanie",
+"population": 58413,
+"noms": [
+"ilhas marshall",
+"islas marshall",
+"isole marshall",
+"marshall islands",
+"marshallinseln",
+"îles marshall"
+],
+"recherche": [
+"en",
+"Marshall Islands"
+]
+},
+"MK": {
+"nom": "North Macedonia",
+"iso": "MK",
+"continent": "Europe",
+"population": 2082958,
+"noms": [
+"macedonia del nord",
+"macedonia del norte",
+"macedónia do norte",
+"macédoine du nord",
+"nordmazedonien",
+"north macedonia"
+],
+"recherche": [
+"en",
+"North Macedonia"
+]
+},
+"ML": {
+"nom": "Mali",
+"iso": "ML",
+"continent": "Afrique",
+"population": 19077690,
+"noms": [
+"bamako",
+"malí"
+],
+"recherche": [
+"fr",
+"Mali"
+]
+},
+"BM": {
+"nom": "Myanmar",
+"iso": "MM",
+"continent": "Asie",
+"population": 53708395,
+"noms": [
+"birmania",
+"birmanie",
+"birmânia",
+"myanmar"
+],
+"recherche": [
+"en",
+"Myanmar"
+]
+},
+"MG": {
+"nom": "Mongolia",
+"iso": "MN",
+"continent": "Asie",
+"population": 3170208,
+"noms": [
+"mongolei",
+"mongolia",
+"mongolie",
+"mongólia"
+],
+"recherche": [
+"en",
+"Mongolia"
+]
+},
+"MC": {
+"nom": "Macao",
+"iso": "MO",
+"continent": "Asie",
+"population": 631636,
+"noms": [
+"macao",
+"macau"
+],
+"recherche": [
+"zh",
+"澳門"
+]
+},
+"CQ": {
+"nom": "Northern Mariana Islands",
+"iso": "MP",
+"continent": "Océanie",
+"population": 56882,
+"noms": [
+"ilhas marianas do norte",
+"islas marianas del norte",
+"isole marianne settentrionali",
+"northern mariana islands",
+"nördliche marianen",
+"îles mariannes du nord"
+],
+"recherche": [
+"en",
+"Northern Mariana Islands"
+]
+},
+"MB": {
+"nom": "Martinique",
+"iso": "MQ",
+"continent": "Amérique du Nord",
+"population": 432900,
+"noms": [
+"martinica",
+"martinique"
+],
+"recherche": [
+"fr",
+"Martinique"
+]
+},
+"MR": {
+"nom": "Mauritania",
+"iso": "MR",
+"continent": "Afrique",
+"population": 4403319,
+"noms": [
+"mauretanien",
+"mauritania",
+"mauritanie",
+"mauritânia"
+],
+"recherche": [
+"ar",
+"موريتانيا"
+]
+},
+"MH": {
+"nom": "Montserrat",
+"iso": "MS",
+"continent": "Amérique du Nord",
+"population": 9341,
+"noms": [
+"monserrate",
+"montserrat"
+]
+},
+"MT": {
+"nom": "Malta",
+"iso": "MT",
+"continent": "Europe",
+"population": 483530,
+"noms": [
+"malta",
+"malte"
+],
+"recherche": [
+"en",
+"Malta"
+]
+},
+"MP": {
+"nom": "Mauritius",
+"iso": "MU",
+"continent": "Afrique",
+"population": 1265303,
+"noms": [
+"maurice",
+"mauricio",
+"mauritius",
+"maurizio",
+"maurícia"
+],
+"recherche": [
+"en",
+"Mauritius"
+]
+},
+"MV": {
+"nom": "Maldives",
+"iso": "MV",
+"continent": "Asie",
+"population": 515696,
+"noms": [
+"islas maldivas",
+"maldivas",
+"maldive",
+"maldives",
+"malediven"
+],
+"recherche": [
+"en",
+"Maldives"
+]
+},
+"MI": {
+"nom": "Malawi",
+"iso": "MW",
+"continent": "Afrique",
+"population": 17563749,
+"noms": [
+"malaui",
+"malawi"
+],
+"recherche": [
+"en",
+"Malawi"
+]
+},
+"MX": {
+"nom": "Mexico",
+"iso": "MX",
+"continent": "Amérique du Nord",
+"population": 126190788,
+"noms": [
+"messico",
+"mexico",
+"mexiko",
+"mexique",
+"méxico"
+],
+"recherche": [
+"es",
+"México"
+]
+},
+"MY": {
+"nom": "Malaysia",
+"iso": "MY",
+"continent": "Asie",
+"population": 31528585,
+"noms": [
+"malaisie",
+"malasia",
+"malaysia",
+"malásia"
+],
+"recherche": [
+"en",
+"Malaysia"
+]
+},
+"MZ": {
+"nom": "Mozambique",
+"iso": "MZ",
+"continent": "Afrique",
+"population": 29495962,
+"noms": [
+"mosambik",
+"mozambico",
+"mozambique",
+"moçambique"
+],
+"recherche": [
+"pt",
+"Moçambique"
+]
+},
+"WA": {
+"nom": "Namibia",
+"iso": "NA",
+"continent": "Afrique",
+"population": 2448255,
+"noms": [
+"namibia",
+"namibie",
+"namíbia"
+],
+"recherche": [
+"en",
+"Namibia"
+]
+},
+"NC": {
+"nom": "New Caledonia",
+"iso": "NC",
+"continent": "Océanie",
+"population": 284060,
+"noms": [
+"neukaledonien",
+"new caledonia",
+"nouvelle-calédonie",
+"nova caledónia",
+"nueva caledonia",
+"nuova caledonia"
+],
+"recherche": [
+"fr",
+"Nouvelle-Calédonie"
+]
+},
+"NG": {
+"nom": "Niger",
+"iso": "NE",
+"continent": "Afrique",
+"population": 22442948,
+"noms": [
+"niger",
+"níger"
+],
+"recherche": [
+"fr",
+"Niger"
+]
+},
+"NF": {
+"nom": "Norfolk Island",
+"iso": "NF",
+"continent": "Océanie",
+"population": 1828,
+"noms": [
+"ilha norfolk",
+"isla norfolk",
+"isola norfolk",
+"norfolk island",
+"norfolkinsel",
+"île norfolk"
+]
+},
+"NI": {
+"nom": "Nigeria",
+"iso": "NG",
+"continent": "Afrique",
+"population": 195874740,
+"noms": [
+"nigeria",
+"nigéria"
+],
+"recherche": [
+"en",
+"Nigeria"
+]
+},
+"NU": {
+"nom": "Nicaragua",
+"iso": "NI",
+"continent": "Amérique du Nord",
+"population": 6465513,
+"noms": [
+"nicaragua",
+"nicarágua"
+],
+"recherche": [
+"es",
+"Nicaragua"
+]
+},
+"NL": {
+"nom": "The Netherlands",
+"iso": "NL",
+"continent": "Europe",
+"population": 17231017,
+"noms": [
+"netherlands",
+"niederlande",
+"paesi bassi",
+"pays-bas",
+"países baixos",
+"países bajos",
+"the netherlands"
+],
+"recherche": [
+"en",
+"The Netherlands"
+]
+},
+"NO": {
+"nom": "Norway",
+"iso": "NO",
+"continent": "Europe",
+"population": 5314336,
+"noms": [
+"noruega",
+"norvegia",
+"norvège",
+"norway",
+"norwegen"
+],
+"recherche": [
+"en",
+"Norway"
+]
+},
+"NP": {
+"nom": "Nepal",
+"iso": "NP",
+"continent": "Asie",
+"population": 28087871,
+"noms": [
+"nepal",
+"népal"
+],
+"recherche": [
+"en",
+"Nepal"
+]
+},
+"NR": {
+"nom": "Nauru",
+"iso": "NR",
+"continent": "Océanie",
+"population": 12704,
+"noms": [
+"nauru"
+]
+},
+"NE": {
+"nom": "Niue",
+"iso": "NU",
+"continent": "Océanie",
+"population": 2166,
+"noms": [
+"nioue",
+"niue"
+]
+},
+"NZ": {
+"nom": "New Zealand",
+"iso": "NZ",
+"continent": "Océanie",
+"population": 4885500,
+"noms": [
+"neuseeland",
+"new zealand",
+"nouvelle-zélande",
+"nova zelândia",
+"nueva zelanda",
+"nuova zelanda"
+],
+"recherche": [
+"en",
+"New Zealand"
+]
+},
+"MU": {
+"nom": "Oman",
+"iso": "OM",
+"continent": "Asie",
+"population": 4829483,
+"noms": [
+"omán",
+"sultanat d'oman"
+],
+"recherche": [
+"ar",
+"عمان"
+]
+},
+"PM": {
+"nom": "Panama",
+"iso": "PA",
+"continent": "Amérique du Nord",
+"population": 4176873,
+"noms": [
+"panama",
+"panamá"
+],
+"recherche": [
+"es",
+"Panamá"
+]
+},
+"PE": {
+"nom": "Peru",
+"iso": "PE",
+"continent": "Amérique du Sud",
+"population": 31989256,
+"noms": [
+"peru",
+"perù",
+"perú",
+"pérou"
+],
+"recherche": [
+"es",
+"Perú"
+]
+},
+"FP": {
+"nom": "French Polynesia",
+"iso": "PF",
+"continent": "Océanie",
+"population": 277679,
+"noms": [
+"französisch-polynesien",
+"french polynesia",
+"polinesia francesa",
+"polinesia francese",
+"polinésia francesa",
+"polynésie française"
+],
+"recherche": [
+"fr",
+"Polynésie française"
+]
+},
+"PP": {
+"nom": "Papua New Guinea",
+"iso": "PG",
+"continent": "Océanie",
+"population": 8606316,
+"noms": [
+"papouasie-nouvelle-guinée",
+"papua new guinea",
+"papua nova guiné",
+"papua nuova guinea",
+"papua-neuguinea",
+"papúa nueva guinea"
+],
+"recherche": [
+"en",
+"Papua New Guinea"
+]
+},
+"RP": {
+"nom": "Philippines",
+"iso": "PH",
+"continent": "Asie",
+"population": 106651922,
+"noms": [
+"filipinas",
+"filippine",
+"philippinen",
+"philippines"
+],
+"recherche": [
+"en",
+"Philippines"
+]
+},
+"PK": {
+"nom": "Pakistan",
+"iso": "PK",
+"continent": "Asie",
+"population": 212215030,
+"noms": [
+"pakistan",
+"pakistán",
+"paquistão"
+],
+"recherche": [
+"en",
+"Pakistan"
+]
+},
+"PL": {
+"nom": "Poland",
+"iso": "PL",
+"continent": "Europe",
+"population": 37978548,
+"noms": [
+"poland",
+"polen",
+"pologne",
+"polonia",
+"polónia"
+],
+"recherche": [
+"en",
+"Poland"
+]
+},
+"SB": {
+"nom": "Saint Pierre and Miquelon",
+"iso": "PM",
+"continent": "Amérique du Nord",
+"population": 7012,
+"noms": [
+"saint pierre and miquelon",
+"saint pierre e miquelon",
+"saint-pierre e miquelon",
+"saint-pierre-et-miquelon",
+"san pedro y miquelon",
+"st. pierre und miquelon"
+]
+},
+"PC": {
+"nom": "Pitcairn",
+"iso": "PN",
+"continent": "Océanie",
+"population": 46,
+"noms": [
+"pitcairn",
+"îles pitcairn"
+]
+},
+"RQ": {
+"nom": "Puerto Rico",
+"iso": "PR",
+"continent": "Amérique du Nord",
+"population": 3195153,
+"noms": [
+"porto rico",
+"portorico",
+"puerto rico"
+],
+"recherche": [
+"en",
+"Puerto Rico"
+]
+},
+"WE": {
+"nom": "West Bank",
+"iso": "PS",
+"continent": "Asie",
+"population": 3000000,
+"noms": [],
+"recherche": [
+"ar",
+"فلسطين"
+]
+},
+"PO": {
+"nom": "Portugal",
+"iso": "PT",
+"continent": "Europe",
+"population": 10281762,
+"noms": [
+"portogallo",
+"portugal"
+],
+"recherche": [
+"pt",
+"Portugal"
+]
+},
+"PS": {
+"nom": "Palau",
+"iso": "PW",
+"continent": "Océanie",
+"population": 17907,
+"noms": [
+"palaos",
+"palau"
+]
+},
+"PA": {
+"nom": "Paraguay",
+"iso": "PY",
+"continent": "Amérique du Sud",
+"population": 6956071,
+"noms": [
+"paraguai",
+"paraguay"
+],
+"recherche": [
+"es",
+"Paraguay"
+]
+},
+"QA": {
+"nom": "Qatar",
+"iso": "QA",
+"continent": "Asie",
+"population": 2781677,
+"noms": [
+"catar",
+"katar",
+"qatar"
+],
+"recherche": [
+"ar",
+"قطر"
+]
+},
+"RE": {
+"nom": "Reunion",
+"iso": "RE",
+"continent": "Afrique",
+"population": 776948,
+"noms": [
+"ilha reunião",
+"reunión",
+"riunione"
+],
+"recherche": [
+"fr",
+"Réunion"
+]
+},
+"RO": {
+"nom": "Romania",
+"iso": "RO",
+"continent": "Europe",
+"population": 19473936,
+"noms": [
+"romania",
+"roménia",
+"roumanie",
+"rumanía",
+"rumänien"
+],
+"recherche": [
+"en",
+"Romania"
+]
+},
+"RI": {
+"nom": "Serbia",
+"iso": "RS",
+"continent": "Europe",
+"population": 6982084,
+"noms": [
+"serbia",
+"serbie",
+"serbien",
+"sérvia"
+],
+"recherche": [
+"en",
+"Serbia"
+]
+},
+"RS": {
+"nom": "Russia",
+"iso": "RU",
+"continent": "Europe",
+"population": 144478050,
+"noms": [
+"federación rusa",
+"federação russa",
+"rusia",
+"russia",
+"russian federation",
+"russie",
+"russische föderation"
+],
+"recherche": [
+"ru",
+"Россия"
+]
+},
+"RW": {
+"nom": "Rwanda",
+"iso": "RW",
+"continent": "Afrique",
+"population": 12301939,
+"noms": [
+"ruanda",
+"rwanda"
+],
+"recherche": [
+"en",
+"Rwanda"
+]
+},
+"SA": {
+"nom": "Saudi Arabia",
+"iso": "SA",
+"continent": "Asie",
+"population": 33699947,
+"noms": [
+"arabia saudita",
+"arabia saudí",
+"arabie saoudite",
+"arábia saudita",
+"saudi arabia",
+"saudi-arabien"
+],
+"recherche": [
+"ar",
+"السّعوديّة"
+]
+},
+"BP": {
+"nom": "Solomon Islands",
+"iso": "SB",
+"continent": "Océanie",
+"population": 652858,
+"noms": [
+"ilhas salomão",
+"islas salomón",
+"isole salomone",
+"salomoninseln",
+"solomon islands"
+],
+"recherche": [
+"en",
+"Solomon Islands"
+]
+},
+"SE": {
+"nom": "Seychelles",
+"iso": "SC",
+"continent": "Afrique",
+"population": 96762,
+"noms": [
+"seychellen",
+"seychelles"
+],
+"recherche": [
+"en",
+"Seychelles"
+]
+},
+"SU": {
+"nom": "Sudan",
+"iso": "SD",
+"continent": "Afrique",
+"population": 41801533,
+"noms": [
+"soudan",
+"sudan",
+"sudán",
+"sudão"
+],
+"recherche": [
+"ar",
+"السّودان"
+]
+},
+"OD": {
+"nom": "South Sudan",
+"iso": "SS",
+"continent": "Afrique",
+"population": 8260490,
+"noms": [
+"soudan du sud",
+"south sudan",
+"sudan del sud",
+"sudán del sur",
+"sudão do sul",
+"südsudan"
+],
+"recherche": [
+"en",
+"South Sudan"
+]
+},
+"SW": {
+"nom": "Sweden",
+"iso": "SE",
+"continent": "Europe",
+"population": 10183175,
+"noms": [
+"schweden",
+"suecia",
+"suède",
+"suécia",
+"svezia",
+"sweden"
+],
+"recherche": [
+"en",
+"Sweden"
+]
+},
+"SN": {
+"nom": "Singapore",
+"iso": "SG",
+"continent": "Asie",
+"population": 5638676,
+"noms": [
+"singapore",
+"singapour",
+"singapur",
+"singapura"
+],
+"recherche": [
+"en",
+"Singapore"
+]
+},
+"SH": {
+"nom": "Saint Helena",
+"iso": "SH",
+"continent": "Afrique",
+"population": 7460,
+"noms": [
+"saint helena"
+]
+},
+"SI": {
+"nom": "Slovenia",
+"iso": "SI",
+"continent": "Europe",
+"population": 2067372,
+"noms": [
+"eslovenia",
+"eslovénia",
+"slovenia",
+"slovénie",
+"slowenien"
+],
+"recherche": [
+"en",
+"Slovenia"
+]
+},
+"SV": {
+"nom": "Svalbard and Jan Mayen",
+"iso": "SJ",
+"continent": "Europe",
+"population": 2550,
+"noms": [
+"svalbard and jan mayen",
+"svalbard e jan mayen",
+"svalbard et île jan mayen",
+"svalbard und jan mayen",
+"svalbard y jan mayen"
+],
+"recherche": [
+"en",
+"Svalbard and Jan Mayen"
+]
+},
+"LO": {
+"nom": "Slovakia",
+"iso": "SK",
+"continent": "Europe",
+"population": 5447011,
+"noms": [
+"eslovaquia",
+"eslováquia",
+"slovacchia",
+"slovakia",
+"slovaquie",
+"slowakei"
+],
+"recherche": [
+"en",
+"Slovakia"
+]
+},
+"SL": {
+"nom": "Sierra Leone",
+"iso": "SL",
+"continent": "Afrique",
+"population": 7650154,
+"noms": [
+"serra leoa",
+"sierra leona",
+"sierra leone"
+],
+"recherche": [
+"en",
+"Sierra Leone"
+]
+},
+"SM": {
+"nom": "San Marino",
+"iso": "SM",
+"continent": "Europe",
+"population": 33785,
+"noms": [
+"saint-marin",
+"san marino"
+]
+},
+"SG": {
+"nom": "Senegal",
+"iso": "SN",
+"continent": "Afrique",
+"population": 15854360,
+"noms": [
+"senegal",
+"sénégal"
+],
+"recherche": [
+"fr",
+"Sénégal"
+]
+},
+"SO": {
+"nom": "Somalia",
+"iso": "SO",
+"continent": "Afrique",
+"population": 15008154,
+"noms": [
+"somalia",
+"somalie",
+"somália"
+],
+"recherche": [
+"en",
+"Somalia"
+]
+},
+"NS": {
+"nom": "Suriname",
+"iso": "SR",
+"continent": "Amérique du Sud",
+"population": 575991,
+"noms": [
+"surinam",
+"suriname",
+"surinám"
+],
+"recherche": [
+"en",
+"Suriname"
+]
+},
+"TP": {
+"nom": "Sao Tome and Principe",
+"iso": "ST",
+"continent": "Afrique",
+"population": 197700,
+"noms": [
+"santo tomé y príncipe",
+"sao tome and principe",
+"sao tomé-et-principe",
+"são tomé e príncipe",
+"são tomé und príncipe"
+],
+"recherche": [
+"pt",
+"São Tomé e Príncipe"
+]
+},
+"ES": {
+"nom": "El Salvador",
+"iso": "SV",
+"continent": "Amérique du Nord",
+"population": 6420744,
+"noms": [
+"el salvador",
+"salvador"
+],
+"recherche": [
+"es",
+"El Salvador"
+]
+},
+"NN": {
+"nom": "Sint Maarten",
+"iso": "SX",
+"continent": "Amérique du Nord",
+"population": 40654,
+"noms": [
+"sint maarten"
+]
+},
+"SY": {
+"nom": "Syria",
+"iso": "SY",
+"continent": "Asie",
+"population": 16906283,
+"noms": [
+"república árabe de siria",
+"república árabe síria",
+"siria",
+"syria",
+"syrian arab republic",
+"syrie",
+"syrien",
+"síria"
+],
+"recherche": [
+"ar",
+"سوريا"
+]
+},
+"WZ": {
+"nom": "Eswatini",
+"iso": "SZ",
+"continent": "Afrique",
+"population": 1136191,
+"noms": [
+"esuatini",
+"eswatini",
+"suazilândia"
+],
+"recherche": [
+"en",
+"Eswatini"
+]
+},
+"TK": {
+"nom": "Turks and Caicos Islands",
+"iso": "TC",
+"continent": "Amérique du Nord",
+"population": 37665,
+"noms": [
+"ilhas turcas e caicos",
+"islas turcas y caicos",
+"isole turks e caicos",
+"turks and caicos islands",
+"turks- und caicosinseln",
+"îles turques-et-caïques"
+]
+},
+"CD": {
+"nom": "Chad",
+"iso": "TD",
+"continent": "Afrique",
+"population": 15477751,
+"noms": [
+"chade",
+"ciad",
+"tchad",
+"tschad"
+],
+"recherche": [
+"fr",
+"Tchad"
+]
+},
+"FS": {
+"nom": "French Southern Territories",
+"iso": "TF",
+"continent": "Antarctique",
+"population": 140,
+"noms": [
+"französische süd- und antarktisgebiete",
+"french southern territories",
+"terres australes françaises",
+"territori francesi meridionali",
+"territorios franceses del sur",
+"territórios franceses do sul"
+]
+},
+"TO": {
+"nom": "Togo",
+"iso": "TG",
+"continent": "Afrique",
+"population": 7889094,
+"noms": [],
+"recherche": [
+"fr",
+"Togo"
+]
+},
+"TH": {
+"nom": "Thailand",
+"iso": "TH",
+"continent": "Asie",
+"population": 69428524,
+"noms": [
+"tailandia",
+"tailândia",
+"thailand",
+"thailandia",
+"thaïlande"
+],
+"recherche": [
+"en",
+"Thailand"
+]
+},
+"TI": {
+"nom": "Tajikistan",
+"iso": "TJ",
+"continent": "Asie",
+"population": 9100837,
+"noms": [
+"tadjikistan",
+"tadschikistan",
+"tagikistan",
+"tajikistan",
+"tajiquistão",
+"tayikistán"
+],
+"recherche": [
+"ru",
+"Таджикистан"
+]
+},
+"TL": {
+"nom": "Tokelau",
+"iso": "TK",
+"continent": "Océanie",
+"population": 1466,
+"noms": [
+"tokelau"
+]
+},
+"TT": {
+"nom": "Timor Leste",
+"iso": "TL",
+"continent": "Océanie",
+"population": 1267972,
+"noms": [
+"timor est",
+"timor leste",
+"timor oriental",
+"timor-leste"
+],
+"recherche": [
+"en",
+"Timor Leste"
+]
+},
+"TX": {
+"nom": "Turkmenistan",
+"iso": "TM",
+"continent": "Asie",
+"population": 5850908,
+"noms": [
+"turkmenistan",
+"turkmenistán",
+"turkménistan",
+"turquemenistão"
+],
+"recherche": [
+"en",
+"Turkmenistan"
+]
+},
+"TS": {
+"nom": "Tunisia",
+"iso": "TN",
+"continent": "Afrique",
+"population": 11565204,
+"noms": [
+"tunesien",
+"tunez",
+"tunisia",
+"tunisie",
+"tunísia"
+],
+"recherche": [
+"fr",
+"Tunisie"
+]
+},
+"TN": {
+"nom": "Tonga",
+"iso": "TO",
+"continent": "Océanie",
+"population": 103197,
+"noms": [
+"tonga"
+],
+"recherche": [
+"en",
+"Tonga"
+]
+},
+"TU": {
+"nom": "Turkey",
+"iso": "TR",
+"continent": "Asie",
+"population": 82319724,
+"noms": [
+"turchia",
+"turkey",
+"turquia",
+"turquie",
+"turquía",
+"türkei",
+"türkiye"
+],
+"recherche": [
+"tr",
+"Türkiye"
+]
+},
+"TD": {
+"nom": "Trinidad and Tobago",
+"iso": "TT",
+"continent": "Amérique du Nord",
+"population": 1389858,
+"noms": [
+"trindade e tobago",
+"trinidad and tobago",
+"trinidad e tobago",
+"trinidad und tobago",
+"trinidad y tobago",
+"trinité-et-tobago"
+],
+"recherche": [
+"en",
+"Trinidad and Tobago"
+]
+},
+"TV": {
+"nom": "Tuvalu",
+"iso": "TV",
+"continent": "Océanie",
+"population": 11508,
+"noms": [
+"tuvalu"
+]
+},
+"TW": {
+"nom": "Taiwan",
+"iso": "TW",
+"continent": "Asie",
+"population": 23451837,
+"noms": [
+"taiwan",
+"taiwán",
+"taïwan"
+],
+"recherche": [
+"zh",
+"台灣"
+]
+},
+"TZ": {
+"nom": "Tanzania",
+"iso": "TZ",
+"continent": "Afrique",
+"population": 56318348,
+"noms": [
+"tansania",
+"tanzania",
+"tanzanie",
+"tanzânia"
+],
+"recherche": [
+"en",
+"Tanzania"
+]
+},
+"UP": {
+"nom": "Ukraine",
+"iso": "UA",
+"continent": "Europe",
+"population": 40000000,
+"noms": [
+"ucraina",
+"ucrania",
+"ucrânia",
+"ukraine"
+],
+"recherche": [
+"en",
+"Ukraine"
+]
+},
+"UG": {
+"nom": "Uganda",
+"iso": "UG",
+"continent": "Afrique",
+"population": 42723139,
+"noms": [
+"ouganda",
+"uganda"
+],
+"recherche": [
+"en",
+"Uganda"
+]
+},
+"US": {
+"nom": "United States",
+"iso": "US",
+"continent": "Amérique du Nord",
+"population": 327167434,
+"noms": [
+"american",
+"ee.uu",
+"estados unidos",
+"stati uniti",
+"u.s.",
+"united states",
+"usa",
+"vereinigte staaten",
+"états-unis"
+],
+"recherche": [
+"en",
+"United States"
+]
+},
+"UY": {
+"nom": "Uruguay",
+"iso": "UY",
+"continent": "Amérique du Sud",
+"population": 3449299,
+"noms": [
+"uruguai",
+"uruguay"
+],
+"recherche": [
+"es",
+"Uruguay"
+]
+},
+"UZ": {
+"nom": "Uzbekistan",
+"iso": "UZ",
+"continent": "Asie",
+"population": 32955400,
+"noms": [
+"ouzbékistan",
+"usbekistan",
+"uzbekistan",
+"uzbekistán",
+"uzbequistão"
+],
+"recherche": [
+"ru",
+"Узбекистан"
+]
+},
+"VT": {
+"nom": "Vatican",
+"iso": "VA",
+"continent": "Europe",
+"population": 921,
+"noms": [
+"vatican"
+]
+},
+"VC": {
+"nom": "Saint Vincent and the Grenadines",
+"iso": "VC",
+"continent": "Amérique du Nord",
+"population": 110211,
+"noms": [
+"saint vincent and the grenadines",
+"saint vincent e grenadine",
+"saint-vincent-et-les-grenadines",
+"san vicente y las granadinas",
+"st. vincent und die grenadinen",
+"são vicente e granadinas"
+],
+"recherche": [
+"en",
+"Saint Vincent and the Grenadines"
+]
+},
+"VE": {
+"nom": "Venezuela",
+"iso": "VE",
+"continent": "Amérique du Sud",
+"population": 28870195,
+"noms": [
+"venezuela",
+"vénézuela"
+],
+"recherche": [
+"es",
+"Venezuela"
+]
+},
+"VI": {
+"nom": "British Virgin Islands",
+"iso": "VG",
+"continent": "Amérique du Nord",
+"population": 29802,
+"noms": [
+"britische jungferninseln",
+"british virgin islands",
+"îles vierges britanniques"
+]
+},
+"VQ": {
+"nom": "U.S. Virgin Islands",
+"iso": "VI",
+"continent": "Amérique du Nord",
+"population": 106977,
+"noms": [
+"amerikanische jungferninseln",
+"u.s. virgin islands"
+],
+"recherche": [
+"en",
+"U.S. Virgin Islands"
+]
+},
+"VM": {
+"nom": "Vietnam",
+"iso": "VN",
+"continent": "Asie",
+"population": 95540395,
+"noms": [
+"viet nam",
+"vietnam",
+"vietname",
+"viêt nam"
+],
+"recherche": [
+"en",
+"Vietnam"
+]
+},
+"NH": {
+"nom": "Vanuatu",
+"iso": "VU",
+"continent": "Océanie",
+"population": 292680,
+"noms": [
+"vanuatu"
+],
+"recherche": [
+"en",
+"Vanuatu"
+]
+},
+"WF": {
+"nom": "Wallis and Futuna",
+"iso": "WF",
+"continent": "Océanie",
+"population": 16025,
+"noms": [
+"wallis and futuna",
+"wallis e futuna",
+"wallis et futuna",
+"wallis und futuna",
+"wallis y futuna"
+]
+},
+"WS": {
+"nom": "Samoa",
+"iso": "WS",
+"continent": "Océanie",
+"population": 196130,
+"noms": [
+"samoa"
+],
+"recherche": [
+"en",
+"Samoa"
+]
+},
+"YM": {
+"nom": "Yemen",
+"iso": "YE",
+"continent": "Asie",
+"population": 28498687,
+"noms": [
+"iémen",
+"jemen",
+"yemen",
+"yémen"
+],
+"recherche": [
+"ar",
+"اليمن"
+]
+},
+"MF": {
+"nom": "Mayotte",
+"iso": "YT",
+"continent": "Afrique",
+"population": 279471,
+"noms": [
+"mayotte"
+],
+"recherche": [
+"fr",
+"Mayotte"
+]
+},
+"SF": {
+"nom": "South Africa",
+"iso": "ZA",
+"continent": "Afrique",
+"population": 57779622,
+"noms": [
+"afrique du sud",
+"south africa",
+"sudafrica",
+"sudáfrica",
+"südafrika",
+"áfrica do sul"
+],
+"recherche": [
+"en",
+"South Africa"
+]
+},
+"ZA": {
+"nom": "Zambia",
+"iso": "ZM",
+"continent": "Afrique",
+"population": 17351822,
+"noms": [
+"sambia",
+"zambia",
+"zambie",
+"zâmbia"
+],
+"recherche": [
+"en",
+"Zambia"
+]
+},
+"ZI": {
+"nom": "Zimbabwe",
+"iso": "ZW",
+"continent": "Afrique",
+"population": 16868409,
+"noms": [
+"simbabwe",
+"zimbabue",
+"zimbabwe",
+"zimbábue"
+],
+"recherche": [
+"en",
+"Zimbabwe"
+]
+},
+"YI": {
+"nom": "Serbia and Montenegro",
+"iso": "CS",
+"continent": "Europe",
+"population": 10829175,
+"noms": [
+"serbia and montenegro"
+],
+"recherche": [
+"en",
+"Serbia and Montenegro"
+]
+},
+"NT": {
+"nom": "Netherlands Antilles",
+"iso": "AN",
+"continent": "Amérique du Nord",
+"population": 300000,
+"noms": [
+"netherlands antilles"
+],
+"recherche": [
+"en",
+"Netherlands Antilles"
+]
+},
+"GZ": {
+"nom": "Gaza",
+"iso": "PS",
+"continent": "Asie",
+"population": 2000000,
+"noms": []
+},
+"RB": {
+"nom": "Serbia",
+"iso": "RS",
+"continent": "Europe",
+"population": 6982084,
+"noms": [
+"serbia",
+"serbie",
+"serbien",
+"sérvia"
+],
+"recherche": [
+"en",
+"Serbia"
+]
+}
+}
+}

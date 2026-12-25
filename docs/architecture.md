@@ -8,8 +8,9 @@ le traitement ne passe pas d'ordre, l'exécution ne passe rien que le risque n'a
 
 ## Information (`labo/information/`)
 - `donnees.py` : bougies Yahoo → DataFrame o,h,l,c,v en heure de Toronto (cache local, non versionné).
-- `qualite.py` : contrôle (trous, doublons, haut/bas incohérents, sauts aberrants, volume nul).
-- Plus tard : nouvelles, données d'entreprise (connecteur FMP), autres marchés.
+- `qualite.py` : contrôle bloquant avant tout backtest (trous, doublons, haut/bas incohérents, sauts aberrants, volume nul).
+- `nouvelles/` : nouvelles du monde entier, collectées en continu, dédoublonnées et triées (voir `docs/information.md`).
+- Plus tard : données d'entreprise (connecteur FMP), autres marchés.
 
 ## Traitement (`labo/traitement/`)
 - `indicateurs/` : fonctions mathématiques pures et causales (`@indicateur`). L'indicateur maison viendra ici.
@@ -35,7 +36,8 @@ le traitement ne passe pas d'ordre, l'exécution ne passe rien que le risque n'a
 ## Contrats
 | de → vers | objet |
 |---|---|
-| Information → Traitement | DataFrame o,h,l,c,v + rapport de qualité |
+| Information → Traitement (prix) | DataFrame o,h,l,c,v + rapport de qualité |
+| Information → Traitement (nouvelles) | `evenements(a=instant)` : événements connus à cet instant |
 | Traitement (stratégie) → moteur | DataFrame `entree` (+1/-1/0), `stop`, `cible` (distances en prix) |
 | Traitement → Risque | `Ordre(ticker, sens, prix, stop, cible, strategie)` |
 | Risque → Exécution | `Decision(acceptee, quantite, risque_dollars, raisons)` |

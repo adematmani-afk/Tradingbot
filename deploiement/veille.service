@@ -1,0 +1,22 @@
+# Veille des nouvelles en continu sur un serveur Linux. Installation : voir docs/information.md.
+[Unit]
+Description=Labo : veille des nouvelles
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=labo
+WorkingDirectory=/opt/tradingbot
+# Facultatif : INFO_CONTACT=adresse exigée par la SEC. Ce fichier reste sur le serveur, jamais dans le dépôt.
+EnvironmentFile=-/etc/labo-information.env
+ExecStart=/opt/tradingbot/.venv/bin/python -m labo.information.nouvelles veille
+Restart=always
+RestartSec=30
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/tradingbot/labo/information/cache
+
+[Install]
+WantedBy=multi-user.target

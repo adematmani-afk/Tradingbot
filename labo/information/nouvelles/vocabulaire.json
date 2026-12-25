@@ -1,0 +1,135 @@
+{
+ "note": "mots : cherchés dans Google Actualités pour chaque pays, selon la langue. chocs : cherchés dans le monde entier, dans les nouvelles de la dernière heure (faits physiques et militaires, puis argent).",
+ "langues": {
+  "en": {
+   "hl": "en-US",
+   "gl": "US",
+   "ceid": "US:en",
+   "mots": "mine OR port OR factory OR military OR explosion OR strike OR oil OR economy OR sanctions OR outage OR ship",
+   "chocs": [
+    "explosion OR collapse OR attack OR missile OR earthquake OR evacuated OR hijacked OR coup OR blackout",
+    "\"force majeure\" OR \"trading halted\" OR bankruptcy OR \"rate hike\" OR \"rate cut\" OR sanctions OR tariffs OR \"export ban\" OR hacked OR plunges"
+   ]
+  },
+  "fr": {
+   "hl": "fr",
+   "gl": "FR",
+   "ceid": "FR:fr",
+   "mots": "mine OR port OR usine OR armée OR explosion OR grève OR pétrole OR économie OR sanctions OR panne OR navire",
+   "chocs": [
+    "explosion OR attaque OR effondrement OR séisme OR missile OR panne OR évacuation OR putsch",
+    "faillite OR \"taux directeur\" OR sanctions OR \"droits de douane\" OR cyberattaque OR grève OR krach OR suspension"
+   ]
+  },
+  "es": {
+   "hl": "es-419",
+   "gl": "US",
+   "ceid": "US:es-419",
+   "mots": "mina OR puerto OR fábrica OR ejército OR explosión OR huelga OR petróleo OR economía OR sanciones OR apagón OR buque",
+   "chocs": [
+    "explosión OR derrumbe OR ataque OR sismo OR misil OR apagón OR evacuación OR golpe",
+    "quiebra OR \"tasa de interés\" OR sanciones OR aranceles OR ciberataque OR huelga OR desplome OR nacionalización"
+   ]
+  },
+  "pt": {
+   "hl": "pt-BR",
+   "gl": "BR",
+   "ceid": "BR:pt-419",
+   "mots": "mina OR porto OR fábrica OR exército OR explosão OR greve OR petróleo OR economia OR sanções OR apagão OR navio",
+   "chocs": [
+    "explosão OR desabamento OR ataque OR terremoto OR míssil OR apagão OR golpe",
+    "falência OR Selic OR sanções OR tarifas OR ciberataque OR greve OR despenca"
+   ]
+  },
+  "de": {
+   "hl": "de",
+   "gl": "DE",
+   "ceid": "DE:de",
+   "mots": "Bergwerk OR Hafen OR Fabrik OR Militär OR Explosion OR Streik OR Öl OR Wirtschaft OR Sanktionen OR Stromausfall",
+   "chocs": [
+    "Explosion OR Einsturz OR Angriff OR Erdbeben OR Rakete OR Stromausfall OR Evakuierung",
+    "Insolvenz OR Leitzins OR Sanktionen OR Zölle OR Cyberangriff OR Streik OR Kurssturz"
+   ]
+  },
+  "it": {
+   "hl": "it",
+   "gl": "IT",
+   "ceid": "IT:it",
+   "mots": "miniera OR porto OR fabbrica OR esercito OR esplosione OR sciopero OR petrolio OR economia OR sanzioni OR blackout",
+   "chocs": [
+    "esplosione OR crollo OR attacco OR terremoto OR missile OR blackout OR evacuazione",
+    "fallimento OR \"tassi di interesse\" OR sanzioni OR dazi OR \"attacco hacker\" OR sciopero"
+   ]
+  },
+  "ar": {
+   "hl": "ar",
+   "gl": "AE",
+   "ceid": "AE:ar",
+   "mots": "منجم OR ميناء OR مصنع OR الجيش OR انفجار OR إضراب OR النفط OR اقتصاد OR عقوبات OR سفينة",
+   "chocs": [
+    "انفجار OR انهيار OR هجوم OR زلزال OR صاروخ OR انقطاع OR انقلاب",
+    "إفلاس OR \"سعر الفائدة\" OR عقوبات OR رسوم OR إضراب OR النفط"
+   ]
+  },
+  "ru": {
+   "hl": "ru",
+   "gl": "RU",
+   "ceid": "RU:ru",
+   "mots": "шахта OR порт OR завод OR армия OR взрыв OR забастовка OR нефть OR экономика OR санкции OR авария",
+   "chocs": [
+    "взрыв OR обрушение OR атака OR землетрясение OR ракета OR авария OR эвакуация",
+    "банкротство OR \"ключевая ставка\" OR санкции OR пошлины OR кибератака OR забастовка"
+   ]
+  },
+  "id": {
+   "hl": "id",
+   "gl": "ID",
+   "ceid": "ID:id",
+   "mots": "tambang OR pelabuhan OR pabrik OR militer OR ledakan OR mogok OR minyak OR ekonomi OR kapal",
+   "chocs": [
+    "ledakan OR runtuh OR serangan OR gempa OR rudal OR longsor OR evakuasi",
+    "bangkrut OR \"suku bunga\" OR sanksi OR tarif OR peretasan OR anjlok"
+   ]
+  },
+  "tr": {
+   "hl": "tr",
+   "gl": "TR",
+   "ceid": "TR:tr",
+   "mots": "maden OR liman OR fabrika OR ordu OR patlama OR grev OR petrol OR ekonomi OR yaptırım OR gemi",
+   "chocs": [
+    "patlama OR çökme OR saldırı OR deprem OR füze OR kesinti OR tahliye",
+    "iflas OR \"faiz kararı\" OR yaptırım OR gümrük OR grev OR \"siber saldırı\""
+   ]
+  },
+  "ja": {
+   "hl": "ja",
+   "gl": "JP",
+   "ceid": "JP:ja",
+   "mots": "鉱山 OR 港 OR 工場 OR 自衛隊 OR 爆発 OR ストライキ OR 原油 OR 経済 OR 制裁 OR 停電",
+   "chocs": [
+    "爆発 OR 崩落 OR 攻撃 OR 地震 OR ミサイル OR 停電 OR 避難",
+    "破産 OR 利上げ OR 利下げ OR 制裁 OR 関税 OR サイバー攻撃 OR 急落"
+   ]
+  },
+  "ko": {
+   "hl": "ko",
+   "gl": "KR",
+   "ceid": "KR:ko",
+   "mots": "광산 OR 항만 OR 공장 OR 군사 OR 폭발 OR 파업 OR 원유 OR 경제 OR 제재 OR 정전",
+   "chocs": [
+    "폭발 OR 붕괴 OR 공격 OR 지진 OR 미사일 OR 정전 OR 대피",
+    "파산 OR 기준금리 OR 제재 OR 관세 OR 해킹 OR 급락"
+   ]
+  },
+  "zh": {
+   "hl": "zh-TW",
+   "gl": "TW",
+   "ceid": "TW:zh-Hant",
+   "mots": "礦山 OR 港口 OR 工廠 OR 軍事 OR 爆炸 OR 罷工 OR 石油 OR 經濟 OR 制裁 OR 停電",
+   "chocs": [
+    "爆炸 OR 坍塌 OR 襲擊 OR 地震 OR 飛彈 OR 停電 OR 撤離",
+    "破產 OR 升息 OR 降息 OR 制裁 OR 關稅 OR 駭客 OR 暴跌"
+   ]
+  }
+ }
+}
